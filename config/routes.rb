@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
-  root 'inertia_example#index'
-  get 'inertia-example', to: 'inertia_example#index'
+  devise_for :accounts, skip: :registrations
+  devise_for :administrators
+
+  root "inertia_example#index"
+  get "inertia-example", to: "inertia_example#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

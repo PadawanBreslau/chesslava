@@ -1,0 +1,107 @@
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_150100) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
+  create_table "accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "email", null: false
+    t.string "encrypted_password", null: false
+    t.integer "failed_attempts", default: 0, null: false
+    t.datetime "locked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_accounts_on_email", unique: true
+  end
+
+  create_table "administrators", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "email", null: false
+    t.string "encrypted_password", null: false
+    t.integer "failed_attempts", default: 0, null: false
+    t.datetime "locked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_administrators_on_email", unique: true
+  end
+
+  create_table "categories", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.string "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "description_en"
+    t.index ["slug"], name: "index_categories_on_slug", unique: true
+  end
+
+  create_table "categories_positions", id: false, force: :cascade do |t|
+    t.uuid "position_id", null: false
+    t.uuid "category_id", null: false
+    t.index ["category_id"], name: "index_categories_positions_on_category_id"
+    t.index ["position_id", "category_id"], name: "index_categories_positions_on_position_id_and_category_id", unique: true
+  end
+
+  create_table "levels", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.string "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "ordinal_value", null: false
+    t.index ["slug"], name: "index_levels_on_slug", unique: true
+  end
+
+  create_table "levels_positions", id: false, force: :cascade do |t|
+    t.uuid "position_id", null: false
+    t.uuid "level_id", null: false
+    t.index ["level_id"], name: "index_levels_positions_on_level_id"
+    t.index ["position_id", "level_id"], name: "index_levels_positions_on_position_id_and_level_id", unique: true
+  end
+
+  create_table "positions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "ordinal_number", null: false
+    t.jsonb "metadata", default: {}
+    t.string "fen", null: false
+    t.string "solution"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["fen"], name: "index_positions_on_fen", unique: true
+    t.index ["ordinal_number"], name: "index_positions_on_ordinal_number", unique: true
+  end
+
+  create_table "positions_subcategories", id: false, force: :cascade do |t|
+    t.uuid "position_id", null: false
+    t.uuid "subcategory_id", null: false
+    t.index ["position_id", "subcategory_id"], name: "idx_on_position_id_subcategory_id_dd98217a94", unique: true
+    t.index ["subcategory_id"], name: "index_positions_subcategories_on_subcategory_id"
+  end
+
+  create_table "subcategories", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.string "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "description_en"
+    t.uuid "category_id", null: false
+    t.index ["category_id", "slug"], name: "index_subcategories_on_category_id_and_slug", unique: true
+  end
+
+  add_foreign_key "categories_positions", "categories", on_delete: :cascade
+  add_foreign_key "categories_positions", "positions", on_delete: :cascade
+  add_foreign_key "levels_positions", "levels", on_delete: :cascade
+  add_foreign_key "levels_positions", "positions", on_delete: :cascade
+  add_foreign_key "positions_subcategories", "positions", on_delete: :cascade
+  add_foreign_key "positions_subcategories", "subcategories", on_delete: :cascade
+  add_foreign_key "subcategories", "categories"
+end
