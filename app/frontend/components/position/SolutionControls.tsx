@@ -8,15 +8,24 @@ export default function SolutionControls({ solution }: Props) {
   return (
     <section>
       <h2>Solution</h2>
-      <p>{solution.moves.map((move, index) => (index < solution.step ? move : '…')).join(' ')}</p>
-      <button type="button" onClick={solution.next} disabled={!solution.canStepForward}>
-        Next move
+      <ol>
+        {solution.moves.map((move, index) => (
+          <li key={index} aria-current={index + 1 === solution.step ? 'step' : undefined}>
+            {move}
+          </li>
+        ))}
+      </ol>
+      <button type="button" onClick={solution.start} disabled={solution.step === 0}>
+        Start
       </button>{' '}
-      <button type="button" onClick={solution.showAll} disabled={!solution.canStepForward}>
-        Show solution
+      <button type="button" onClick={solution.previous} disabled={solution.step === 0}>
+        Previous
       </button>{' '}
-      <button type="button" onClick={solution.reset} disabled={solution.step === 0}>
-        Reset
+      <button type="button" onClick={solution.next} disabled={solution.step === solution.lastStep}>
+        Next
+      </button>{' '}
+      <button type="button" onClick={solution.end} disabled={solution.step === solution.lastStep}>
+        End
       </button>
     </section>
   )

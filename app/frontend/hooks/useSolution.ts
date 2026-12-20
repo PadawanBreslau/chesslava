@@ -7,16 +7,17 @@ export function useSolution(fen: string, solution: string | null) {
   const fens = useMemo(() => solutionFens(fen, moves), [fen, moves])
   const [step, setStep] = useState(0)
 
-  const playedMoves = fens.length - 1
+  const lastStep = fens.length - 1
 
   return {
     fen: fens[step],
     step,
-    moves: moves.slice(0, playedMoves),
-    hasSolution: playedMoves > 0,
-    canStepForward: step < playedMoves,
-    next: () => setStep((current) => Math.min(current + 1, playedMoves)),
-    reset: () => setStep(0),
-    showAll: () => setStep(playedMoves),
+    moves: moves.slice(0, lastStep),
+    hasSolution: lastStep > 0,
+    lastStep,
+    start: () => setStep(0),
+    previous: () => setStep((current) => Math.max(current - 1, 0)),
+    next: () => setStep((current) => Math.min(current + 1, lastStep)),
+    end: () => setStep(lastStep),
   }
 }
