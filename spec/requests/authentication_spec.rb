@@ -3,6 +3,7 @@ require "rails_helper"
 RSpec.describe "Authentication", type: :request do
   let(:email) { "player@example.test" }
   let(:password) { "example passphrase" }
+  let(:admin_password) { "different example passphrase" }
 
   it "allows account self-registration without creating an administrator" do
     expect {
@@ -16,8 +17,8 @@ RSpec.describe "Authentication", type: :request do
 
   it "keeps account and administrator credentials and sessions separate" do
     Account.create!(email: email, password: password)
-    admin_password = "different example passphrase"
-    Administrator.create!(email: email, password: admin_password)
+    administrator = Administrator.create!(email: email, password: admin_password)
+    expect(administrator.reload.encrypted_password).not_to eq(admin_password)
 
     post administrator_session_path, params: { administrator: { email: email, password: password } }, as: :json
     expect(response).to have_http_status(:unauthorized)
