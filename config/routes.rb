@@ -4,6 +4,17 @@ Rails.application.routes.draw do
 
   root "inertia_example#index"
   get "inertia-example", to: "inertia_example#index"
+  scope module: :public do
+    get "positions", to: "positions#index"
+    get "positions/:id", to: "positions#show"
+    get "levels", to: "levels#index"
+    get "levels/:level_uuid/positions", to: "level_positions#index"
+    get "categories", to: "categories#index"
+    get "categories/:category_uuid/subcategories", to: "category_subcategories#index"
+    get "categories/:category_uuid/positions", to: "category_positions#index"
+    get "subcategories/:subcategory_uuid/positions", to: "subcategory_positions#index"
+  end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
