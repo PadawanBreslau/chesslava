@@ -4,6 +4,10 @@ Rails.application.routes.draw do
 
   root "inertia_example#index"
   get "inertia-example", to: "inertia_example#index"
+  constraints(FrontendConstraint) do
+    get "positions/:id", to: "frontend/positions#show"
+  end
+
   scope module: :public do
     get "positions", to: "positions#index"
     get "positions/:id", to: "positions#show"
