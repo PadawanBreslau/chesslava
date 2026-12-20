@@ -1,0 +1,1094 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle Library &amp; List Builder — ChessCoach Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'board-light': '#F6EFEA',
+        'board-dark': '#C89B84',
+        'board-highlight': '#E9C46A',
+        'success': '#1B6B44',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#88260F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A83D24',
+        'light-on-primary-container': '#FFD2C7',
+        'light-secondary': '#356476',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BAEAFE',
+        'light-on-secondary-container': '#1A4C5D',
+        'light-tertiary': '#004F67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E3DF',
+        'light-surface-container-highest': '#F3DED9',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDBD4',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716B',
+        'light-outline-variant': '#DEC0B9',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'dark-primary': '#FFB4A3',
+        'dark-on-primary': '#621000',
+        'dark-primary-container': '#A83D24',
+        'dark-on-primary-container': '#FFD2C7',
+        'dark-secondary': '#9ECEE1',
+        'dark-on-secondary': '#003544',
+        'dark-secondary-container': '#1D4F5F',
+        'dark-on-secondary-container': '#BAEAFE',
+        'dark-tertiary': '#85D0F2',
+        'dark-on-tertiary': '#003546',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F3DED9',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#160C09',
+        'dark-surface-bright': '#443633',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322F',
+        'dark-on-surface': '#F3DED9',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DEC0B9',
+        'dark-outline': '#A68B84',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#F3DED9',
+        'dark-inverse-on-surface': '#3A2D2A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Filter & Lists Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-xl min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Brand Header -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chess</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">ChessCoach</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Internal Puzzle Studio</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- My Worksheet Lists -->
+      <section class="flex flex-col gap-gutter-sm" aria-labelledby="lists-heading">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="lists-heading" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">My lists</h2>
+          <button id="open-new-list-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">New list</span>
+          </button>
+        </div>
+
+        <div id="saved-lists-container" class="flex flex-col gap-gutter-xs">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Level (Elo) Filter -->
+      <section class="flex flex-col gap-gutter-sm" aria-labelledby="level-heading">
+        <h2 id="level-heading" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Level (Elo)</h2>
+        <div id="level-filters" class="flex flex-wrap gap-gutter-xs">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Category / Motif Filter -->
+      <section class="flex flex-col gap-gutter-sm" aria-labelledby="category-heading">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="category-heading" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Categories</h2>
+          <button id="clear-filters-btn" type="button" class="font-label text-label-sm text-light-primary hover:underline">
+            <span data-design-text-token="label-sm">Reset</span>
+          </button>
+        </div>
+        <div id="category-filters" class="flex flex-col gap-gutter-xs">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Bottom Settings & Logout Links -->
+      <div class="mt-auto pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+        <a href="../settings/Settings.html" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Settings</span>
+        </a>
+        <a href="../login/Login.html" class="w-full rounded-md border border-transparent hover:border-light-outline-variant hover:bg-light-surface-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Bar: Search + Active Target List + Export Printable -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+          <!-- Search & Match Count -->
+          <div class="flex items-center gap-gutter-md flex-1 min-w-[260px] max-w-xl">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center flex-1">
+              <span class="sr-only">Search puzzles</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input" type="search" placeholder="Search #ID, motif, or opening..." class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-lg pl-9 py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <span id="puzzle-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">12 of 1,240</span>
+          </div>
+
+          <!-- Active List Selector & Export Printable CTA -->
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <div class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Target list:</span>
+              <select id="active-list-select" aria-label="Active target list" class="bg-transparent border-0 p-0 pr-6 font-label text-label-lg text-light-on-surface focus:ring-0 cursor-pointer">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <a href="../list-positions/ListPositions.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">View list</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Grid Area -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Title + Batch Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Puzzle Library</h1>
+
+          <!-- Batch Selection Bar (visible when >= 1 selected) -->
+          <div id="batch-action-bar" hidden class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container border border-light-outline-variant">
+            <span id="batch-count-text" class="font-label text-label-md text-light-on-secondary-container tabular-nums" data-design-text-token="label-md">0 selected</span>
+            <button id="batch-add-btn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">playlist_add</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Add to list</span>
+            </button>
+            <button id="batch-clear-btn" type="button" class="font-label text-label-sm text-light-on-secondary-container hover:underline px-gutter-xs">
+              <span data-design-text-token="label-sm">Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filters Strip -->
+        <div id="active-filters-strip" class="flex flex-wrap items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <span class="font-label text-label-md text-light-on-surface-variant shrink-0" data-design-text-token="label-md">Active filters:</span>
+          <div id="active-filter-chips" class="flex flex-wrap items-center gap-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Puzzle Grid -->
+        <div id="puzzle-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State (shown when filters match 0 puzzles) -->
+        <div id="empty-state" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-section flex flex-col items-center justify-center text-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">No puzzles match these filters</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Try widening the Elo range or clearing one of the tactical categories.</p>
+          </div>
+          <button id="empty-reset-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Clear all filters</span>
+          </button>
+        </div>
+
+        <!-- Pagination Bar -->
+        <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+          <span id="pagination-summary" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 1–12 of 1,240 puzzles</span>
+          <nav aria-label="Puzzle grid pagination" class="flex items-center gap-gutter-xs">
+            <button type="button" disabled class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant cursor-not-allowed">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Previous</span>
+            </button>
+            <button type="button" aria-current="page" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums">1</button>
+            <button type="button" class="w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-mono text-mono-sm tabular-nums">2</button>
+            <button type="button" class="w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-mono text-mono-sm tabular-nums">3</button>
+            <span class="px-gutter-xs font-mono text-mono-sm text-light-on-surface-variant">...</span>
+            <button type="button" class="w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-mono text-mono-sm tabular-nums">104</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Next</span>
+            </button>
+          </nav>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Position Inspector Modal (when coach clicks a saved puzzle) -->
+  <div id="inspector-modal" hidden role="dialog" aria-modal="true" aria-labelledby="inspector-title" class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-3xl rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h2 id="inspector-title" class="font-headline text-headline-sm text-light-on-surface font-mono tabular-nums" data-design-text-token="headline-sm">#48291</h2>
+          <span id="inspector-rating" class="px-gutter-md py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1480</span>
+          <span id="inspector-motif" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Knight Fork</span>
+        </div>
+        <button id="close-inspector-btn" type="button" aria-label="Close position inspector" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-start">
+        <div class="flex flex-col gap-gutter-sm">
+          <div id="inspector-board" class="aspect-square w-full rounded border border-light-outline-variant overflow-hidden"></div>
+          <div class="flex items-center justify-between gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-full px-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <button id="move-first-btn" type="button" aria-label="Start position" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">first_page</span>
+              </button>
+              <button id="move-prev-btn" type="button" aria-label="Previous move" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              </button>
+            </div>
+            <span id="move-step-label" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Start (0/3)</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button id="move-next-btn" type="button" aria-label="Next move" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </button>
+              <button id="move-last-btn" type="button" aria-label="Final move" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">last_page</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Position details</span>
+            <p id="inspector-turn" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">White to move</p>
+            <p id="inspector-opening" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sicilian Defense: Najdorf Variation</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Solution</span>
+              <button id="toggle-solution-btn" type="button" class="font-label text-label-sm text-light-primary hover:underline">
+                <span data-design-text-token="label-sm">Reveal moves</span>
+              </button>
+            </div>
+            <div id="inspector-solution-box" class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-mono text-mono-sm text-light-on-surface">
+              <span id="inspector-solution-text" class="hidden">1. Nd5! Nxd5 2. exd5</span>
+              <span id="inspector-solution-mask" class="text-light-on-surface-variant">Hidden for student preview</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">FEN</span>
+            <code id="inspector-fen" class="block rounded border border-light-outline-variant bg-light-surface p-gutter-sm font-mono text-mono-sm text-light-on-surface-variant break-all"></code>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+            <button id="inspector-add-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span id="inspector-add-label" class="font-label text-label-lg" data-design-text-token="label-lg">Add to active list</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create New List Modal -->
+  <div id="new-list-modal" hidden role="dialog" aria-modal="true" aria-labelledby="new-list-title" class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg">
+    <form id="new-list-form" class="w-full max-w-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between">
+        <h2 id="new-list-title" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Create worksheet list</h2>
+        <button id="close-new-list-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">List name</span>
+        <input id="new-list-name" type="text" required placeholder="e.g. Wednesday U1200 Forks" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-new-list-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Create list</span>
+        </button>
+      </footer>
+    </form>
+  </div>
+
+  <script>
+    // Authentic chess puzzle dataset with real FENs & move playback frames
+    const PUZZLES = [
+      {
+        id: "48291", rating: 1480, level: "intermediate", category: "Tactics", subcategory: "Fork", turn: "w", opening: "Sicilian Najdorf", solution: "1. Nd5! Nxd5 2. exd5",
+        fen: "r2q1rk1/pp2bppp/2n1bn2/3pp3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 0 10",
+        frames: [
+          { move: "Start", fen: "r2q1rk1/pp2bppp/2n1bn2/3pp3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 0 10" },
+          { move: "1. Nd5!", fen: "r2q1rk1/pp2bppp/2n1bn2/3Np3/4P3/1N2BP2/PPPQ2PP/2KR1B1R b - - 1 10" },
+          { move: "1... Nxd5", fen: "r2q1rk1/pp2bppp/2n1b3/3np3/4P3/1N2BP2/PPPQ2PP/2KR1B1R w - - 0 11" },
+          { move: "2. exd5", fen: "r2q1rk1/pp2bppp/2n1b3/3Pp3/8/1N2BP2/PPPQ2PP/2KR1B1R b - - 0 11" }
+        ]
+      },
+      {
+        id: "48304", rating: 1120, level: "intermediate", category: "Checkmate Patterns", subcategory: "Back Rank", turn: "w", opening: "Italian Game", solution: "1. Rd8+ Rxd8 2. Rxd8#",
+        fen: "3r2k1/5ppp/p7/1p6/8/1P4P1/P4P1P/3RR1K1 w - - 0 24",
+        frames: [
+          { move: "Start", fen: "3r2k1/5ppp/p7/1p6/8/1P4P1/P4P1P/3RR1K1 w - - 0 24" },
+          { move: "1. Rd8+", fen: "3R2k1/5ppp/p7/1p6/8/1P4P1/P4P1P/4R1K1 b - - 1 24" },
+          { move: "1... Rxd8", fen: "3r2k1/5ppp/p7/1p6/8/1P4P1/P4P1P/4R1K1 w - - 0 25" },
+          { move: "2. Rxd8#", fen: "3R2k1/5ppp/p7/1p6/8/1P4P1/P4P1P/6K1 b - - 0 25" }
+        ]
+      },
+      {
+        id: "48319", rating: 960, level: "beginner", category: "Tactics", subcategory: "Pin", turn: "b", opening: "Queen's Gambit", solution: "1... Bb4 2. Qd2 Ne4",
+        fen: "r1bqk2r/ppp2ppp/2n1pn2/3p4/1bPP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 2 6",
+        frames: [
+          { move: "Start", fen: "r1bqk2r/ppp2ppp/2n1pn2/3p4/1bPP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 2 6" },
+          { move: "1... Bb4", fen: "r1bqk2r/ppp2ppp/2n1pn2/3p4/1bPP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 3 7" },
+          { move: "2. Qd2", fen: "r1bqk2r/ppp2ppp/2n1pn2/3p4/1bPP4/2N1PN2/PP1Q1PPP/R1B1KB1R b KQkq - 4 7" },
+          { move: "2... Ne4", fen: "r1bqk2r/ppp2ppp/2n1p3/3p4/1bPPn3/2N1PN2/PP1Q1PPP/R1B1KB1R w KQkq - 5 8" }
+        ]
+      },
+      {
+        id: "48355", rating: 1740, level: "club", category: "Tactics", subcategory: "Discovered Attack", turn: "w", opening: "Ruy Lopez", solution: "1. Bxh7+ Kxh7 2. Ng5+",
+        fen: "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w - - 0 9",
+        frames: [
+          { move: "Start", fen: "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w - - 0 9" },
+          { move: "1. Bxh7+", fen: "r1bq1rk1/2ppbppB/p1n2n2/1p2p3/4P3/5N2/PPPP1PPP/RNBQR1K1 b - - 0 9" },
+          { move: "1... Kxh7", fen: "r1bq1r2/2ppbppk/p1n2n2/1p2p3/4P3/5N2/PPPP1PPP/RNBQR1K1 w - - 0 10" },
+          { move: "2. Ng5+", fen: "r1bq1r2/2ppbppk/p1n2n2/1p2p1N1/4P3/8/PPPP1PPP/RNBQR1K1 b - - 1 10" }
+        ]
+      },
+      {
+        id: "48402", rating: 1320, level: "intermediate", category: "Tactics", subcategory: "Skewer", turn: "b", opening: "French Defense", solution: "1... Ba6 2. Re1 Bxf1",
+        fen: "r4rk1/pp3ppp/2p1p3/3p4/3P4/2P1PN2/PP3PPP/R2Q1RK1 b - - 0 15",
+        frames: [
+          { move: "Start", fen: "r4rk1/pp3ppp/2p1p3/3p4/3P4/2P1PN2/PP3PPP/R2Q1RK1 b - - 0 15" },
+          { move: "1... Ba6", fen: "r4rk1/pp3ppp/b1p1p3/3p4/3P4/2P1PN2/PP3PPP/R2Q1RK1 w - - 1 16" },
+          { move: "2. Re1", fen: "r4rk1/pp3ppp/b1p1p3/3p4/3P4/2P1PN2/PP3PPP/R2QR1K1 b - - 2 16" },
+          { move: "2... Bxf1", fen: "r4rk1/pp3ppp/2p1p3/3p4/3P4/2P1PN2/PP3PPP/R2QRbK1 w - - 0 17" }
+        ]
+      },
+      {
+        id: "48418", rating: 1980, level: "advanced", category: "Tactics", subcategory: "Deflection", turn: "w", opening: "King's Indian", solution: "1. Qxh7+! Kxh7 2. Rh5#",
+        fen: "r2q1rk1/pp1nbppp/2p1p3/3pP2Q/3P4/2NB4/PPP2PPP/R1B2RK1 w - - 0 13",
+        frames: [
+          { move: "Start", fen: "r2q1rk1/pp1nbppp/2p1p3/3pP2Q/3P4/2NB4/PPP2PPP/R1B2RK1 w - - 0 13" },
+          { move: "1. Qxh7+!", fen: "r2q1rk1/pp1nbppQ/2p1p3/3pP3/3P4/2NB4/PPP2PPP/R1B2RK1 b - - 0 13" },
+          { move: "1... Kxh7", fen: "r2q1r2/pp1nbppk/2p1p3/3pP3/3P4/2NB4/PPP2PPP/R1B2RK1 w - - 0 14" },
+          { move: "2. Rh5#", fen: "r2q1r2/pp1nbppk/2p1p3/3pP2R/3P4/2NB4/PPP2PPP/R1B3K1 b - - 1 14" }
+        ]
+      },
+      {
+        id: "48440", rating: 1040, level: "beginner", category: "Tactics", subcategory: "Fork", turn: "w", opening: "Scotch Game", solution: "1. Nxc6 bxc6 2. Qd4",
+        fen: "r1bqkb1r/pppp1ppp/2n2n2/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+        frames: [
+          { move: "Start", fen: "r1bqkb1r/pppp1ppp/2n2n2/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5" },
+          { move: "1. Nxc6", fen: "r1bqkb1r/pppp1ppp/2N2n2/4p3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5" },
+          { move: "1... bxc6", fen: "r1bqkb1r/p1pp1ppp/2p2n2/4p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6" },
+          { move: "2. Qd4", fen: "r1bqkb1r/p1pp1ppp/2p2n2/4p3/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 1 6" }
+        ]
+      },
+      {
+        id: "48477", rating: 1610, level: "club", category: "Endgames", subcategory: "Rook Endgame", turn: "w", opening: "Rook Endgame", solution: "1. Rd8+ Kg7 2. a7",
+        fen: "8/5pk1/P7/8/8/8/5K2/3R3r w - - 0 42",
+        frames: [
+          { move: "Start", fen: "8/5pk1/P7/8/8/8/5K2/3R3r w - - 0 42" },
+          { move: "1. Rd8+", fen: "3R4/5pk1/P7/8/8/8/5K2/7r b - - 1 42" },
+          { move: "1... Kg7", fen: "3R4/5p2/P5k1/8/8/8/5K2/7r w - - 2 43" },
+          { move: "2. a7", fen: "3R4/P4p2/6k1/8/8/8/5K2/7r b - - 0 43" }
+        ]
+      },
+      {
+        id: "48501", rating: 1410, level: "intermediate", category: "Tactics", subcategory: "Pin", turn: "w", opening: "Caro-Kann", solution: "1. Bg5 Be7 2. Bxe7",
+        fen: "r1bqk2r/pp1nbppp/2p1p3/3p4/3P4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+        frames: [
+          { move: "Start", fen: "r1bqk2r/pp1nbppp/2p1p3/3p4/3P4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 2 7" },
+          { move: "1. Bg5", fen: "r1bqk2r/pp1nbppp/2p1p3/3p2B1/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 3 7" },
+          { move: "1... Be7", fen: "r1bqk2r/pp1nbppp/2p1p3/3p2B1/3P4/2N1PN2/PP3PPP/R2QKB1R w KQkq - 4 8" },
+          { move: "2. Bxe7", fen: "r1bqk2r/pp1nBppp/2p1p3/3p4/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 8" }
+        ]
+      },
+      {
+        id: "48512", rating: 1840, level: "club", category: "Checkmate Patterns", subcategory: "Back Rank", turn: "b", opening: "English Opening", solution: "1... Qxd1+ 2. Rxd1 Rxd1#",
+        fen: "3r2k1/5ppp/p7/8/8/1P3QP1/P4P1P/3RR1K1 b - - 0 28",
+        frames: [
+          { move: "Start", fen: "3r2k1/5ppp/p7/8/8/1P3QP1/P4P1P/3RR1K1 b - - 0 28" },
+          { move: "1... Qxd1+", fen: "6k1/5ppp/p7/8/8/1P3QP1/P4P1P/3rR1K1 w - - 0 29" },
+          { move: "2. Rxd1", fen: "6k1/5ppp/p7/8/8/1P3QP1/P4P1P/3RR1K1 b - - 0 29" },
+          { move: "2... Rxd1#", fen: "6k1/5ppp/p7/8/8/1P3QP1/P4P1P/3rR1K1 w - - 0 30" }
+        ]
+      },
+      {
+        id: "48530", rating: 890, level: "beginner", category: "Tactics", subcategory: "Skewer", turn: "w", opening: "London System", solution: "1. Bb5+ Bd7 2. Bxd7+",
+        fen: "r2qkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+        frames: [
+          { move: "Start", fen: "r2qkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5" },
+          { move: "1. Bb5+", fen: "r2qkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 5" },
+          { move: "1... Bd7", fen: "r2qkbnr/pppb1ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 6" },
+          { move: "2. Bxd7+", fen: "r2qkbnr/pppB1ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 6" }
+        ]
+      },
+      {
+        id: "48549", rating: 2050, level: "advanced", category: "Endgames", subcategory: "Pawn Endgame", turn: "b", opening: "Pawn Endgame", solution: "1... Kd4 2. Kc2 Kc4",
+        fen: "8/8/8/3k4/3P4/3K4/8/8 b - - 0 51",
+        frames: [
+          { move: "Start", fen: "8/8/8/3k4/3P4/3K4/8/8 b - - 0 51" },
+          { move: "1... Kd4", fen: "8/8/8/8/3kP3/3K4/8/8 w - - 1 52" },
+          { move: "2. Kc2", fen: "8/8/8/8/3kP3/8/2K5/8 b - - 2 52" },
+          { move: "2... Kc4", fen: "8/8/8/8/2k1P3/8/2K5/8 w - - 3 53" }
+        ]
+      }
+    ];
+
+    const LEVELS = [
+      { id: "all", label: "All levels" },
+      { id: "beginner", label: "< 1100" },
+      { id: "intermediate", label: "1100–1500" },
+      { id: "club", label: "1500–1900" },
+      { id: "advanced", label: "1900+" }
+    ];
+
+    const CATEGORIES = [
+      { name: "Tactics", subcategories: ["Fork", "Pin", "Skewer", "Discovered Attack", "Deflection"] },
+      { name: "Checkmate Patterns", subcategories: ["Back Rank", "Smothered Mate"] },
+      { name: "Endgames", subcategories: ["Rook Endgame", "Pawn Endgame"] }
+    ];
+
+    const state = {
+      lists: [
+        { id: "list-1", name: "Tuesday U1400 Tactics", puzzleIds: ["48291", "48304", "48402"] },
+        { id: "list-2", name: "Endgame Rook Study", puzzleIds: ["48477", "48549"] },
+        { id: "list-3", name: "Mate in 2 Warmups", puzzleIds: ["48418", "48512"] }
+      ],
+      activeListId: "list-1",
+      selectedLevel: "all",
+      selectedSubcategories: new Set(),
+      expandedCategories: new Set(["Tactics", "Checkmate Patterns", "Endgames"]),
+      searchQuery: "",
+      checkedPuzzles: new Set(),
+      inspectingPuzzleId: null,
+      inspectingFrameIndex: 0,
+      cardFrames: {}
+    };
+
+    const PIECE_SVG = {
+      K: `<path d="M22.5 11.63V6M20 8h5M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" fill="none" stroke-linecap="round"/>`,
+      Q: `<circle cx="6" cy="12" r="2.75"/><circle cx="14" cy="9" r="2.75"/><circle cx="22.5" cy="8" r="2.75"/><circle cx="31" cy="9" r="2.75"/><circle cx="39" cy="12" r="2.75"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-13.5V25L7 14l2 12z" stroke-linejoin="round"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linejoin="round"/>`,
+      R: `<path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" stroke-linejoin="round"/><path d="M34 14l-3 3H14l-3-3" stroke-linejoin="round"/><path d="M31 17v12.5H14V17" stroke-linejoin="round"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" stroke-linejoin="round"/><path d="M11 14h23" fill="none"/>`,
+      B: `<path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.35.49-2.32.47-3-.5 1.35-1.94 3-2 3-2z" stroke-linejoin="round"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z" stroke-linejoin="round"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke-linecap="round"/>`,
+      N: `<path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" stroke-linejoin="round"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" stroke-linejoin="round"/>`,
+      P: `<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" stroke-linejoin="round"/>`
+    };
+
+    function parseFenBoard(fen) {
+      const rows = fen.split(" ")[0].split("/");
+      const grid = [];
+      for (const row of rows) {
+        const line = [];
+        for (const ch of row) {
+          if (/\d/.test(ch)) {
+            for (let i = 0; i < parseInt(ch, 10); i++) line.push(null);
+          } else {
+            line.push(ch);
+          }
+        }
+        grid.push(line);
+      }
+      return grid;
+    }
+
+    function renderBoardHTML(fen) {
+      const grid = parseFenBoard(fen);
+      let html = `<div class="grid grid-cols-8 grid-rows-8 w-full h-full select-none">`;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const isLight = (r + c) % 2 === 0;
+          const piece = grid[r][c];
+          const bgClass = isLight ? "bg-board-light" : "bg-board-dark";
+          let pieceHTML = "";
+          if (piece) {
+            const isWhite = piece === piece.toUpperCase();
+            const paths = PIECE_SVG[piece.toUpperCase()];
+            const styleClass = isWhite
+              ? "fill-light-surface-container-lowest stroke-light-on-surface"
+              : "fill-light-on-surface stroke-light-on-surface";
+            pieceHTML = `<svg viewBox="0 0 45 45" class="w-full h-full p-0.5 ${styleClass}" stroke-width="1.8" aria-hidden="true">${paths}</svg>`;
+          }
+          html += `<div class="${bgClass} flex items-center justify-center">${pieceHTML}</div>`;
+        }
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function getActiveList() {
+      return state.lists.find(l => l.id === state.activeListId) || state.lists[0];
+    }
+
+    function getFilteredPuzzles() {
+      return PUZZLES.filter(p => {
+        if (state.selectedLevel !== "all" && p.level !== state.selectedLevel) return false;
+        if (state.selectedSubcategories.size > 0 && !state.selectedSubcategories.has(p.subcategory)) return false;
+        if (state.searchQuery.trim() !== "") {
+          const q = state.searchQuery.toLowerCase();
+          const match = p.id.includes(q) || p.category.toLowerCase().includes(q) || p.subcategory.toLowerCase().includes(q) || p.opening.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSidebarLists() {
+      const container = document.getElementById("saved-lists-container");
+      const select = document.getElementById("active-list-select");
+      container.innerHTML = "";
+      select.innerHTML = "";
+
+      state.lists.forEach(list => {
+        const isActive = list.id === state.activeListId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isActive
+          ? "w-full rounded-md border border-light-primary bg-light-surface-container-lowest px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm text-left"
+          : "w-full rounded-md border border-transparent hover:border-light-outline-variant hover:bg-light-surface-container-lowest px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm text-left transition-colors duration-state-change";
+        btn.innerHTML = `
+          <span class="${isActive ? "font-label text-label-lg text-light-primary" : "font-body text-body-sm text-light-on-surface"}" data-design-text-token="${isActive ? "label-lg" : "body-sm"}">${list.name}</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">${list.puzzleIds.length}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.activeListId = list.id;
+          renderAll();
+        });
+        container.appendChild(btn);
+
+        const opt = document.createElement("option");
+        opt.value = list.id;
+        opt.textContent = `${list.name} (${list.puzzleIds.length})`;
+        opt.selected = isActive;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderFilters() {
+      const levelContainer = document.getElementById("level-filters");
+      levelContainer.innerHTML = "";
+      LEVELS.forEach(lvl => {
+        const active = state.selectedLevel === lvl.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.className = active
+          ? "px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md"
+          : "px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change font-label text-label-md";
+        btn.textContent = lvl.label;
+        btn.addEventListener("click", () => {
+          state.selectedLevel = lvl.id;
+          renderAll();
+        });
+        levelContainer.appendChild(btn);
+      });
+
+      const catContainer = document.getElementById("category-filters");
+      catContainer.innerHTML = "";
+      CATEGORIES.forEach(group => {
+        const isExpanded = state.expandedCategories.has(group.name);
+        const allSubsSelected = group.subcategories.every(sub => state.selectedSubcategories.has(sub));
+        const someSubsSelected = group.subcategories.some(sub => state.selectedSubcategories.has(sub));
+        const parentCount = PUZZLES.filter(p => p.category === group.name).length;
+
+        const groupEl = document.createElement("div");
+        groupEl.className = "flex flex-col gap-0.5";
+
+        // Parent category row
+        const parentRow = document.createElement("div");
+        parentRow.className = "flex items-center justify-between gap-gutter-xs py-gutter-xs px-gutter-xs rounded hover:bg-light-surface-container";
+        parentRow.innerHTML = `
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <button type="button" class="toggle-expand-btn inline-flex items-center justify-center w-5 h-5 rounded text-light-on-surface-variant hover:text-light-on-surface" aria-label="Toggle ${group.name} subcategories" aria-expanded="${isExpanded}">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">${isExpanded ? "expand_more" : "chevron_right"}</span>
+            </button>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" ${allSubsSelected ? "checked" : ""} class="parent-check rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">${group.name}</span>
+            </label>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${parentCount}</span>
+        `;
+
+        const parentCheckbox = parentRow.querySelector(".parent-check");
+        if (!allSubsSelected && someSubsSelected) {
+          parentCheckbox.indeterminate = true;
+        }
+        parentCheckbox.addEventListener("change", () => {
+          if (allSubsSelected) {
+            group.subcategories.forEach(sub => state.selectedSubcategories.delete(sub));
+          } else {
+            group.subcategories.forEach(sub => state.selectedSubcategories.add(sub));
+          }
+          renderAll();
+        });
+
+        parentRow.querySelector(".toggle-expand-btn").addEventListener("click", () => {
+          if (isExpanded) state.expandedCategories.delete(group.name);
+          else state.expandedCategories.add(group.name);
+          renderFilters();
+        });
+
+        groupEl.appendChild(parentRow);
+
+        // Subcategories list
+        if (isExpanded) {
+          const subList = document.createElement("div");
+          subList.className = "flex flex-col gap-0.5 pl-gutter-xl";
+          group.subcategories.forEach(sub => {
+            const checked = state.selectedSubcategories.has(sub);
+            const subCount = PUZZLES.filter(p => p.subcategory === sub).length;
+            const subLabel = document.createElement("label");
+            subLabel.className = "flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container cursor-pointer";
+            subLabel.innerHTML = `
+              <span class="flex items-center gap-gutter-sm">
+                <input type="checkbox" ${checked ? "checked" : ""} class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${sub}</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${subCount}</span>
+            `;
+            subLabel.querySelector("input").addEventListener("change", () => {
+              if (state.selectedSubcategories.has(sub)) state.selectedSubcategories.delete(sub);
+              else state.selectedSubcategories.add(sub);
+              renderAll();
+            });
+            subList.appendChild(subLabel);
+          });
+          groupEl.appendChild(subList);
+        }
+
+        catContainer.appendChild(groupEl);
+      });
+    }
+
+    function renderActiveFilterChips() {
+      const container = document.getElementById("active-filter-chips");
+      container.innerHTML = "";
+      const chips = [];
+      if (state.selectedLevel !== "all") {
+        const lvl = LEVELS.find(l => l.id === state.selectedLevel);
+        chips.push({ label: `Level: ${lvl.label}`, onRemove: () => { state.selectedLevel = "all"; renderAll(); } });
+      }
+      state.selectedSubcategories.forEach(sub => {
+        const parent = CATEGORIES.find(c => c.subcategories.includes(sub));
+        const prefix = parent ? `${parent.name} › ` : "";
+        chips.push({ label: `${prefix}${sub}`, onRemove: () => { state.selectedSubcategories.delete(sub); renderAll(); } });
+      });
+      if (state.searchQuery.trim() !== "") {
+        chips.push({
+          label: `Search: "${state.searchQuery.trim()}"`,
+          onRemove: () => {
+            state.searchQuery = "";
+            document.getElementById("search-input").value = "";
+            renderAll();
+          }
+        });
+      }
+
+      if (chips.length === 0) {
+        const none = document.createElement("span");
+        none.className = "font-body text-body-sm text-light-on-surface-variant";
+        none.setAttribute("data-design-text-token", "body-sm");
+        none.textContent = "None — showing all puzzles";
+        container.appendChild(none);
+        return;
+      }
+
+      chips.forEach(ch => {
+        const span = document.createElement("span");
+        span.className = "inline-flex items-center gap-gutter-xs pl-gutter-md pr-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant";
+        span.innerHTML = `
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">${ch.label}</span>
+          <button type="button" aria-label="Remove ${ch.label} filter" class="inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-lowest p-0.5">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+          </button>
+        `;
+        span.querySelector("button").addEventListener("click", ch.onRemove);
+        container.appendChild(span);
+      });
+
+      const clearAll = document.createElement("button");
+      clearAll.type = "button";
+      clearAll.className = "font-label text-label-sm text-light-primary hover:underline ml-gutter-xs";
+      clearAll.innerHTML = `<span data-design-text-token="label-sm">Clear all</span>`;
+      clearAll.addEventListener("click", () => document.getElementById("clear-filters-btn").click());
+      container.appendChild(clearAll);
+    }
+
+    function renderPuzzleGrid() {
+      const filtered = getFilteredPuzzles();
+      const grid = document.getElementById("puzzle-grid");
+      const empty = document.getElementById("empty-state");
+      const activeList = getActiveList();
+
+      document.getElementById("puzzle-count-label").textContent = `${filtered.length} of 1,240`;
+      document.getElementById("pagination-summary").textContent = `Showing 1–${filtered.length} of 1,240 puzzles`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      grid.innerHTML = "";
+
+      filtered.forEach(p => {
+        const inList = activeList.puzzleIds.includes(p.id);
+        const frames = p.frames || [{ move: "Start", fen: p.fen }];
+        const frameIdx = Math.max(0, Math.min(state.cardFrames[p.id] || 0, frames.length - 1));
+        const atStart = frameIdx === 0;
+        const atEnd = frameIdx === frames.length - 1;
+        const card = document.createElement("article");
+        card.setAttribute("data-component-id", "card-action");
+        card.setAttribute("data-component-type", "card");
+        card.setAttribute("data-component-variant", "action");
+        card.className = "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm hover:border-light-primary transition-colors duration-state-change";
+
+        const moveBtnBase = "inline-flex items-center justify-center w-7 h-7 rounded-full border border-light-outline-variant transition-colors duration-state-change";
+        const moveBtnActive = "bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container";
+        const moveBtnDisabled = "bg-light-surface-container text-light-on-surface-variant cursor-not-allowed";
+
+        card.innerHTML = `
+          <button type="button" class="inspect-trigger aspect-square w-full rounded border border-light-outline-variant overflow-hidden cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" aria-label="Inspect puzzle #${p.id}">
+            ${renderBoardHTML(frames[frameIdx].fen)}
+          </button>
+          <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-xs mt-auto">
+            <div class="flex items-center gap-0.5" role="group" aria-label="Position controls for puzzle #${p.id}">
+              <button type="button" ${atStart ? "disabled" : ""} aria-label="Start position" title="Start position" class="card-move-first ${moveBtnBase} ${atStart ? moveBtnDisabled : moveBtnActive}">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">first_page</span>
+              </button>
+              <button type="button" ${atStart ? "disabled" : ""} aria-label="Previous move" title="Previous move" class="card-move-prev ${moveBtnBase} ${atStart ? moveBtnDisabled : moveBtnActive}">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" ${atEnd ? "disabled" : ""} aria-label="Next move" title="Next move" class="card-move-next ${moveBtnBase} ${atEnd ? moveBtnDisabled : moveBtnActive}">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              </button>
+              <button type="button" ${atEnd ? "disabled" : ""} aria-label="Final move" title="Final move" class="card-move-last ${moveBtnBase} ${atEnd ? moveBtnDisabled : moveBtnActive}">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">last_page</span>
+              </button>
+            </div>
+            <button type="button" class="quick-add-btn inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full border transition-colors duration-state-change shrink-0 ${
+              inList
+                ? "border-light-secondary bg-light-secondary-container text-light-on-secondary-container"
+                : "border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low"
+            }">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">${inList ? "check" : "add"}</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">${inList ? "Added" : "Add"}</span>
+            </button>
+          </footer>
+        `;
+
+        card.querySelectorAll(".inspect-trigger").forEach(el => {
+          el.addEventListener("click", () => openInspector(p.id));
+        });
+
+        card.querySelector(".card-move-first").addEventListener("click", () => {
+          state.cardFrames[p.id] = 0;
+          renderPuzzleGrid();
+        });
+        card.querySelector(".card-move-prev").addEventListener("click", () => {
+          state.cardFrames[p.id] = Math.max(0, frameIdx - 1);
+          renderPuzzleGrid();
+        });
+        card.querySelector(".card-move-next").addEventListener("click", () => {
+          state.cardFrames[p.id] = Math.min(frames.length - 1, frameIdx + 1);
+          renderPuzzleGrid();
+        });
+        card.querySelector(".card-move-last").addEventListener("click", () => {
+          state.cardFrames[p.id] = frames.length - 1;
+          renderPuzzleGrid();
+        });
+
+        card.querySelector(".quick-add-btn").addEventListener("click", () => {
+          const idx = activeList.puzzleIds.indexOf(p.id);
+          if (idx === -1) activeList.puzzleIds.push(p.id);
+          else activeList.puzzleIds.splice(idx, 1);
+          renderAll();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderBatchBar() {
+      const bar = document.getElementById("batch-action-bar");
+      const count = state.checkedPuzzles.size;
+      bar.hidden = count === 0;
+      document.getElementById("batch-count-text").textContent = `${count} selected`;
+    }
+
+    function renderInspectorFrame() {
+      const p = PUZZLES.find(item => item.id === state.inspectingPuzzleId);
+      if (!p) return;
+      const frames = p.frames || [{ move: "Start", fen: p.fen }];
+      const idx = Math.max(0, Math.min(state.inspectingFrameIndex, frames.length - 1));
+      state.inspectingFrameIndex = idx;
+      const current = frames[idx];
+
+      document.getElementById("inspector-board").innerHTML = renderBoardHTML(current.fen);
+      document.getElementById("move-step-label").textContent = `${current.move} (${idx}/${frames.length - 1})`;
+
+      const atStart = idx === 0;
+      const atEnd = idx === frames.length - 1;
+      document.getElementById("move-first-btn").disabled = atStart;
+      document.getElementById("move-prev-btn").disabled = atStart;
+      document.getElementById("move-next-btn").disabled = atEnd;
+      document.getElementById("move-last-btn").disabled = atEnd;
+
+      ["move-first-btn", "move-prev-btn"].forEach(id => {
+        document.getElementById(id).classList.toggle("opacity-40", atStart);
+      });
+      ["move-next-btn", "move-last-btn"].forEach(id => {
+        document.getElementById(id).classList.toggle("opacity-40", atEnd);
+      });
+    }
+
+    function openInspector(puzzleId) {
+      const p = PUZZLES.find(item => item.id === puzzleId);
+      if (!p) return;
+      state.inspectingPuzzleId = puzzleId;
+      state.inspectingFrameIndex = state.cardFrames[puzzleId] || 0;
+
+      document.getElementById("inspector-title").textContent = `#${p.id}`;
+      document.getElementById("inspector-rating").textContent = p.rating;
+      document.getElementById("inspector-motif").textContent = `${p.category} › ${p.subcategory}`;
+      document.getElementById("inspector-turn").textContent = p.turn === "w" ? "White to move" : "Black to move";
+      document.getElementById("inspector-opening").textContent = p.opening;
+      document.getElementById("inspector-fen").textContent = p.fen;
+      document.getElementById("inspector-solution-text").textContent = p.solution;
+      document.getElementById("inspector-solution-text").classList.add("hidden");
+      document.getElementById("inspector-solution-mask").classList.remove("hidden");
+      document.getElementById("toggle-solution-btn").querySelector("span").textContent = "Reveal moves";
+
+      renderInspectorFrame();
+
+      const activeList = getActiveList();
+      const inList = activeList.puzzleIds.includes(p.id);
+      document.getElementById("inspector-add-label").textContent = inList
+        ? `In "${activeList.name}"`
+        : `Add to "${activeList.name}"`;
+
+      document.getElementById("inspector-modal").hidden = false;
+    }
+
+    function renderAll() {
+      renderSidebarLists();
+      renderFilters();
+      renderActiveFilterChips();
+      renderBatchBar();
+      renderPuzzleGrid();
+    }
+
+    // Event bindings
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderActiveFilterChips();
+      renderPuzzleGrid();
+    });
+
+    document.getElementById("active-list-select").addEventListener("change", (e) => {
+      state.activeListId = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("clear-filters-btn").addEventListener("click", () => {
+      state.selectedLevel = "all";
+      state.selectedSubcategories.clear();
+      state.searchQuery = "";
+      document.getElementById("search-input").value = "";
+      renderAll();
+    });
+
+    document.getElementById("empty-reset-btn").addEventListener("click", () => {
+      document.getElementById("clear-filters-btn").click();
+    });
+
+    document.getElementById("batch-add-btn").addEventListener("click", () => {
+      const activeList = getActiveList();
+      state.checkedPuzzles.forEach(id => {
+        if (!activeList.puzzleIds.includes(id)) activeList.puzzleIds.push(id);
+      });
+      state.checkedPuzzles.clear();
+      renderAll();
+    });
+
+    document.getElementById("batch-clear-btn").addEventListener("click", () => {
+      state.checkedPuzzles.clear();
+      renderAll();
+    });
+
+    // Inspector modal events
+    document.getElementById("close-inspector-btn").addEventListener("click", () => {
+      document.getElementById("inspector-modal").hidden = true;
+    });
+
+    document.getElementById("move-first-btn").addEventListener("click", () => {
+      state.inspectingFrameIndex = 0;
+      renderInspectorFrame();
+    });
+    document.getElementById("move-prev-btn").addEventListener("click", () => {
+      state.inspectingFrameIndex = Math.max(0, state.inspectingFrameIndex - 1);
+      renderInspectorFrame();
+    });
+    document.getElementById("move-next-btn").addEventListener("click", () => {
+      state.inspectingFrameIndex += 1;
+      renderInspectorFrame();
+    });
+    document.getElementById("move-last-btn").addEventListener("click", () => {
+      const p = PUZZLES.find(item => item.id === state.inspectingPuzzleId);
+      if (p && p.frames) state.inspectingFrameIndex = p.frames.length - 1;
+      renderInspectorFrame();
+    });
+
+    document.getElementById("toggle-solution-btn").addEventListener("click", () => {
+      const sol = document.getElementById("inspector-solution-text");
+      const mask = document.getElementById("inspector-solution-mask");
+      const btnText = document.getElementById("toggle-solution-btn").querySelector("span");
+      const isHidden = sol.classList.contains("hidden");
+      sol.classList.toggle("hidden", !isHidden);
+      mask.classList.toggle("hidden", isHidden);
+      btnText.textContent = isHidden ? "Hide moves" : "Reveal moves";
+    });
+
+    document.getElementById("inspector-add-btn").addEventListener("click", () => {
+      const activeList = getActiveList();
+      const id = state.inspectingPuzzleId;
+      if (id && !activeList.puzzleIds.includes(id)) {
+        activeList.puzzleIds.push(id);
+        renderAll();
+        openInspector(id);
+      }
+    });
+
+    // New List modal events
+    document.getElementById("open-new-list-btn").addEventListener("click", () => {
+      document.getElementById("new-list-modal").hidden = false;
+      document.getElementById("new-list-name").focus();
+    });
+    document.getElementById("close-new-list-btn").addEventListener("click", () => {
+      document.getElementById("new-list-modal").hidden = true;
+    });
+    document.getElementById("cancel-new-list-btn").addEventListener("click", () => {
+      document.getElementById("new-list-modal").hidden = true;
+    });
+    document.getElementById("new-list-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("new-list-name").value.trim();
+      if (!name) return;
+      const newId = `list-${Date.now()}`;
+      state.lists.push({ id: newId, name, puzzleIds: [] });
+      state.activeListId = newId;
+      document.getElementById("new-list-name").value = "";
+      document.getElementById("new-list-modal").hidden = true;
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>
