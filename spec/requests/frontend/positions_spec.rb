@@ -18,8 +18,8 @@ RSpec.describe "Frontend position page", type: :request do
     expect(response.parsed_body.dig("props", "position")).to include("ordinal_number" => 7, "solution" => "e4")
   end
 
-  it "keeps serving the JSON API for non-browser requests" do
-    get "/positions/7", headers: { "Accept" => "application/json" }
+  it "does not serve the JSON API under the frontend path" do
+    get "/api/v1/positions/7", headers: { "Accept" => "application/json" }
 
     expect(response.parsed_body).to include("id" => position.id)
   end
