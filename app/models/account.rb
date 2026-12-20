@@ -1,3 +1,3 @@
 class Account < ApplicationRecord
-  devise :database_authenticatable, :registerable, :validatable, :lockable
+  devise :database_authenticatable, :validatable, :lockable
 end

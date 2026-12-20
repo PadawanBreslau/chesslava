@@ -5,19 +5,14 @@ RSpec.describe "Authentication", type: :request do
   let(:password) { "example passphrase" }
   let(:admin_password) { "different example passphrase" }
 
-  it "allows account self-registration without creating an administrator" do
-    expect {
-      post account_registration_path, params: { account: { email: email, password: password, password_confirmation: password } }
-    }.to change(Account, :count).by(1).and change(Administrator, :count).by(0)
-
-    expect(response).to have_http_status(:redirect)
-    expect(Account.find_by!(email: email)).to be_valid_password(password)
+  it "does not expose self-registration for either role" do
     expect(get("/administrators/sign_up")).to eq(404)
+    expect(get("/accounts/sign_up")).to eq(404)
   end
 
   it "keeps account and administrator credentials and sessions separate" do
-    Account.create!(email: email, password: password)
-    administrator = Administrator.create!(email: email, password: admin_password)
+    create(:account, email: email, password: password)
+    administrator = create(:administrator, email: email, password: admin_password)
     expect(administrator.reload.encrypted_password).not_to eq(admin_password)
 
     post administrator_session_path, params: { administrator: { email: email, password: password } }, as: :json
