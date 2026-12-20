@@ -2,3 +2,15 @@
 
 @plugin '@tailwindcss/typography';
 @plugin '@tailwindcss/forms';
+
+@theme {
+  --color-studio-bg: #fff8f6;
+  --color-studio-panel: #fff0ed;
+  --color-studio-accent: #ffe9e4;
+  --color-studio-border: #dec0b9;
+  --color-studio-ink: #241916;
+  --color-studio-muted: #57423d;
+  --color-studio-primary: #88260f;
+  --color-studio-board-light: #f6efea;
+  --color-studio-board-dark: #c89b84;
+}
