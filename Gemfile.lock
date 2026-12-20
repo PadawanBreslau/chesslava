@@ -457,9 +457,9 @@ DEPENDENCIES
   bundler-audit
   capybara
   debug
-  image_processing (~> 2.3)
   devise (~> 5.0.4)
   factory_bot_rails (~> 6.5)
+  image_processing (~> 2.3)
   inertia_rails (>= 3.24)
   jbuilder
   jsonb_accessor (~> 1.4)
