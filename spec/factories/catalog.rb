@@ -6,10 +6,12 @@ FactoryBot.define do
 
   factory :category do
     sequence(:name) { |number| "Category #{number}" }
+    sequence(:ordinal_number)
   end
 
   factory :subcategory do
     sequence(:name) { |number| "Subcategory #{number}" }
+    sequence(:ordinal_number)
     category
   end
 

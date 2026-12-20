@@ -32,16 +32,16 @@ RSpec.describe "Public catalog endpoints", type: :request do
   describe "GET /categories" do
     it "returns categories with subcategories and without descriptions" do
       category = create(:category, name: "Tactics", description: "Hidden")
-      create(:subcategory, category: category, name: "Pins", description: "Hidden")
-      create(:subcategory, category: category, name: "Forks")
+      create(:subcategory, category: category, name: "Pins", ordinal_number: 1, description: "Hidden")
+      create(:subcategory, category: category, name: "Forks", ordinal_number: 2)
 
       get "/categories"
 
       expect(response).to have_http_status(:ok)
       expect(json.size).to eq(1)
-      expect(json.first.keys).to match_array(%w[id name slug subcategories])
-      expect(json.first["subcategories"].map { |s| s["name"] }).to eq(%w[Forks Pins])
-      expect(json.first["subcategories"].first.keys).to match_array(%w[id name slug category_id])
+      expect(json.first.keys).to match_array(%w[id name slug ordinal_number subcategories])
+      expect(json.first["subcategories"].map { |s| s["name"] }).to eq(%w[Pins Forks])
+      expect(json.first["subcategories"].first.keys).to match_array(%w[id name slug ordinal_number category_id])
     end
   end
 
