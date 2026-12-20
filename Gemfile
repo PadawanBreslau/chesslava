@@ -5,6 +5,8 @@ gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "devise", "~> 5.0.4"
 gem "slimak", "~> 0.2.1"
 gem "jsonb_accessor", "~> 1.4"
+gem "blueprinter", "~> 1.3"
+gem "pagy", "~> 43.0"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record
