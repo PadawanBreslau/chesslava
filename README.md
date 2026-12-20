@@ -15,3 +15,25 @@ subcategories.
 
 Use `PositionsQuery.call(level:, category:, subcategory:)` to search positions by
 taxonomy. Filters accept records or IDs and can be combined.
+
+## Chess board component (gchessboard)
+
+The [`gchessboard`](https://mganjoo.github.io/gchessboard/) package is installed as a
+dependency. It provides a dependency-free `<g-chess-board>` web component with click,
+drag and keyboard input.
+
+Install it with `npm install` (already listed in `package.json`). To register the
+component in the frontend bundle, import it once in application JS:
+
+```js
+import "gchessboard";
+```
+
+Then render a board with a FEN position, enabling interaction with the `interactive` attribute:
+
+```html
+<g-chess-board fen="start" interactive></g-chess-board>
+```
+
+In React pages, pass the FEN as an attribute (for example `<g-chess-board fen={fen} interactive />`).
+Position-specific props and events are documented in the [API docs](https://mganjoo.github.io/gchessboard/api/).

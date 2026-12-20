@@ -4,7 +4,9 @@ Rails.application.routes.draw do
 
   root "inertia_example#index"
   get "inertia-example", to: "inertia_example#index"
-  scope module: :public do
+  get "positions/:id", to: "frontend/positions#show"
+
+  scope "api/v1", module: :public, as: :api_v1 do
     get "positions", to: "positions#index"
     get "positions/:id", to: "positions#show"
     get "levels", to: "levels#index"
