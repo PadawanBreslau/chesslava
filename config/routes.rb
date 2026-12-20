@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  devise_for :accounts
+  devise_for :administrators
+
   root 'inertia_example#index'
   get 'inertia-example', to: 'inertia_example#index'
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
