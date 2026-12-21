@@ -9,6 +9,7 @@ class Position < ApplicationRecord
   has_and_belongs_to_many :levels
   has_and_belongs_to_many :direct_categories, class_name: "Category"
   has_and_belongs_to_many :subcategories
+  has_and_belongs_to_many :position_lists
 
   validates :ordinal_number, numericality: { only_integer: true }, uniqueness: true
   validates :fen, presence: true, uniqueness: true, fen: true
