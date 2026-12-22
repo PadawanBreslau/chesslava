@@ -44,7 +44,7 @@ RSpec.describe "Studio settings", type: :request do
         creator_contact: "coach@example.com", printable_footer_note: "Write down your solution."
       }
 
-      patch settings_path, params: { settings: preferences.merge(creator, id: other.id, email: other.email) },
+      post settings_path, params: { _method: "patch", settings: preferences.merge(creator, id: other.id, email: other.email) },
         headers: inertia_headers
 
       expect(response).to have_http_status(:see_other)
