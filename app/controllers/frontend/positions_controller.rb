@@ -1,13 +1,28 @@
 module Frontend
-  class PositionsController < InertiaController
+  class PositionsController < StudioController
     def index
-      page = [ params[:page].to_s.to_i, 1 ].max
-      render inertia: "positions/index", props: { page: page }
+      pagination, records = position_page(PositionsQuery.call)
+      props = position_props(records, pagination).merge(page: page_number)
+      render inertia: "positions/index", props: props.merge(target_list_props(records.select(:id)))
     end
 
     def show
       position = PositionFinder.call(params[:id])
-      render inertia: "positions/show", props: { position: PositionBlueprint.render_as_hash(position) }
+      props = { position: PositionBlueprint.render_as_hash(position) }
+      render inertia: "positions/show", props: props.merge(target_list_props([ position.id ]))
+    end
+
+    private
+
+    def target_list_props(position_ids)
+      list = target_list
+      { targetListId: list&.id, memberIds: list ? list.positions.where(id: position_ids).ids : [] }
+    end
+
+    def target_list
+      return unless account_signed_in?
+
+      visible_lists.find_by(id: params[:target_list].to_s) || visible_lists.first
     end
   end
 end

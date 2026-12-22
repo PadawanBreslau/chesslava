@@ -1,0 +1,34 @@
+module Frontend
+  class StudioController < InertiaController
+    include Pagy::Method
+
+    inertia_share lists: -> { list_summaries }
+
+    private
+
+    def visible_lists
+      current_account.position_lists.visible.order(:created_at, :id)
+    end
+
+    def list_summaries
+      return [] unless account_signed_in?
+
+      scope = visible_lists.left_joins(:positions).group(:id)
+                           .select("position_lists.*, COUNT(positions.id) AS position_count")
+      PositionListBlueprint.render_as_hash(scope, view: :summary)
+    end
+
+    def page_number
+      [ params[:page].to_s.to_i, 1 ].max
+    end
+
+    def position_page(scope)
+      pagy(:offset, scope.order(:ordinal_number), page: page_number)
+    end
+
+    def position_props(records, pagination)
+      { positions: PositionBlueprint.render_as_hash(records),
+        pagination: PaginationBlueprint.render_as_hash(pagination) }
+    end
+  end
+end
