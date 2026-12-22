@@ -49,7 +49,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
 
   return (
     <>
-      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
+      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           <ListSelector label={t('uiViewingList')} listId={list.id} urlFor={(id) => `/lists/${id}`} disabled={processing} />
           <p className="font-mono text-xs text-studio-muted tabular-nums" role="status">{positionCount(pagination.count)}</p>

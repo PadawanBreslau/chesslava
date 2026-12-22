@@ -34,7 +34,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
 
   return (
     <>
-      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
+      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           {targetSelection !== undefined ? (
             <>
