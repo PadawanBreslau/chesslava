@@ -23,7 +23,8 @@ module Frontend
     end
 
     def position_page(scope)
-      pagy(:offset, scope.order(:ordinal_number), page: page_number)
+      pagination, records = pagy(:offset, scope.order(:ordinal_number), page: page_number)
+      [ pagination, pagination.page > pagination.pages ? scope.none : records ]
     end
 
     def position_props(records, pagination)

@@ -3,7 +3,7 @@ module Frontend
     def index
       pagination, records = position_page(PositionsQuery.call)
       props = position_props(records, pagination).merge(page: page_number)
-      render inertia: "positions/index", props: props.merge(target_list_props(records.select(:id)))
+      render inertia: "positions/index", props: props.merge(target_list_props(records.map(&:id)))
     end
 
     def show
