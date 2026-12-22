@@ -37,6 +37,14 @@ RSpec.describe "Studio settings", type: :request do
       expect(props.fetch("defaults")).to include(defaults)
     end
 
+    it "persists changes submitted through the settings form" do
+      patch settings_path, params: { settings: { creator_name: "Saved coach", board_theme: "walnut" } },
+        headers: inertia_headers
+
+      expect(response).to redirect_to(settings_path)
+      expect(account.reload).to have_attributes(creator_name: "Saved coach", board_theme: "walnut")
+    end
+
     it "updates only the current account and shares board and notation preferences in the studio" do
       other = create(:account)
       creator = {

@@ -57,7 +57,9 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
               form.setData(formValues(defaults, true))
               form.clearErrors()
             }}>Reset defaults</button>
-            <button type="submit" className={primaryButton} disabled={form.processing}>Save settings</button>
+            <button type="submit" className={primaryButton} disabled={form.processing}>
+              {form.processing ? 'Saving changes…' : 'Save Changes'}
+            </button>
           </div>
         </header>
         <main className="p-6">
