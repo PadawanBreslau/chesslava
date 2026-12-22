@@ -46,7 +46,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
               {t('positionLibraryViewingList')} <strong className="text-studio-ink">{t('uiAllPositions')}</strong>
             </p>
           )}
-          <p className="font-mono text-xs text-studio-muted tabular-nums">{positionCount(pagination.count)}</p>
+          <p className="rounded-full bg-studio-panel px-2 py-1 font-mono text-xs text-studio-muted tabular-nums" role="status">{positionCount(pagination.count)}</p>
         </div>
         <PositionPagination pagination={pagination} urlFor={pageUrl} />
       </header>
@@ -68,7 +68,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
               return (
                 <PositionCard key={position.id} position={position} targetListId={targetSelection}>
                   {targetListId ? (
-                    <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                    <div className="ml-auto flex flex-wrap items-center gap-2">
                       <input
                         type="checkbox"
                         aria-label={t('positionLibrarySelectPosition', { number })}
