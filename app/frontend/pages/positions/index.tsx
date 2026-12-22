@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react'
 import 'gchessboard'
 import { useEffect, useState } from 'react'
 
+import SessionMenuItem from '~/components/SessionMenuItem'
 import { sideToMove } from '~/lib/fen'
 import type { Position } from '~/types/position'
 
@@ -32,6 +33,7 @@ function Sidebar() {
         <Link href="/positions" aria-current="true" className="block rounded-xl border border-studio-border bg-white px-3 py-2 text-sm font-semibold text-studio-primary hover:bg-studio-accent">
           All positions
         </Link>
+        <SessionMenuItem />
       </nav>
     </aside>
   )

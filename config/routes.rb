@@ -1,10 +1,10 @@
 Rails.application.routes.draw do
-  devise_for :accounts, skip: :registrations
+  devise_for :accounts, skip: :registrations, controllers: { sessions: "frontend/sessions" }
   devise_for :administrators
 
   root "inertia_example#index"
   get "inertia-example", to: "inertia_example#index"
-  get "positions", to: "frontend/positions#index"
+  get "positions", to: "frontend/positions#index", as: :account_root
   get "positions/:id", to: "frontend/positions#show"
 
   scope "api/v1", as: :api_v1 do
