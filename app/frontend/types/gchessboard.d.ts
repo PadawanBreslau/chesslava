@@ -5,5 +5,6 @@ declare module 'react' {
     interface IntrinsicElements {
       'g-chess-board': HTMLAttributes<HTMLElement> & { fen?: string; interactive?: boolean }
     }
+
   }
 }

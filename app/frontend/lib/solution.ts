@@ -39,3 +39,13 @@ export function solutionFens(fen: string, moves: string[]): string[] {
 
   return fens
 }
+
+export function solutionHighlights(fen: string, moves: string[], step: number) {
+  if (step === 0) return []
+
+  const game = new Chess(fen)
+  let move
+  for (let index = 0; index < step; index += 1) move = game.move(moves[index])
+
+  return move ? [move.from, move.to] : []
+}

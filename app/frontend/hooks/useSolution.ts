@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-import { parseSolution, solutionFens } from '~/lib/solution'
+import { parseSolution, solutionFens, solutionHighlights } from '~/lib/solution'
 
 export function useSolution(fen: string, solution: string | null) {
   const moves = useMemo(() => parseSolution(solution), [solution])
@@ -11,6 +11,7 @@ export function useSolution(fen: string, solution: string | null) {
 
   return {
     fen: fens[step],
+    highlights: solutionHighlights(fen, moves, step),
     step,
     moves: moves.slice(0, lastStep),
     hasSolution: lastStep > 0,

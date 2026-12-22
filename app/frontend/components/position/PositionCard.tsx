@@ -3,7 +3,6 @@ import 'gchessboard'
 import type { ReactNode } from 'react'
 
 import SolutionControls from '~/components/position/SolutionControls'
-import SolutionMoves from '~/components/position/SolutionMoves'
 import { useSolution } from '~/hooks/useSolution'
 import { sideToMove } from '~/lib/fen'
 import { useTranslation } from '~/lib/i18n'
@@ -34,10 +33,11 @@ export default function PositionCard({ position, targetListId, children }: {
           aria-hidden="true"
           fen={solution.fen}
           className="pointer-events-none block aspect-square w-full overflow-hidden rounded-sm [--square-color-dark:var(--color-studio-board-dark)] [--square-color-light:var(--color-studio-board-light)]"
-        />
+        >
+          {solution.highlights.map((square) => <span key={square} slot={square} className="block size-full bg-studio-primary/50" />)}
+        </g-chess-board>
       </Link>
       {solution.hasSolution && <SolutionControls solution={solution} />}
-      {solution.hasSolution && <SolutionMoves solution={solution} />}
       {children && <div className="flex justify-end">{children}</div>}
     </li>
   )

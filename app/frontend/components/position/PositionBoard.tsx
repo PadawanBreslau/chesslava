@@ -3,9 +3,9 @@ import 'gchessboard'
 import { sideToMove } from '~/lib/fen'
 import { useTranslation } from '~/lib/i18n'
 
-type Props = { fen: string }
+type Props = { fen: string; highlights?: string[] }
 
-export default function PositionBoard({ fen }: Props) {
+export default function PositionBoard({ fen, highlights = [] }: Props) {
   const { t } = useTranslation()
 
   return (
@@ -13,7 +13,9 @@ export default function PositionBoard({ fen }: Props) {
       <g-chess-board
         fen={fen}
         className="block aspect-square w-full overflow-hidden rounded-lg [--square-color-dark:var(--color-studio-board-dark)] [--square-color-light:var(--color-studio-board-light)]"
-      />
+      >
+        {highlights.map((square) => <span key={square} slot={square} className="block size-full bg-studio-primary/50" />)}
+      </g-chess-board>
       <p className="text-center text-sm font-medium text-studio-muted">{t(sideToMove(fen) === 'White' ? 'positionWhiteToMove' : 'positionBlackToMove')}</p>
     </div>
   )

@@ -57,7 +57,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
       <main className="p-6 lg:p-8">
         <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
           <section aria-label={t('positionBoardAndControls')} className="flex flex-col gap-4">
-            <PositionBoard fen={solution.fen} />
+            <PositionBoard fen={solution.fen} highlights={solution.highlights} />
             <SolutionControls solution={solution} />
           </section>
           <section aria-label={t('positionInformationAndMoves')} className="flex flex-col gap-5">
