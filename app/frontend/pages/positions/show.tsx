@@ -8,14 +8,16 @@ import PositionMetadata from '~/components/position/PositionMetadata'
 import SolutionControls from '~/components/position/SolutionControls'
 import { useSolution } from '~/hooks/useSolution'
 import { useListMembership } from '~/hooks/useListMembership'
+import type { StudioPreferences } from '~/lib/boardThemes'
 import { sideToMove } from '~/lib/fen'
+import { figurineMove } from '~/lib/solution'
 import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
 export default function Show({ position, targetListId, memberIds }: { position: Position } & MembershipProps) {
   const solution = useSolution(position.fen, position.solution)
-  const { signedIn, lists } = usePage<{ signedIn: boolean; lists: ListSummary[] }>().props
+  const { signedIn, lists, studioPreferences } = usePage<{ signedIn: boolean; lists: ListSummary[] } & StudioPreferences>().props
   const { setMembership, processing } = useListMembership(targetListId)
   const added = memberIds.includes(position.id)
   const targetSelection = lists.length ? targetListId ?? '' : undefined
@@ -68,7 +70,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
                       aria-current={index + 1 === solution.step ? 'step' : undefined}
                       className={`rounded px-1.5 py-0.5 ${index + 1 === solution.step ? 'bg-studio-primary font-semibold text-white' : ''}`}
                     >
-                      {move}
+                      {studioPreferences?.notation === 'figurine' ? figurineMove(move) : move}
                     </li>
                   ))}
                 </ol>

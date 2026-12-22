@@ -7,7 +7,12 @@ Accounts and administrators sign in at `/accounts/sign_in` and
 `/administrators/sign_in`; both must be provisioned by a trusted operator because
 neither role has public registration. Both roles are locked for one hour after
 three failed sign-in attempts, and sessions expire after one hour of inactivity.
-The Puzzle Studio menu offers **Log in** or **Log out** for the account session.
+The Puzzle Studio keeps **Log in**, or **Settings** and **Log out** for signed-in
+accounts, visible at the bottom of the navigation.
+
+Use **Settings** to save creator information, an optional logo, language and
+notation preferences, and the Studio board palette. **Reset defaults** resets
+the form; click **Save settings** to apply the reset.
 
 Signed-in accounts can create worksheet lists from **My lists**. Choose a target
 list in the puzzle library to add individual positions or a selection, or use
