@@ -37,8 +37,12 @@ export default function PositionCard({ position, targetListId, children }: {
           {solution.highlights.map((square) => <span key={square} slot={square} className="block size-full bg-studio-primary/50" />)}
         </g-chess-board>
       </Link>
-      {solution.hasSolution && <SolutionControls solution={solution} />}
-      {children && <div className="flex justify-end">{children}</div>}
+      {(solution.hasSolution || children) && (
+        <footer className="flex items-center justify-between gap-2 pt-1">
+          {solution.hasSolution ? <SolutionControls solution={solution} compact /> : <span />}
+          {children}
+        </footer>
+      )}
     </li>
   )
 }
