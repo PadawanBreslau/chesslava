@@ -15,35 +15,39 @@ RSpec.describe "Position List move playback", type: :system do
     visit list_path(list)
   end
 
-  after { Warden.test_reset! }
+  after do
+    page.driver.quit
+    Warden.test_reset!
+  end
 
   it "steps through the solution and highlights only the displayed move" do
     within find("li", text: "Position ##{position.ordinal_number}") do
-      expect(page).to have_button("Previous move", disabled: true)
+      expect(page).to have_css('button[aria-label="Previous move"]:disabled')
       expect(page).to have_no_css("g-chess-board [slot]")
 
-      click_button "Next move"
+      find('button[aria-label="Next move"]').click
       expect(page).to have_css('g-chess-board [slot="e2"]')
       expect(page).to have_css('g-chess-board [slot="e4"]')
       expect(page).to have_text("Black to move")
+      expect(page.evaluate_script("document.querySelector('g-chess-board').fen")).to include("4P3")
 
-      click_button "Final move"
-      expect(page).to have_button("Next move", disabled: true)
+      find('button[aria-label="Final move"]').click
+      expect(page).to have_css('button[aria-label="Next move"]:disabled')
       expect(page).to have_css('g-chess-board [slot="g1"]')
       expect(page).to have_css('g-chess-board [slot="f3"]')
       expect(page).to have_no_css('g-chess-board [slot="e4"]')
 
-      click_button "Previous move"
+      find('button[aria-label="Previous move"]').click
       expect(page).to have_css('g-chess-board [slot="e7"]')
       expect(page).to have_css('g-chess-board [slot="e5"]')
 
-      click_button "Start position"
+      find('button[aria-label="Start position"]').click
       expect(page).to have_no_css("g-chess-board [slot]")
-      expect(page).to have_button("Start position", disabled: true)
+      expect(page).to have_css('button[aria-label="Start position"]:disabled')
     end
 
     within find("li", text: "Position ##{other_position.ordinal_number}") do
-      expect(page).to have_button("Next move", disabled: true)
+      expect(page).to have_css('button[aria-label="Next move"]:disabled')
       expect(page).to have_no_css("g-chess-board [slot]")
     end
   end
