@@ -6,6 +6,15 @@ Rails.application.routes.draw do
   get "inertia-example", to: "inertia_example#index"
   get "positions", to: "frontend/positions#index", as: :account_root
   get "positions/:id", to: "frontend/positions#show"
+  post "positions/:id/lists", to: "frontend/list_positions#add_to_lists", as: :position_lists
+
+  scope module: :frontend do
+    resources :lists, only: %i[index show create update destroy] do
+      resources :positions, only: %i[update destroy], controller: :list_positions do
+        post :batch, on: :collection
+      end
+    end
+  end
 
   scope "api/v1", as: :api_v1 do
     get "me", to: "me#show"
