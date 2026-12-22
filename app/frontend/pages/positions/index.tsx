@@ -20,7 +20,7 @@ const pageUrl = (page: number) => page === 1 ? '/positions' : `/positions?page=$
 
 function Sidebar() {
   return (
-    <aside className="shrink-0 space-y-6 border-b border-studio-border bg-studio-panel p-6 lg:w-64 lg:border-r lg:border-b-0">
+    <aside className="flex shrink-0 flex-col gap-6 border-b border-studio-border bg-studio-panel p-6 lg:min-h-screen lg:w-64 lg:border-r lg:border-b-0">
       <header className="flex items-center gap-2">
         <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-studio-primary text-lg text-white">♞</span>
         <div>
@@ -33,8 +33,10 @@ function Sidebar() {
         <Link href="/positions" aria-current="true" className="block rounded-xl border border-studio-border bg-white px-3 py-2 text-sm font-semibold text-studio-primary hover:bg-studio-accent">
           All positions
         </Link>
-        <SessionMenuItem />
       </nav>
+      <div className="mt-auto border-t border-studio-border pt-4">
+        <SessionMenuItem />
+      </div>
     </aside>
   )
 }
