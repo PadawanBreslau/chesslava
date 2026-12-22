@@ -25,7 +25,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
   return (
     <PositionsLayout targetListId={targetSelection}>
       <Head title={`Position #${position.ordinal_number}`} />
-      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
+      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
         <div className="flex items-center gap-3">
           <h1 className="font-mono text-lg font-bold tabular-nums">#{position.ordinal_number}</h1>
           <span className="rounded-full bg-studio-accent px-3 py-1 text-xs font-medium text-studio-muted">
