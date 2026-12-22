@@ -1,6 +1,8 @@
 import { Head } from '@inertiajs/react'
 import { version as react_version } from 'react'
 
+import SessionMenuItem from '~/components/SessionMenuItem'
+
 import railsSvg from '/assets/rails.svg'
 import inertiaSvg from '/assets/inertia.svg'
 import reactSvg from '/assets/react.svg'
@@ -15,6 +17,9 @@ export default function InertiaExample(
     <div className={cs.root}>
       <Head title="Ruby on Rails + Inertia + React" />
 
+      <nav aria-label="Account navigation">
+        <SessionMenuItem />
+      </nav>
       <nav className={cs.subNav}>
         <a href="https://rubyonrails.org" target="_blank">
           <img  className={`${cs.logo} ${cs.rails}`} alt="Ruby on Rails Logo" src={railsSvg} />

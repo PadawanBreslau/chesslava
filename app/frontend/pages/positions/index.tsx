@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react'
 import 'gchessboard'
 import { useEffect, useState } from 'react'
 
+import { PositionsLayout } from '~/components/PositionsLayout'
 import { sideToMove } from '~/lib/fen'
 import type { Position } from '~/types/position'
 
@@ -16,26 +17,6 @@ type Pagination = {
 type Catalog = { positions: Position[]; pagination: Pagination }
 
 const pageUrl = (page: number) => page === 1 ? '/positions' : `/positions?page=${page}`
-
-function Sidebar() {
-  return (
-    <aside className="shrink-0 space-y-6 border-b border-studio-border bg-studio-panel p-6 lg:w-64 lg:border-r lg:border-b-0">
-      <header className="flex items-center gap-2">
-        <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-studio-primary text-lg text-white">♞</span>
-        <div>
-          <p className="text-sm font-bold">Chesslava</p>
-          <p className="text-xs text-studio-muted">Puzzle Studio</p>
-        </div>
-      </header>
-      <nav aria-label="Workspace navigation" className="space-y-2">
-        <p className="text-xs font-medium tracking-wider text-studio-muted uppercase">Puzzle Library</p>
-        <Link href="/positions" aria-current="true" className="block rounded-xl border border-studio-border bg-white px-3 py-2 text-sm font-semibold text-studio-primary hover:bg-studio-accent">
-          All positions
-        </Link>
-      </nav>
-    </aside>
-  )
-}
 
 function PageLink({ page, label, primary }: { page: number | null; label: string; primary?: boolean }) {
   const classes = 'rounded-full border px-4 py-2 text-sm font-semibold'
@@ -152,10 +133,9 @@ function PositionsList({ page }: { page: number }) {
 
 export default function Index({ page }: { page: number }) {
   return (
-    <div className="flex min-h-screen flex-col bg-studio-bg text-studio-ink antialiased lg:flex-row">
+    <PositionsLayout>
       <Head title="Positions" />
-      <Sidebar />
       <PositionsList key={page} page={page} />
-    </div>
+    </PositionsLayout>
   )
 }
