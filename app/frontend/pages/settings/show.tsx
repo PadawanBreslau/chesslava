@@ -47,7 +47,7 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
           onSuccess: () => { form.setData('logo', null); form.setData('remove_logo', false) },
         })
       }}>
-        <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
           <div className="flex items-center gap-3">
             <h1 className="text-lg font-bold">Settings</h1>
             <span role="status">{form.recentlySuccessful && <span className="rounded-full bg-studio-accent px-3 py-1 text-xs font-medium text-studio-primary">✓ Saved</span>}</span>
