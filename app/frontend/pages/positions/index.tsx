@@ -9,8 +9,9 @@ import { ActivePositionFilters, PositionFilters } from '~/components/position/Po
 import PositionPagination from '~/components/position/PositionPagination'
 import { useListMembership } from '~/hooks/useListMembership'
 import { usePositionCatalog } from '~/hooks/usePositionCatalog'
+import { useTranslation } from '~/lib/i18n'
 import { hasFilters, libraryUrl, noFilters, type LibraryFilters } from '~/lib/positionFilters'
-import { positionCount, primaryButton, secondaryButton } from '~/lib/studio'
+import { primaryButton, secondaryButton } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
@@ -20,10 +21,12 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
   targetSelection?: string
   filterChips: ReactNode
 }) {
+  const { t, positionCount, locale } = useTranslation()
   const { signedIn } = usePage<{ signedIn: boolean }>().props
   const { setMembership, addSelected, processing } = useListMembership(targetListId)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const pageUrl = (page: number) => libraryUrl(filters, page, targetSelection)
+  const noMatches = hasFilters(filters) && pagination.count === 0
 
   function selectPosition(id: string, checked: boolean) {
     setSelectedIds((ids) => checked ? [...ids, id] : ids.filter((selected) => selected !== id))
@@ -35,12 +38,12 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           {targetSelection !== undefined ? (
             <>
-              <ListSelector label="Target list" listId={targetSelection} urlFor={(id) => libraryUrl(filters, page, id)} disabled={processing} allowEmpty />
-              {targetListId && <Link href={`/lists/${targetListId}`} className={secondaryButton}>View list</Link>}
+              <ListSelector label={t('positionLibraryTargetList')} listId={targetSelection} urlFor={(id) => libraryUrl(filters, page, id)} disabled={processing} allowEmpty />
+              {targetListId && <Link href={`/lists/${targetListId}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>}
             </>
-          ) : signedIn ? <p className="text-sm text-studio-muted">Create a list to save positions.</p> : (
+          ) : signedIn ? <p className="text-sm text-studio-muted">{t('positionLibraryCreateList')}</p> : (
             <p className="rounded-full border border-studio-border bg-studio-panel px-3 py-1 text-xs text-studio-muted">
-              Viewing list: <strong className="text-studio-ink">All positions</strong>
+              {t('positionLibraryViewingList')} <strong className="text-studio-ink">{t('uiAllPositions')}</strong>
             </p>
           )}
           <p className="font-mono text-xs text-studio-muted tabular-nums">{positionCount(pagination.count)}</p>
@@ -48,26 +51,27 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
         <PositionPagination pagination={pagination} urlFor={pageUrl} />
       </header>
       <main className="space-y-4 p-6">
-        <h1 className="border-b border-studio-border pb-3 text-2xl font-bold tracking-tight">All positions</h1>
+        <h1 className="border-b border-studio-border pb-3 text-2xl font-bold tracking-tight">{t('uiAllPositions')}</h1>
         {filterChips}
         {selectedIds.length > 0 && (
           <div className="flex flex-wrap items-center gap-3 rounded-xl border border-studio-border bg-studio-panel p-3">
-            <span role="status" className="text-sm font-semibold">{selectedIds.length} selected</span>
-            <button type="button" className={primaryButton} disabled={processing} onClick={() => addSelected(selectedIds, () => setSelectedIds([]))}>Add to list</button>
-            <button type="button" className={secondaryButton} disabled={processing} onClick={() => setSelectedIds([])}>Clear</button>
+            <span role="status" className="text-sm font-semibold">{t('positionLibrarySelectedCount', { count: selectedIds.length.toLocaleString(locale) })}</span>
+            <button type="button" className={primaryButton} disabled={processing} onClick={() => addSelected(selectedIds, () => setSelectedIds([]))}>{t('positionLibraryAddToList')}</button>
+            <button type="button" className={secondaryButton} disabled={processing} onClick={() => setSelectedIds([])}>{t('positionLibraryClearSelection')}</button>
           </div>
         )}
         {positions.length > 0 ? (
           <ul className={positionGrid}>
             {positions.map((position) => {
               const added = memberIds.includes(position.id)
+              const number = position.ordinal_number
               return (
                 <PositionCard key={position.id} position={position} targetListId={targetSelection}>
                   {targetListId ? (
                     <div className="flex w-full flex-wrap items-center justify-between gap-2">
                       <input
                         type="checkbox"
-                        aria-label={`Select position #${position.ordinal_number}`}
+                        aria-label={t('positionLibrarySelectPosition', { number })}
                         checked={selectedIds.includes(position.id)}
                         disabled={processing}
                         onChange={(event) => selectPosition(position.id, event.target.checked)}
@@ -75,12 +79,12 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
                       />
                       <button
                         type="button"
-                        aria-label={`${added ? 'Remove' : 'Add'} position #${position.ordinal_number} ${added ? 'from' : 'to'} list`}
+                        aria-label={t(added ? 'positionLibraryRemovePositionFromList' : 'positionLibraryAddPositionToList', { number })}
                         disabled={processing}
                         onClick={() => setMembership(position.id, !added)}
                         className={`${secondaryButton} ${added ? 'border-studio-primary bg-studio-accent' : ''}`}
                       >
-                        {added ? '✓ Added' : '＋ Add'}
+                        {added ? '✓' : '＋'} {t(added ? 'positionLibraryAdded' : 'positionLibraryAdd')}
                       </button>
                     </div>
                   ) : targetSelection !== undefined && <AddToLists position={position} compact />}
@@ -90,11 +94,11 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
           </ul>
         ) : (
           <div className="rounded-xl border border-studio-border bg-white p-8 text-center">
-            <p role="status" className="text-sm text-studio-muted">{hasFilters(filters) && pagination.count === 0 ? 'No puzzles match these filters.' : 'No positions to display.'}</p>
-            {hasFilters(filters) && pagination.count === 0 && (
-              <Link href={libraryUrl(noFilters, 1, targetSelection)} className="text-sm font-semibold text-studio-primary underline">Clear all filters</Link>
+            <p role="status" className="text-sm text-studio-muted">{t(noMatches ? 'positionLibraryNoFilterMatches' : 'positionLibraryEmpty')}</p>
+            {noMatches && (
+              <Link href={libraryUrl(noFilters, 1, targetSelection)} className="text-sm font-semibold text-studio-primary underline">{t('positionLibraryClearAllFilters')}</Link>
             )}
-            {page > 1 && <Link href={pageUrl(1)} className="text-sm font-semibold text-studio-primary underline">Go to first page</Link>}
+            {page > 1 && <Link href={pageUrl(1)} className="text-sm font-semibold text-studio-primary underline">{t('positionLibraryFirstPage')}</Link>}
           </div>
         )}
       </main>
@@ -103,6 +107,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
 }
 
 export default function Index(props: Props) {
+  const { t } = useTranslation()
   const { lists } = usePage<{ lists: ListSummary[] }>().props
   const targetSelection = lists.length ? props.targetListId ?? '' : undefined
   const { catalog, failed, retry } = usePositionCatalog()
@@ -116,13 +121,13 @@ export default function Index(props: Props) {
 
   const sidebar = catalog ? <PositionFilters catalog={catalog} filters={props.filters} apply={apply} /> : (
     <div role="status" className="text-sm text-studio-muted">
-      {failed ? <>Could not load filters. <button type="button" className="font-semibold underline" onClick={retry}>Retry</button></> : 'Loading filters…'}
+      {failed ? <>{t('positionLibraryFiltersUnavailable')} <button type="button" className="font-semibold underline" onClick={retry}>{t('positionLibraryRetryFilters')}</button></> : t('positionLibraryLoadingFilters')}
     </div>
   )
 
   return (
     <PositionsLayout targetListId={targetSelection} sidebarContent={sidebar}>
-      <Head title="Positions" />
+      <Head title={t('positionLibraryTitle')} />
       <PositionsList key={libraryUrl(props.filters, props.page, targetSelection)} {...props} targetSelection={targetSelection}
         filterChips={<ActivePositionFilters catalog={catalog} filters={props.filters} apply={apply} />}
       />

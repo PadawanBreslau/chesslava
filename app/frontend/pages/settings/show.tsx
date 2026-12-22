@@ -5,13 +5,14 @@ import { PositionsLayout } from '~/components/PositionsLayout'
 import BoardThemeField from '~/components/settings/BoardThemeField'
 import LogoField, { type SavedLogo } from '~/components/settings/LogoField'
 import type { BoardTheme, Notation } from '~/lib/boardThemes'
+import { languageNames, useTranslation } from '~/lib/i18n'
 import { primaryButton, secondaryButton } from '~/lib/studio'
 
 const creatorFields = [
-  { field: 'creator_name', label: 'Creator / Coach name', placeholder: 'e.g. Alexei Morozov' },
-  { field: 'creator_club', label: 'Club / Academy', placeholder: 'e.g. ChessCoach Studio' },
-  { field: 'creator_role', label: 'Role / Title', placeholder: 'e.g. Tactics Coach' },
-  { field: 'creator_contact', label: 'Contact / Email', placeholder: 'e.g. coach@club.org' },
+  { field: 'creator_name', label: 'settingsCreatorName', placeholder: 'settingsCreatorNameExample' },
+  { field: 'creator_club', label: 'settingsCreatorClub', placeholder: 'settingsCreatorClubExample' },
+  { field: 'creator_role', label: 'settingsCreatorRole', placeholder: 'settingsCreatorRoleExample' },
+  { field: 'creator_contact', label: 'settingsCreatorContact', placeholder: 'settingsCreatorContactExample' },
 ] as const
 
 type Settings = Record<typeof creatorFields[number]['field'] | 'printable_footer_note', string | null> & {
@@ -20,8 +21,7 @@ type Settings = Record<typeof creatorFields[number]['field'] | 'printable_footer
   board_theme: BoardTheme
 }
 
-const languages = { en: 'English (EN)', pl: 'Polski (PL)', es: 'Español (ES)', de: 'Deutsch (DE)', fr: 'Français (FR)' }
-const notations = { letters: 'Letters (N, B, R, Q, K)', figurine: 'Figurine (♘♗♖♕♔)' }
+const notations = { letters: 'settingsNotationLetters', figurine: 'settingsNotationFigurine' } as const
 const controlClass = 'w-full rounded-lg border-studio-border bg-studio-bg text-sm focus:border-studio-primary focus:ring-studio-primary'
 
 function formValues(values: Settings, remove_logo = false) {
@@ -29,12 +29,13 @@ function formValues(values: Settings, remove_logo = false) {
 }
 
 export default function Show({ settings, defaults }: { settings: Settings & { logo: SavedLogo | null }; defaults: Settings }) {
+  const { t } = useTranslation()
   const { logo, ...values } = settings
   const form = useForm(formValues(values))
 
   return (
     <PositionsLayout>
-      <Head title="Settings" />
+      <Head title={t('uiSettings')} />
       <form onSubmit={(event) => {
         event.preventDefault()
         form.transform(({ logo, ...fields }) => ({
@@ -49,22 +50,22 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
       }}>
         <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
           <div className="flex items-center gap-3">
-            <h1 className="text-lg font-bold">Settings</h1>
-            <span role="status">{form.recentlySuccessful && <span className="rounded-full bg-studio-accent px-3 py-1 text-xs font-medium text-studio-primary">✓ Saved</span>}</span>
+            <h1 className="text-lg font-bold">{t('uiSettings')}</h1>
+            <span role="status">{form.recentlySuccessful && <span className="rounded-full bg-studio-accent px-3 py-1 text-xs font-medium text-studio-primary">{t('settingsSaved')}</span>}</span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className={secondaryButton} disabled={form.processing} onClick={() => {
               form.setData(formValues(defaults, true))
               form.clearErrors()
-            }}>Reset defaults</button>
+            }}>{t('settingsResetDefaults')}</button>
             <button type="submit" className={primaryButton} disabled={form.processing}>
-              {form.processing ? 'Saving changes…' : 'Save Changes'}
+              {form.processing ? t('settingsSaving') : t('settingsSaveChanges')}
             </button>
           </div>
         </header>
         <main className="p-6">
           <fieldset disabled={form.processing} className="min-w-0 max-w-4xl space-y-6">
-            <legend className="sr-only">Account settings</legend>
+            <legend className="sr-only">{t('settingsAccountLegend')}</legend>
             {form.hasErrors && (
               <ul role="alert" className="space-y-1 rounded-xl border border-studio-primary bg-white p-3 text-sm text-studio-primary">
                 {Object.entries(form.errors).map(([field, messages]) => (
@@ -72,7 +73,7 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
                 ))}
               </ul>
             )}
-            <Panel title="Information about creator" icon="♙" description="Used for worksheet attribution, printed headers, and shared puzzle collections.">
+            <Panel title={t('settingsCreatorTitle')} icon="♙" description={t('settingsCreatorDescription')}>
               <LogoField
                 logo={form.data.remove_logo ? null : logo}
                 file={form.data.logo}
@@ -82,38 +83,38 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
               <div className="grid gap-4 sm:grid-cols-2">
                 {creatorFields.map(({ field, label, placeholder }) => (
                   <label key={field} className="space-y-1 text-xs font-medium">
-                    <span>{label}</span>
-                    <input type="text" maxLength={255} className={controlClass} value={form.data[field] ?? ''} placeholder={placeholder} onChange={(event) => form.setData(field, event.target.value)} />
+                    <span>{t(label)}</span>
+                    <input type="text" maxLength={255} className={controlClass} value={form.data[field] ?? ''} placeholder={t(placeholder)} onChange={(event) => form.setData(field, event.target.value)} />
                   </label>
                 ))}
                 <label className="space-y-1 text-xs font-medium sm:col-span-2">
-                  <span>Default printable footer note</span>
-                  <textarea rows={2} maxLength={2000} className={controlClass} value={form.data.printable_footer_note ?? ''} placeholder="Optional note printed at the bottom of exported sheets..." onChange={(event) => form.setData('printable_footer_note', event.target.value)} />
+                  <span>{t('settingsFooterNote')}</span>
+                  <textarea rows={2} maxLength={2000} className={controlClass} value={form.data.printable_footer_note ?? ''} placeholder={t('settingsFooterNotePlaceholder')} onChange={(event) => form.setData('printable_footer_note', event.target.value)} />
                 </label>
               </div>
             </Panel>
-            <Panel title="Preferred language" icon="文" description="Select the studio interface language and piece notation format.">
+            <Panel title={t('settingsLanguageTitle')} icon="文" description={t('settingsLanguageDescription')}>
               <div className="grid items-start gap-4 sm:grid-cols-2">
                 <label className="space-y-1 text-xs font-medium">
-                  <span>Interface language</span>
+                  <span>{t('settingsInterfaceLanguage')}</span>
                   <select className={controlClass} value={form.data.preferred_language} onChange={(event) => form.setData('preferred_language', event.target.value)}>
-                    {Object.entries(languages).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+                    {Object.entries(languageNames).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
                   </select>
                 </label>
                 <fieldset className="flex flex-wrap gap-1">
-                  <legend className="mb-1 text-xs font-medium">Algebraic notation</legend>
+                  <legend className="mb-1 text-xs font-medium">{t('settingsAlgebraicNotation')}</legend>
                   {(Object.keys(notations) as Notation[]).map((notation) => (
                     <label className="cursor-pointer" key={notation}>
                       <input type="radio" name="notation" value={notation} className="peer sr-only" checked={form.data.notation === notation} onChange={() => form.setData('notation', notation)} />
                       <span className="block rounded-full border border-studio-border px-3 py-2 text-xs font-medium hover:bg-studio-accent peer-checked:border-studio-primary peer-checked:bg-studio-primary peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-studio-primary">
-                        {notations[notation]}
+                        {t(notations[notation])}
                       </span>
                     </label>
                   ))}
                 </fieldset>
               </div>
             </Panel>
-            <Panel title="Chessboard color" icon="▦" description="Pick a board square palette for all puzzle grids and single position views.">
+            <Panel title={t('settingsBoardTitle')} icon="▦" description={t('settingsBoardDescription')}>
               <BoardThemeField value={form.data.board_theme} onChange={(theme) => form.setData('board_theme', theme)} />
             </Panel>
           </fieldset>

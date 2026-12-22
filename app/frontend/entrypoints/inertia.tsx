@@ -1,4 +1,10 @@
-import { createInertiaApp } from '@inertiajs/react'
+import { createInertiaApp, router } from '@inertiajs/react'
+
+import { resolveLocale } from '~/lib/i18n'
+
+router.on('navigate', ({ detail: { page } }) => {
+  document.documentElement.lang = resolveLocale(page.props.locale)
+})
 
 void createInertiaApp({
   pages: "../pages",

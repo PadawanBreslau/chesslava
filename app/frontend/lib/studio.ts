@@ -6,7 +6,3 @@ export function studioUrl(path: string, page = 1, targetListId?: string | null, 
   if (targetListId != null) query.set('target_list', targetListId)
   return query.size ? `${path}?${query}` : path
 }
-
-export function positionCount(count: number) {
-  return `${count.toLocaleString()} ${count === 1 ? 'position' : 'positions'}`
-}

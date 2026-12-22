@@ -1,0 +1,43 @@
+{
+  "en": {
+    "activerecord": { "errors": { "models": { "account": { "attributes": {
+      "logo": { "unsupported_format": "must be a PNG, JPG, or SVG image", "too_large": "must be at most 2 MB" }
+    } } } } }
+  },
+  "pl": {
+    "errors": { "format": "%{attribute}: %{message}", "messages": { "blank": "nie może być puste", "taken": "jest już w użyciu", "inclusion": "ma niedozwoloną wartość", "too_long": "przekracza limit (%{count})" } },
+    "activerecord": { "attributes": {
+      "position_list": { "name": "Nazwa listy", "slug": "Identyfikator listy" },
+      "account": { "creator_name": "Imię i nazwisko", "creator_club": "Klub / Akademia", "creator_role": "Rola / Tytuł", "creator_contact": "Kontakt / E-mail", "printable_footer_note": "Stopka wydruku", "preferred_language": "Język", "notation": "Notacja", "board_theme": "Kolory szachownicy", "logo": "Logo" }
+    }, "errors": { "models": { "account": { "attributes": {
+      "logo": { "unsupported_format": "musi być obrazem PNG, JPG lub SVG", "too_large": "nie może przekraczać 2 MB" }
+    } } } } }
+  },
+  "es": {
+    "errors": { "format": "%{attribute}: %{message}", "messages": { "blank": "no puede estar vacío", "taken": "ya está en uso", "inclusion": "tiene un valor no permitido", "too_long": "supera el límite (%{count})" } },
+    "activerecord": { "attributes": {
+      "position_list": { "name": "Nombre de la lista", "slug": "Identificador de la lista" },
+      "account": { "creator_name": "Nombre del autor", "creator_club": "Club / Academia", "creator_role": "Cargo / Título", "creator_contact": "Contacto / Correo", "printable_footer_note": "Nota al pie de impresión", "preferred_language": "Idioma", "notation": "Notación", "board_theme": "Colores del tablero", "logo": "Logotipo" }
+    }, "errors": { "models": { "account": { "attributes": {
+      "logo": { "unsupported_format": "debe ser una imagen PNG, JPG o SVG", "too_large": "no puede superar los 2 MB" }
+    } } } } }
+  },
+  "de": {
+    "errors": { "format": "%{attribute}: %{message}", "messages": { "blank": "darf nicht leer sein", "taken": "wird bereits verwendet", "inclusion": "hat einen unzulässigen Wert", "too_long": "überschreitet die Höchstlänge (%{count})" } },
+    "activerecord": { "attributes": {
+      "position_list": { "name": "Listenname", "slug": "Listenkennung" },
+      "account": { "creator_name": "Name des Erstellers", "creator_club": "Verein / Akademie", "creator_role": "Rolle / Titel", "creator_contact": "Kontakt / E-Mail", "printable_footer_note": "Druckfußzeile", "preferred_language": "Sprache", "notation": "Notation", "board_theme": "Brettfarben", "logo": "Logo" }
+    }, "errors": { "models": { "account": { "attributes": {
+      "logo": { "unsupported_format": "muss ein PNG-, JPG- oder SVG-Bild sein", "too_large": "darf höchstens 2 MB groß sein" }
+    } } } } }
+  },
+  "fr": {
+    "errors": { "format": "%{attribute} : %{message}", "messages": { "blank": "ne peut pas être vide", "taken": "est déjà utilisé", "inclusion": "a une valeur non autorisée", "too_long": "dépasse la limite (%{count})" } },
+    "activerecord": { "attributes": {
+      "position_list": { "name": "Nom de la liste", "slug": "Identifiant de la liste" },
+      "account": { "creator_name": "Nom de l’auteur", "creator_club": "Club / Académie", "creator_role": "Fonction / Titre", "creator_contact": "Contact / E-mail", "printable_footer_note": "Note de bas de page", "preferred_language": "Langue", "notation": "Notation", "board_theme": "Couleurs de l’échiquier", "logo": "Logo" }
+    }, "errors": { "models": { "account": { "attributes": {
+      "logo": { "unsupported_format": "doit être une image PNG, JPG ou SVG", "too_large": "ne peut pas dépasser 2 Mo" }
+    } } } } }
+  }
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import type { PositionCatalog } from '~/hooks/usePositionCatalog'
+import { useTranslation } from '~/lib/i18n'
 import { hasFilters, noFilters, type LibraryFilters } from '~/lib/positionFilters'
 
 type FilterProps = {
@@ -17,7 +18,9 @@ function without(ids: string[], id: string) {
 }
 
 function CategoryFilter({ category, filters, apply }: FilterProps & { category: PositionCatalog['categories'][number] }) {
-  const { id, name, subcategories } = category
+  const { t, taxonomy } = useTranslation()
+  const { id, slug, subcategories } = category
+  const name = taxonomy('categories', slug, category.name)
   const children = subcategories.map((subcategory) => subcategory.id)
   const wholeCategory = filters.categoryIds.includes(id)
   const selectedChildren = children.filter((child) => filters.subcategoryIds.includes(child))
@@ -40,7 +43,7 @@ function CategoryFilter({ category, filters, apply }: FilterProps & { category: 
     <div>
       <div className="flex items-center gap-2 rounded-lg px-1 py-1 hover:bg-studio-accent">
         {children.length > 0 && (
-          <button type="button" className="size-5 shrink-0" aria-label={`Toggle ${name} subcategories`} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          <button type="button" className="size-5 shrink-0" aria-label={t('positionFiltersToggleSubcategories', { name })} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
             <span aria-hidden="true">{expanded ? '▾' : '▸'}</span>
           </button>
         )}
@@ -54,7 +57,7 @@ function CategoryFilter({ category, filters, apply }: FilterProps & { category: 
       {expanded && subcategories.map((subcategory) => (
         <label key={subcategory.id} className="ml-7 flex cursor-pointer items-center gap-2 rounded-lg px-1 py-1 text-sm hover:bg-studio-accent">
           <input type="checkbox" className={checkbox} checked={wholeCategory || selectedChildren.includes(subcategory.id)} onChange={() => toggleChild(subcategory.id)} />
-          {subcategory.name}
+          {taxonomy('subcategories', `${slug}/${subcategory.slug}`, subcategory.name)}
         </label>
       ))}
     </div>
@@ -62,12 +65,18 @@ function CategoryFilter({ category, filters, apply }: FilterProps & { category: 
 }
 
 export function PositionFilters({ catalog, filters, apply }: FilterProps & { catalog: PositionCatalog }) {
+  const { t, taxonomy } = useTranslation()
+  const levels = [
+    { id: null, name: t('positionFiltersAllLevels') },
+    ...catalog.levels.map(({ id, name, slug }) => ({ id, name: taxonomy('levels', slug, name) })),
+  ]
+
   return (
     <>
-      <section className="space-y-2" aria-label="Level (Elo)">
-        <h2 className={heading}>Level (Elo)</h2>
+      <section className="space-y-2" aria-label={t('positionFiltersLevelHeading')}>
+        <h2 className={heading}>{t('positionFiltersLevelHeading')}</h2>
         <div className="flex flex-wrap gap-1">
-          {[{ id: null, name: 'All levels' }, ...catalog.levels].map(({ id, name }) => (
+          {levels.map(({ id, name }) => (
             <button type="button" key={id ?? 'all'} aria-pressed={id === filters.levelId}
               className="rounded-full border border-studio-border bg-white px-2 py-1 text-xs font-semibold hover:bg-studio-accent aria-pressed:border-studio-primary aria-pressed:bg-studio-primary aria-pressed:text-white"
               onClick={() => apply({ ...filters, levelId: id })}
@@ -77,10 +86,10 @@ export function PositionFilters({ catalog, filters, apply }: FilterProps & { cat
           ))}
         </div>
       </section>
-      <section className="space-y-2" aria-label="Categories">
+      <section className="space-y-2" aria-label={t('positionFiltersCategories')}>
         <div className="flex items-center justify-between gap-2">
-          <h2 className={heading}>Categories</h2>
-          {hasFilters(filters) && <button type="button" className={textButton} onClick={() => apply(noFilters)}>Reset</button>}
+          <h2 className={heading}>{t('positionFiltersCategories')}</h2>
+          {hasFilters(filters) && <button type="button" className={textButton} onClick={() => apply(noFilters)}>{t('positionFiltersReset')}</button>}
         </div>
         {catalog.categories.map((category) => <CategoryFilter key={category.id} category={category} filters={filters} apply={apply} />)}
       </section>
@@ -88,37 +97,43 @@ export function PositionFilters({ catalog, filters, apply }: FilterProps & { cat
   )
 }
 
-function activeChips(catalog: PositionCatalog | undefined, filters: LibraryFilters) {
+function activeChips(catalog: PositionCatalog | undefined, filters: LibraryFilters, { t, taxonomy }: Pick<ReturnType<typeof useTranslation>, 't' | 'taxonomy'>) {
   const level = catalog?.levels.find((option) => option.id === filters.levelId)
   return [
-    ...(level ? [{ id: level.id, label: `Level: ${level.name}`, key: 'levelId' as const }] : []),
-    ...(catalog?.categories ?? []).flatMap((category) => [
-      ...(filters.categoryIds.includes(category.id) ? [{ id: category.id, label: category.name, key: 'categoryIds' as const }] : []),
-      ...category.subcategories.filter(({ id }) => filters.subcategoryIds.includes(id)).map(({ id, name }) => (
-        { id, label: `${category.name} › ${name}`, key: 'subcategoryIds' as const }
-      )),
-    ]),
+    ...(level ? [{ id: level.id, label: t('positionFiltersLevelChip', { name: taxonomy('levels', level.slug, level.name) }), key: 'levelId' as const }] : []),
+    ...(catalog?.categories ?? []).flatMap((category) => {
+      const categoryName = taxonomy('categories', category.slug, category.name)
+      return [
+        ...(filters.categoryIds.includes(category.id) ? [{ id: category.id, label: categoryName, key: 'categoryIds' as const }] : []),
+        ...category.subcategories.filter(({ id }) => filters.subcategoryIds.includes(id)).map(({ id, name, slug }) => ({
+          id,
+          label: t('positionFiltersSubcategoryChip', { category: categoryName, name: taxonomy('subcategories', `${category.slug}/${slug}`, name) }),
+          key: 'subcategoryIds' as const,
+        })),
+      ]
+    }),
   ]
 }
 
 export function ActivePositionFilters({ catalog, filters, apply }: FilterProps & { catalog?: PositionCatalog }) {
-  const chips = activeChips(catalog, filters)
+  const { t, taxonomy } = useTranslation()
+  const chips = activeChips(catalog, filters, { t, taxonomy })
   const active = hasFilters(filters)
 
   return (
-    <section aria-label="Active filters" className="flex flex-wrap items-center gap-2 rounded-xl border border-studio-border bg-studio-panel p-3 text-sm">
-      <span className="font-semibold">Active filters:</span>
-      {!active && <span className="text-studio-muted">None — showing all positions</span>}
-      {active && chips.length === 0 && <span className="text-studio-muted">Filters applied</span>}
+    <section aria-label={t('positionFiltersActive')} className="flex flex-wrap items-center gap-2 rounded-xl border border-studio-border bg-studio-panel p-3 text-sm">
+      <span className="font-semibold">{t('positionFiltersActiveHeading')}</span>
+      {!active && <span className="text-studio-muted">{t('positionFiltersNone')}</span>}
+      {active && chips.length === 0 && <span className="text-studio-muted">{t('positionFiltersApplied')}</span>}
       {chips.map(({ id, label, key }) => (
-        <button type="button" key={`${key}:${id}`} aria-label={`Remove ${label} filter`}
+        <button type="button" key={`${key}:${id}`} aria-label={t('positionFiltersRemoveChip', { label })}
           className="rounded-full border border-studio-border bg-studio-accent px-2 py-1 hover:bg-white"
           onClick={() => apply(key === 'levelId' ? { ...filters, levelId: null } : { ...filters, [key]: without(filters[key], id) })}
         >
           {label} <span aria-hidden="true">×</span>
         </button>
       ))}
-      {active && <button type="button" className={textButton} onClick={() => apply(noFilters)}>Clear all</button>}
+      {active && <button type="button" className={textButton} onClick={() => apply(noFilters)}>{t('positionFiltersClearAll')}</button>}
     </section>
   )
 }

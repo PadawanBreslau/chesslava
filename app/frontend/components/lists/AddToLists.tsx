@@ -1,11 +1,14 @@
 import { useForm, usePage } from '@inertiajs/react'
 import { useEffect, useId, useRef, useState } from 'react'
 
+import { useTranslation } from '~/lib/i18n'
 import { primaryButton, secondaryButton } from '~/lib/studio'
 import type { Position } from '~/types/position'
 import type { ListSummary } from '~/types/positionList'
 
 export default function AddToLists({ position, compact = false }: { position: Position; compact?: boolean }) {
+  const { t } = useTranslation()
+  const title = t('uiAddPositionToLists', { number: position.ordinal_number })
   const { lists } = usePage<{ lists: ListSummary[] }>().props
   const form = useForm({ list_ids: [] as string[] })
   const [open, setOpen] = useState(false)
@@ -26,11 +29,11 @@ export default function AddToLists({ position, compact = false }: { position: Po
       <button
         type="button"
         className={compact ? secondaryButton : primaryButton}
-        aria-label={compact ? `Add position #${position.ordinal_number} to lists` : undefined}
+        aria-label={compact ? title : undefined}
         aria-haspopup="dialog"
         onClick={openPicker}
       >
-        {compact ? '＋ Add' : 'Add to lists'}
+        {compact ? `＋ ${t('uiAdd')}` : t('uiAddToLists')}
       </button>
       <dialog
         ref={dialog}
@@ -48,9 +51,9 @@ export default function AddToLists({ position, compact = false }: { position: Po
             onSuccess: () => dialog.current?.close(),
           })
         }}>
-          <h2 id={titleId} className="text-xl font-bold">Add position #{position.ordinal_number} to lists</h2>
+          <h2 id={titleId} className="text-xl font-bold">{title}</h2>
           <fieldset disabled={form.processing} className="max-h-60 space-y-2 overflow-y-auto">
-            <legend className="mb-2 text-sm text-studio-muted">Choose one or more lists.</legend>
+            <legend className="mb-2 text-sm text-studio-muted">{t('uiChooseLists')}</legend>
             {open && lists.map((list) => (
               <label key={list.id} className="flex items-center gap-2 rounded-lg border border-studio-border px-3 py-2 text-sm">
                 <input
@@ -66,8 +69,8 @@ export default function AddToLists({ position, compact = false }: { position: Po
             ))}
           </fieldset>
           <footer className="flex flex-wrap justify-end gap-2">
-            <button type="button" className={secondaryButton} disabled={form.processing} onClick={() => dialog.current?.close()}>Cancel</button>
-            <button type="submit" className={primaryButton} disabled={form.processing || !form.data.list_ids.length}>Add to selected lists</button>
+            <button type="button" className={secondaryButton} disabled={form.processing} onClick={() => dialog.current?.close()}>{t('uiCancel')}</button>
+            <button type="submit" className={primaryButton} disabled={form.processing || !form.data.list_ids.length}>{t('uiAddToSelectedLists')}</button>
           </footer>
         </form>
       </dialog>

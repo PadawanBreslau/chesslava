@@ -14,6 +14,16 @@ Use **Settings** to save creator information, an optional logo, language and
 notation preferences, and the Studio board palette. **Reset defaults** resets
 the form; click **Save settings** to apply the reset.
 
+Set **Interface language** in **Settings** to use English, Polish, Spanish,
+German, or French. The Studio uses the saved language across pages and defaults
+to English for guests. Interface labels live in `app/frontend/locales/`, with
+Rails validation messages in `config/locales/studio.json`.
+
+Add taxonomy labels to `app/frontend/locales/taxonomy.json` using the catalog
+slug, or `category-slug/subcategory-slug` for subcategories. Untranslated
+entries use their stored names. Translation does not change catalog IDs,
+API responses, or user-entered content.
+
 Signed-in accounts can create worksheet lists from **My lists**. Choose a target
 list in the puzzle library to add individual positions or a selection, or use
 **Add to list** on a position page. With **No target list** selected, adding a

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-type CatalogItem = { id: string; name: string }
+type CatalogItem = { id: string; slug: string; name: string }
 type CatalogCategory = CatalogItem & { subcategories: CatalogItem[] }
 export type PositionCatalog = { levels: CatalogItem[]; categories: CatalogCategory[] }
 
