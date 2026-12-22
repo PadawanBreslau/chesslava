@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js'
+import { Chess, type Square } from 'chess.js'
 
 import notation from '~/locales/notation.json'
 
@@ -24,18 +24,22 @@ export function parseSolution(solution: string | null): string[] {
     .filter((token) => token && !MOVE_NUMBER.test(token) && !RESULT.test(token))
 }
 
-export function solutionFens(fen: string, moves: string[]): string[] {
-  const game = new Chess(fen)
-  const fens = [fen]
+export type MoveSquares = { from: Square; to: Square }
+type SolutionFrame = { fen: string; lastMove?: MoveSquares }
 
-  for (const move of moves) {
-    try {
-      game.move(move)
-    } catch {
-      break
+export function solutionFrames(fen: string, moves: string[]): SolutionFrame[] {
+  const frames: SolutionFrame[] = [{ fen }]
+  if (!moves.length) return frames
+
+  try {
+    const game = new Chess(fen)
+    for (const move of moves) {
+      const { from, to, after } = game.move(move)
+      frames.push({ fen: after, lastMove: { from, to } })
     }
-    fens.push(game.fen())
+  } catch {
+    return frames
   }
 
-  return fens
+  return frames
 }

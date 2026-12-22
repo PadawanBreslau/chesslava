@@ -74,7 +74,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
         {positions.length > 0 ? (
           <ul className={positionGrid}>
             {positions.map((position) => (
-              <PositionCard key={position.id} position={position} targetListId={list.id}>
+              <PositionCard key={position.id} position={position} targetListId={list.id} playback>
                 <button
                   type="button"
                   aria-label={t('uiRemovePosition', { number: position.ordinal_number })}
