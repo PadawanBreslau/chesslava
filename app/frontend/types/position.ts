@@ -10,3 +10,14 @@ export type Position = {
   description: string | null
   source: string | null
 }
+
+export type PositionPage = {
+  positions: Position[]
+  pagination: {
+    page: number
+    pages: number
+    count: number
+    previous: number | null
+    next: number | null
+  }
+}

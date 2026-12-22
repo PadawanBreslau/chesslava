@@ -13,7 +13,7 @@ module Frontend
     def show
       pagination, records = position_page(@list.positions)
       props = position_props(records, pagination).merge(list: PositionListBlueprint.render_as_hash(@list))
-      render inertia: "lists/show", props: props
+      render inertia: "lists/show", props: props.merge(taxonomy_props)
     end
 
     def create
@@ -42,6 +42,13 @@ module Frontend
 
     def list_params
       params.permit(:name, :description)
+    end
+
+    def taxonomy_props
+      ids = @list.positions.select(:id)
+      levels = Level.joins(:positions).where(positions: { id: ids }).distinct.order(:ordinal_value, :name)
+      subcategories = Subcategory.joins(:positions).where(positions: { id: ids }).distinct.order(:name)
+      { levels: levels.pluck(:name, :ordinal_value).map(&:first), subcategories: subcategories.pluck(:name) }
     end
 
     def redirect_with_errors(list, fallback)

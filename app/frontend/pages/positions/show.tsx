@@ -1,18 +1,25 @@
-import { Head } from '@inertiajs/react'
+import { Head, Link, usePage } from '@inertiajs/react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
+import ListSelector from '~/components/lists/ListSelector'
 import PositionBoard from '~/components/position/PositionBoard'
 import PositionMetadata from '~/components/position/PositionMetadata'
 import SolutionControls from '~/components/position/SolutionControls'
 import { useSolution } from '~/hooks/useSolution'
+import { useListMembership } from '~/hooks/useListMembership'
 import { sideToMove } from '~/lib/fen'
+import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { Position } from '~/types/position'
+import type { MembershipProps } from '~/types/positionList'
 
-export default function Show({ position }: { position: Position }) {
+export default function Show({ position, targetListId, memberIds }: { position: Position } & MembershipProps) {
   const solution = useSolution(position.fen, position.solution)
+  const { signedIn } = usePage<{ signedIn: boolean }>().props
+  const { setMembership, processing } = useListMembership(targetListId)
+  const added = memberIds.includes(position.id)
 
   return (
-    <PositionsLayout>
+    <PositionsLayout targetListId={targetListId}>
       <Head title={`Position #${position.ordinal_number}`} />
       <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
         <div className="flex items-center gap-3">
@@ -21,6 +28,20 @@ export default function Show({ position }: { position: Position }) {
             {sideToMove(solution.fen)} to move
           </span>
         </div>
+        {targetListId ? (
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <ListSelector
+              label="Target list"
+              listId={targetListId}
+              urlFor={(id) => studioUrl(`/positions/${position.id}`, 1, id)}
+              disabled={processing}
+            />
+            <Link href={`/lists/${targetListId}`} className={secondaryButton}>View list</Link>
+            <button type="button" className={added ? secondaryButton : primaryButton} disabled={processing} onClick={() => setMembership(position.id, !added)}>
+              {added ? 'Remove from list' : 'Add to list'}
+            </button>
+          </div>
+        ) : signedIn && <p className="text-sm text-studio-muted">Create a list to save this position.</p>}
       </header>
       <main className="p-6 lg:p-8">
         <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">

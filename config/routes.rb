@@ -9,7 +9,9 @@ Rails.application.routes.draw do
 
   scope module: :frontend do
     resources :lists, only: %i[index show create update destroy] do
-      resources :positions, only: %i[update destroy], controller: :list_positions
+      resources :positions, only: %i[update destroy], controller: :list_positions do
+        post :batch, on: :collection
+      end
     end
   end
 
