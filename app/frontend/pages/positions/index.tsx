@@ -2,21 +2,22 @@ import { Head, Link, usePage } from '@inertiajs/react'
 import { useState } from 'react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
+import AddToLists from '~/components/lists/AddToLists'
 import ListSelector from '~/components/lists/ListSelector'
 import PositionCard, { positionGrid } from '~/components/position/PositionCard'
 import PositionPagination from '~/components/position/PositionPagination'
 import { useListMembership } from '~/hooks/useListMembership'
 import { positionCount, primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
-import type { MembershipProps } from '~/types/positionList'
+import type { ListSummary, MembershipProps } from '~/types/positionList'
 
 type Props = PositionPage & MembershipProps & { page: number }
 
-function PositionsList({ page, positions, pagination, targetListId, memberIds }: Props) {
+function PositionsList({ page, positions, pagination, targetListId, memberIds, targetSelection }: Props & { targetSelection?: string }) {
   const { signedIn } = usePage<{ signedIn: boolean }>().props
   const { setMembership, addSelected, processing } = useListMembership(targetListId)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
-  const pageUrl = (page: number) => studioUrl('/positions', page, targetListId)
+  const pageUrl = (page: number) => studioUrl('/positions', page, targetSelection)
 
   function selectPosition(id: string, checked: boolean) {
     setSelectedIds((ids) => checked ? [...ids, id] : ids.filter((selected) => selected !== id))
@@ -26,10 +27,10 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds }:
     <>
       <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
-          {targetListId ? (
+          {targetSelection !== undefined ? (
             <>
-              <ListSelector label="Target list" listId={targetListId} urlFor={(id) => studioUrl('/positions', page, id)} disabled={processing} />
-              <Link href={`/lists/${targetListId}`} className={secondaryButton}>View list</Link>
+              <ListSelector label="Target list" listId={targetSelection} urlFor={(id) => studioUrl('/positions', page, id)} disabled={processing} allowEmpty />
+              {targetListId && <Link href={`/lists/${targetListId}`} className={secondaryButton}>View list</Link>}
             </>
           ) : signedIn ? <p className="text-sm text-studio-muted">Create a list to save positions.</p> : (
             <p className="rounded-full border border-studio-border bg-studio-panel px-3 py-1 text-xs text-studio-muted">
@@ -54,8 +55,8 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds }:
             {positions.map((position) => {
               const added = memberIds.includes(position.id)
               return (
-                <PositionCard key={position.id} position={position} targetListId={targetListId}>
-                  {targetListId && (
+                <PositionCard key={position.id} position={position} targetListId={targetSelection}>
+                  {targetListId ? (
                     <div className="flex w-full flex-wrap items-center justify-between gap-2">
                       <input
                         type="checkbox"
@@ -75,7 +76,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds }:
                         {added ? '✓ Added' : '＋ Add'}
                       </button>
                     </div>
-                  )}
+                  ) : targetSelection !== undefined && <AddToLists position={position} compact />}
                 </PositionCard>
               )
             })}
@@ -92,10 +93,13 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds }:
 }
 
 export default function Index(props: Props) {
+  const { lists } = usePage<{ lists: ListSummary[] }>().props
+  const targetSelection = lists.length ? props.targetListId ?? '' : undefined
+
   return (
-    <PositionsLayout targetListId={props.targetListId}>
+    <PositionsLayout targetListId={targetSelection}>
       <Head title="Positions" />
-      <PositionsList key={`${props.page}:${props.targetListId}`} {...props} />
+      <PositionsList key={`${props.page}:${props.targetListId}`} {...props} targetSelection={targetSelection} />
     </PositionsLayout>
   )
 }
