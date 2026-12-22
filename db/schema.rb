@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -69,6 +69,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_160000) do
     t.index ["position_id", "level_id"], name: "index_levels_positions_on_position_id_and_level_id", unique: true
   end
 
+  create_table "position_lists", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id", null: false
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.string "description"
+    t.boolean "visible", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "slug"], name: "index_position_lists_on_account_id_and_slug", unique: true
+    t.index ["account_id"], name: "index_position_lists_on_account_id"
+  end
+
+  create_table "position_lists_positions", id: false, force: :cascade do |t|
+    t.uuid "position_list_id", null: false
+    t.uuid "position_id", null: false
+    t.index ["position_id"], name: "index_position_lists_positions_on_position_id"
+    t.index ["position_list_id", "position_id"], name: "index_position_lists_positions_uniqueness", unique: true
+  end
+
   create_table "positions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "ordinal_number", null: false
     t.jsonb "metadata", default: {}
@@ -103,6 +122,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_160000) do
   add_foreign_key "categories_positions", "positions", on_delete: :cascade
   add_foreign_key "levels_positions", "levels", on_delete: :cascade
   add_foreign_key "levels_positions", "positions", on_delete: :cascade
+  add_foreign_key "position_lists", "accounts"
+  add_foreign_key "position_lists_positions", "position_lists", on_delete: :cascade
+  add_foreign_key "position_lists_positions", "positions", on_delete: :cascade
   add_foreign_key "positions_subcategories", "positions", on_delete: :cascade
   add_foreign_key "positions_subcategories", "subcategories", on_delete: :cascade
   add_foreign_key "subcategories", "categories"

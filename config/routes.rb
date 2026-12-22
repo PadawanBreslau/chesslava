@@ -7,6 +7,13 @@ Rails.application.routes.draw do
   get "positions", to: "frontend/positions#index"
   get "positions/:id", to: "frontend/positions#show"
 
+  scope "api/v1", as: :api_v1 do
+    get "me", to: "me#show"
+    resources :lists, only: %i[index show create update] do
+      put :archive, on: :member
+    end
+  end
+
   scope "api/v1", module: :public, as: :api_v1 do
     get "positions", to: "positions#index"
     get "positions/:id", to: "positions#show"
