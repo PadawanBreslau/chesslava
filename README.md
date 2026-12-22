@@ -6,7 +6,8 @@ to run the catalog and authentication specs.
 Accounts and administrators sign in at `/accounts/sign_in` and
 `/administrators/sign_in`; both must be provisioned by a trusted operator because
 neither role has public registration. Both roles are locked for one hour after
-three failed sign-in attempts.
+three failed sign-in attempts, and sessions expire after one hour of inactivity.
+The Puzzle Studio menu offers **Log in** or **Log out** for the account session.
 
 Use `position.direct_categories` for direct assignments and `position.subcategories`
 for subcategory assignments. `position.categories` returns the combined set without
