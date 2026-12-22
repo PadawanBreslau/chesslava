@@ -4,7 +4,8 @@ import type { ReactNode } from 'react'
 import SessionMenuItem from '~/components/SessionMenuItem'
 import ListDialog from '~/components/lists/ListDialog'
 import { boardThemeStyle, type StudioPreferences } from '~/lib/boardThemes'
-import { positionCount, studioUrl } from '~/lib/studio'
+import { useTranslation } from '~/lib/i18n'
+import { studioUrl } from '~/lib/studio'
 import type { ListSummary } from '~/types/positionList'
 
 export function PositionsLayout({ children, sidebarContent, viewedListId, targetListId }: {
@@ -28,6 +29,7 @@ export function PositionsLayout({ children, sidebarContent, viewedListId, target
 
 function Sidebar({ children, viewedListId, targetListId }: { children?: ReactNode; viewedListId?: string; targetListId?: string | null }) {
   const { component, props: { signedIn, lists } } = usePage<{ signedIn: boolean; lists: ListSummary[] }>()
+  const { t } = useTranslation()
   const settingsActive = component === 'settings/show'
 
   return (
@@ -37,20 +39,20 @@ function Sidebar({ children, viewedListId, targetListId }: { children?: ReactNod
           <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-studio-primary text-lg text-white">♞</span>
           <div>
             <p className="text-sm font-bold">Chesslava</p>
-            <p className="text-xs text-studio-muted">Puzzle Studio</p>
+            <p className="text-xs text-studio-muted">{t('uiPuzzleStudio')}</p>
           </div>
         </header>
-        <nav aria-label="Workspace navigation" className="space-y-2">
-          <p className="text-xs font-medium tracking-wider text-studio-muted uppercase">Puzzle Library</p>
+        <nav aria-label={t('uiWorkspaceNavigation')} className="space-y-2">
+          <p className="text-xs font-medium tracking-wider text-studio-muted uppercase">{t('uiPuzzleLibrary')}</p>
           <Link href={studioUrl('/positions', 1, targetListId)} className="block rounded-xl border border-studio-border bg-white px-3 py-2 text-sm font-semibold text-studio-primary hover:bg-studio-accent">
-            All positions
+            {t('uiAllPositions')}
           </Link>
         </nav>
         {signedIn && <MyLists lists={lists} viewedListId={viewedListId} />}
         {children}
       </div>
       <nav
-        aria-label="Account navigation"
+        aria-label={t('uiAccountNavigation')}
         className="fixed inset-x-0 bottom-0 z-20 flex shrink-0 gap-1 border-t border-studio-border bg-studio-panel px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] *:flex-1 lg:static lg:mx-6 lg:flex-col lg:px-0 lg:py-4 lg:*:flex-none"
       >
         {signedIn && (
@@ -60,7 +62,7 @@ function Sidebar({ children, viewedListId, targetListId }: { children?: ReactNod
             className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold hover:bg-studio-accent lg:justify-start ${settingsActive ? 'border-studio-primary bg-white text-studio-primary' : 'border-transparent text-studio-muted'}`}
           >
             <span aria-hidden="true">⚙</span>
-            Settings
+            {t('uiSettings')}
           </Link>
         )}
         <SessionMenuItem />
@@ -70,10 +72,12 @@ function Sidebar({ children, viewedListId, targetListId }: { children?: ReactNod
 }
 
 function MyLists({ lists, viewedListId }: { lists: ListSummary[]; viewedListId?: string }) {
+  const { t, positionCount } = useTranslation()
+
   return (
-    <nav aria-label="My lists" className="space-y-2">
+    <nav aria-label={t('uiMyLists')} className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <Link href="/lists" className="text-xs font-medium tracking-wider text-studio-muted uppercase hover:underline">My lists</Link>
+        <Link href="/lists" className="text-xs font-medium tracking-wider text-studio-muted uppercase hover:underline">{t('uiMyLists')}</Link>
         <ListDialog />
       </div>
       {lists.length > 0 ? (
@@ -91,7 +95,7 @@ function MyLists({ lists, viewedListId }: { lists: ListSummary[]; viewedListId?:
             </li>
           ))}
         </ul>
-      ) : <p className="text-sm text-studio-muted">No lists yet.</p>}
+      ) : <p className="text-sm text-studio-muted">{t('uiNoLists')}</p>}
     </nav>
   )
 }

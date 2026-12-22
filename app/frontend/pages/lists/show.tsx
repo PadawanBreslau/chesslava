@@ -6,7 +6,8 @@ import ListSelector from '~/components/lists/ListSelector'
 import PositionCard, { positionGrid } from '~/components/position/PositionCard'
 import PositionPagination from '~/components/position/PositionPagination'
 import { useListMembership } from '~/hooks/useListMembership'
-import { positionCount, primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
+import { useTranslation } from '~/lib/i18n'
+import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
 import type { PositionList } from '~/types/positionList'
 
@@ -14,6 +15,7 @@ type ListPage = PositionPage & { list: PositionList; levels: string[]; subcatego
 
 function ArchiveButton({ list }: { list: PositionList }) {
   const form = useForm({})
+  const { t } = useTranslation()
 
   return (
     <button
@@ -21,10 +23,10 @@ function ArchiveButton({ list }: { list: PositionList }) {
       className={secondaryButton}
       disabled={form.processing}
       onClick={() => {
-        if (window.confirm(`Archive “${list.name}”? It will no longer appear in My lists.`)) form.delete(`/lists/${list.id}`)
+        if (window.confirm(t('uiArchiveConfirmation', { name: list.name }))) form.delete(`/lists/${list.id}`)
       }}
     >
-      Archive list
+      {t('uiArchiveList')}
     </button>
   )
 }
@@ -42,16 +44,17 @@ function Tags({ label, names }: { label: string; names: string[] }) {
 
 function ListPositions({ list, positions, pagination, levels, subcategories }: ListPage) {
   const { setMembership, processing } = useListMembership(list.id)
+  const { t, positionCount } = useTranslation()
   const libraryUrl = studioUrl('/positions', 1, list.id)
 
   return (
     <>
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
-          <ListSelector label="Viewing list" listId={list.id} urlFor={(id) => `/lists/${id}`} disabled={processing} />
+          <ListSelector label={t('uiViewingList')} listId={list.id} urlFor={(id) => `/lists/${id}`} disabled={processing} />
           <p className="font-mono text-xs text-studio-muted tabular-nums" role="status">{positionCount(pagination.count)}</p>
         </div>
-        <Link href={libraryUrl} className={secondaryButton}>＋ Add more</Link>
+        <Link href={libraryUrl} className={secondaryButton}>＋ {t('uiAddMore')}</Link>
       </header>
       <main className="space-y-4 p-6">
         <section className="space-y-3 border-b border-studio-border pb-4">
@@ -64,8 +67,8 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
           </div>
           {list.description && <p className="text-sm wrap-anywhere whitespace-pre-wrap text-studio-muted">{list.description}</p>}
           <div className="flex flex-wrap gap-3">
-            <Tags label="Levels" names={levels} />
-            <Tags label="Subcategories" names={subcategories} />
+            <Tags label={t('uiLevels')} names={levels} />
+            <Tags label={t('uiSubcategories')} names={subcategories} />
           </div>
         </section>
         {positions.length > 0 ? (
@@ -74,20 +77,20 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
               <PositionCard key={position.id} position={position} targetListId={list.id}>
                 <button
                   type="button"
-                  aria-label={`Remove position #${position.ordinal_number} from list`}
+                  aria-label={t('uiRemovePosition', { number: position.ordinal_number })}
                   className={secondaryButton}
                   disabled={processing}
                   onClick={() => setMembership(position.id, false)}
                 >
-                  Remove
+                  {t('uiRemove')}
                 </button>
               </PositionCard>
             ))}
           </ul>
         ) : (
           <div className="space-y-4 rounded-xl border border-studio-border bg-white p-8 text-center">
-            <p className="text-sm text-studio-muted">{pagination.count ? 'No positions on this page.' : 'This list has no positions yet.'}</p>
-            {pagination.count === 0 && <Link href={libraryUrl} className={primaryButton}>Browse puzzle library</Link>}
+            <p className="text-sm text-studio-muted">{t(pagination.count ? 'uiNoPositionsOnPage' : 'uiEmptyList')}</p>
+            {pagination.count === 0 && <Link href={libraryUrl} className={primaryButton}>{t('uiBrowseLibrary')}</Link>}
           </div>
         )}
         <PositionPagination pagination={pagination} urlFor={(page) => studioUrl(`/lists/${list.id}`, page)} />
@@ -97,14 +100,16 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
 }
 
 export default function Show(props: ListPage | { list: null }) {
+  const { t } = useTranslation()
+
   return (
     <PositionsLayout viewedListId={props.list?.id} targetListId={props.list?.id}>
-      <Head title={props.list?.name ?? 'My lists'} />
+      <Head title={props.list?.name ?? t('uiMyLists')} />
       {props.list ? <ListPositions key={props.list.id} {...props} /> : (
         <main className="space-y-4 p-6">
-          <h1 className="border-b border-studio-border pb-3 text-2xl font-bold tracking-tight">My lists</h1>
+          <h1 className="border-b border-studio-border pb-3 text-2xl font-bold tracking-tight">{t('uiMyLists')}</h1>
           <div className="rounded-xl border border-studio-border bg-white p-8 text-center text-sm text-studio-muted">
-            You don’t have any lists yet. Create a list to start saving positions.
+            {t('uiEmptyMyLists')}
           </div>
         </main>
       )}

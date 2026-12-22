@@ -9,9 +9,9 @@ module Frontend
     def update
       current_account.assign_attributes(settings_params.slice(*Account::SETTINGS_FIELDS))
       assign_logo
-      return redirect_to settings_path, status: :see_other if current_account.save
+      return redirect_to settings_path, status: :see_other, inertia: { errors: current_account.errors } unless current_account.save
 
-      redirect_to settings_path, status: :see_other, inertia: { errors: current_account.errors }
+      redirect_to settings_path, status: :see_other, inertia: { clear_history: current_account.saved_change_to_preferred_language? }
     end
 
     def logo

@@ -10,12 +10,14 @@ import { useSolution } from '~/hooks/useSolution'
 import { useListMembership } from '~/hooks/useListMembership'
 import type { StudioPreferences } from '~/lib/boardThemes'
 import { sideToMove } from '~/lib/fen'
-import { figurineMove } from '~/lib/solution'
+import { useTranslation } from '~/lib/i18n'
+import { figurineMove, localizedMove } from '~/lib/solution'
 import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
 export default function Show({ position, targetListId, memberIds }: { position: Position } & MembershipProps) {
+  const { t, locale } = useTranslation()
   const solution = useSolution(position.fen, position.solution)
   const { signedIn, lists, studioPreferences } = usePage<{ signedIn: boolean; lists: ListSummary[] } & StudioPreferences>().props
   const { setMembership, processing } = useListMembership(targetListId)
@@ -29,13 +31,13 @@ export default function Show({ position, targetListId, memberIds }: { position: 
         <div className="flex items-center gap-3">
           <h1 className="font-mono text-lg font-bold tabular-nums">#{position.ordinal_number}</h1>
           <span className="rounded-full bg-studio-accent px-3 py-1 text-xs font-medium text-studio-muted">
-            {sideToMove(solution.fen)} to move
+            {t(sideToMove(solution.fen) === 'White' ? 'positionWhiteToMove' : 'positionBlackToMove')}
           </span>
         </div>
         {targetSelection !== undefined ? (
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <ListSelector
-              label="Target list"
+              label={t('positionLibraryTargetList')}
               listId={targetSelection}
               urlFor={(id) => studioUrl(`/positions/${position.id}`, 1, id)}
               disabled={processing}
@@ -43,26 +45,26 @@ export default function Show({ position, targetListId, memberIds }: { position: 
             />
             {targetListId ? (
               <>
-                <Link href={`/lists/${targetListId}`} className={secondaryButton}>View list</Link>
+                <Link href={`/lists/${targetListId}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>
                 <button type="button" className={added ? secondaryButton : primaryButton} disabled={processing} onClick={() => setMembership(position.id, !added)}>
-                  {added ? 'Remove from list' : 'Add to list'}
+                  {t(added ? 'positionLibraryRemoveFromList' : 'positionLibraryAddToList')}
                 </button>
               </>
             ) : <AddToLists key={position.id} position={position} />}
           </div>
-        ) : signedIn && <p className="text-sm text-studio-muted">Create a list to save this position.</p>}
+        ) : signedIn && <p className="text-sm text-studio-muted">{t('positionCreateList')}</p>}
       </header>
       <main className="p-6 lg:p-8">
         <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-          <section aria-label="Chessboard and controls" className="flex flex-col gap-4">
+          <section aria-label={t('positionBoardAndControls')} className="flex flex-col gap-4">
             <PositionBoard fen={solution.fen} />
             <SolutionControls solution={solution} />
           </section>
-          <section aria-label="Position information and moves" className="flex flex-col gap-5">
+          <section aria-label={t('positionInformationAndMoves')} className="flex flex-col gap-5">
             <PositionMetadata position={position} />
             {solution.hasSolution && (
               <section className="flex flex-col gap-3 rounded-xl border border-studio-border bg-white p-5">
-                <h2 className="text-base font-semibold">Moves</h2>
+                <h2 className="text-base font-semibold">{t('positionMoves')}</h2>
                 <ol className="flex flex-wrap gap-2 rounded-lg border border-studio-border bg-studio-panel p-3 font-mono text-sm">
                   {solution.moves.map((move, index) => (
                     <li
@@ -70,14 +72,14 @@ export default function Show({ position, targetListId, memberIds }: { position: 
                       aria-current={index + 1 === solution.step ? 'step' : undefined}
                       className={`rounded px-1.5 py-0.5 ${index + 1 === solution.step ? 'bg-studio-primary font-semibold text-white' : ''}`}
                     >
-                      {studioPreferences?.notation === 'figurine' ? figurineMove(move) : move}
+                      {studioPreferences?.notation === 'figurine' ? figurineMove(move) : localizedMove(move, locale)}
                     </li>
                   ))}
                 </ol>
               </section>
             )}
             <section className="flex flex-col gap-2 rounded-xl border border-studio-border bg-white p-4">
-              <h2 className="text-xs font-semibold tracking-wider text-studio-muted uppercase">FEN</h2>
+              <h2 className="text-xs font-semibold tracking-wider text-studio-muted uppercase">{t('positionFen')}</h2>
               <code className="break-all font-mono text-xs text-studio-muted">{position.fen}</code>
             </section>
           </section>

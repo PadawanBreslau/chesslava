@@ -46,9 +46,19 @@ module Frontend
 
     def taxonomy_props
       ids = @list.positions.select(:id)
+      { levels: level_names(ids), subcategories: subcategory_names(ids) }
+    end
+
+    def level_names(ids)
       levels = Level.joins(:positions).where(positions: { id: ids }).distinct.order(:ordinal_value, :name)
-      subcategories = Subcategory.joins(:positions).where(positions: { id: ids }).distinct.order(:name)
-      { levels: levels.pluck(:name, :ordinal_value).map(&:first), subcategories: subcategories.pluck(:name) }
+      levels.pluck(:name, :slug, :ordinal_value).map { |name, slug| StudioLocale.taxonomy_name("levels", slug, name) }.uniq
+    end
+
+    def subcategory_names(ids)
+      subcategories = Subcategory.joins(:positions, :category).where(positions: { id: ids }).distinct.order(:name)
+      subcategories.pluck(:name, :slug, "categories.slug").map do |name, slug, category_slug|
+        StudioLocale.taxonomy_name("subcategories", "#{category_slug}/#{slug}", name)
+      end.uniq
     end
 
     def redirect_with_errors(list, fallback)

@@ -1,0 +1,443 @@
+{
+  "settingsSaved": {
+    "en": "✓ Saved",
+    "pl": "✓ Zapisano",
+    "es": "✓ Guardado",
+    "de": "✓ Gespeichert",
+    "fr": "✓ Enregistré"
+  },
+  "settingsResetDefaults": {
+    "en": "Reset defaults",
+    "pl": "Przywróć ustawienia domyślne",
+    "es": "Restablecer valores predeterminados",
+    "de": "Standardeinstellungen wiederherstellen",
+    "fr": "Rétablir les paramètres par défaut"
+  },
+  "settingsSaving": {
+    "en": "Saving changes…",
+    "pl": "Zapisywanie zmian…",
+    "es": "Guardando los cambios…",
+    "de": "Änderungen werden gespeichert…",
+    "fr": "Enregistrement des modifications…"
+  },
+  "settingsSaveChanges": {
+    "en": "Save Changes",
+    "pl": "Zapisz zmiany",
+    "es": "Guardar cambios",
+    "de": "Änderungen speichern",
+    "fr": "Enregistrer les modifications"
+  },
+  "settingsAccountLegend": {
+    "en": "Account settings",
+    "pl": "Ustawienia konta",
+    "es": "Configuración de la cuenta",
+    "de": "Kontoeinstellungen",
+    "fr": "Paramètres du compte"
+  },
+  "settingsCreatorTitle": {
+    "en": "Information about creator",
+    "pl": "Informacje o autorze",
+    "es": "Información sobre el autor",
+    "de": "Angaben zur Urheberschaft",
+    "fr": "Informations sur l’auteur"
+  },
+  "settingsCreatorDescription": {
+    "en": "Used for worksheet attribution, printed headers, and shared puzzle collections.",
+    "pl": "Te informacje służą do oznaczania autora na kartach pracy, w nagłówkach wydruków i w udostępnianych zbiorach zadań.",
+    "es": "Estos datos identifican al autor en las hojas de ejercicios, los encabezados impresos y las colecciones de problemas compartidas.",
+    "de": "Diese Angaben erscheinen als Urheberhinweis auf Arbeitsblättern, in gedruckten Kopfzeilen und in geteilten Aufgabensammlungen.",
+    "fr": "Ces informations servent à identifier l’auteur sur les fiches d’exercices, dans les en-têtes imprimés et dans les collections de problèmes partagées."
+  },
+  "settingsCreatorName": {
+    "en": "Creator / Coach name",
+    "pl": "Imię i nazwisko autora lub trenera",
+    "es": "Nombre del autor o entrenador",
+    "de": "Name des Autors oder Trainers",
+    "fr": "Nom de l’auteur ou de l’entraîneur"
+  },
+  "settingsCreatorNameExample": {
+    "en": "e.g. Alexei Morozov",
+    "pl": "np. Alexei Morozov",
+    "es": "p. ej., Alexei Morozov",
+    "de": "z. B. Alexei Morozov",
+    "fr": "p. ex. Alexei Morozov"
+  },
+  "settingsCreatorClub": {
+    "en": "Club / Academy",
+    "pl": "Klub / Akademia",
+    "es": "Club / Academia",
+    "de": "Verein / Akademie",
+    "fr": "Club / Académie"
+  },
+  "settingsCreatorClubExample": {
+    "en": "e.g. ChessCoach Studio",
+    "pl": "np. ChessCoach Studio",
+    "es": "p. ej., ChessCoach Studio",
+    "de": "z. B. ChessCoach Studio",
+    "fr": "p. ex. ChessCoach Studio"
+  },
+  "settingsCreatorRole": {
+    "en": "Role / Title",
+    "pl": "Rola / Stanowisko",
+    "es": "Función / Cargo",
+    "de": "Rolle / Titel",
+    "fr": "Fonction / Titre"
+  },
+  "settingsCreatorRoleExample": {
+    "en": "e.g. Tactics Coach",
+    "pl": "np. trener taktyki",
+    "es": "p. ej., entrenador de táctica",
+    "de": "z. B. Taktiktrainer",
+    "fr": "p. ex. entraîneur en tactique"
+  },
+  "settingsCreatorContact": {
+    "en": "Contact / Email",
+    "pl": "Kontakt / E-mail",
+    "es": "Contacto / Correo electrónico",
+    "de": "Kontakt / E-Mail",
+    "fr": "Contact / Adresse e-mail"
+  },
+  "settingsCreatorContactExample": {
+    "en": "e.g. coach@club.org",
+    "pl": "np. trener@club.org",
+    "es": "p. ej., entrenador@club.org",
+    "de": "z. B. trainer@club.org",
+    "fr": "p. ex. entraineur@club.org"
+  },
+  "settingsFooterNote": {
+    "en": "Default printable footer note",
+    "pl": "Domyślna notatka w stopce wydruku",
+    "es": "Nota predeterminada al pie de las hojas impresas",
+    "de": "Standardhinweis in der Fußzeile für den Druck",
+    "fr": "Note de pied de page par défaut pour l’impression"
+  },
+  "settingsFooterNotePlaceholder": {
+    "en": "Optional note printed at the bottom of exported sheets...",
+    "pl": "Opcjonalna notatka drukowana u dołu eksportowanych arkuszy...",
+    "es": "Nota opcional que se imprime al pie de las hojas exportadas...",
+    "de": "Optionaler Hinweis, der unten auf exportierten Arbeitsblättern gedruckt wird...",
+    "fr": "Note facultative imprimée au bas des fiches exportées..."
+  },
+  "settingsLanguageTitle": {
+    "en": "Preferred language",
+    "pl": "Preferowany język",
+    "es": "Idioma preferido",
+    "de": "Bevorzugte Sprache",
+    "fr": "Langue préférée"
+  },
+  "settingsLanguageDescription": {
+    "en": "Select the studio interface language and piece notation format.",
+    "pl": "Wybierz język interfejsu i sposób zapisu figur.",
+    "es": "Elige el idioma de la interfaz y el formato de la notación de las piezas.",
+    "de": "Wähle die Sprache der Benutzeroberfläche und die Schreibweise für Schachfiguren.",
+    "fr": "Choisissez la langue de l’interface et le format de notation des pièces."
+  },
+  "settingsInterfaceLanguage": {
+    "en": "Interface language",
+    "pl": "Język interfejsu",
+    "es": "Idioma de la interfaz",
+    "de": "Sprache der Benutzeroberfläche",
+    "fr": "Langue de l’interface"
+  },
+  "settingsAlgebraicNotation": {
+    "en": "Algebraic notation",
+    "pl": "Notacja algebraiczna",
+    "es": "Notación algebraica",
+    "de": "Algebraische Notation",
+    "fr": "Notation algébrique"
+  },
+  "settingsNotationLetters": {
+    "en": "Letters ({N}, {B}, {R}, {Q}, {K})",
+    "pl": "Litery ({N}, {B}, {R}, {Q}, {K})",
+    "es": "Letras ({N}, {B}, {R}, {Q}, {K})",
+    "de": "Buchstaben ({N}, {B}, {R}, {Q}, {K})",
+    "fr": "Lettres ({N}, {B}, {R}, {Q}, {K})"
+  },
+  "settingsNotationFigurine": {
+    "en": "Figurine (♘♗♖♕♔)",
+    "pl": "Symbole figur (♘♗♖♕♔)",
+    "es": "Figuritas (♘♗♖♕♔)",
+    "de": "Figurensymbole (♘♗♖♕♔)",
+    "fr": "Figurines (♘♗♖♕♔)"
+  },
+  "settingsBoardTitle": {
+    "en": "Chessboard color",
+    "pl": "Kolor szachownicy",
+    "es": "Color del tablero",
+    "de": "Schachbrettfarbe",
+    "fr": "Couleur de l’échiquier"
+  },
+  "settingsBoardDescription": {
+    "en": "Pick a board square palette for all puzzle grids and single position views.",
+    "pl": "Wybierz kolory pól szachownicy dla wszystkich siatek zadań i widoków pojedynczej pozycji.",
+    "es": "Elige los colores de las casillas para todas las cuadrículas de problemas y las vistas de una sola posición.",
+    "de": "Wähle die Farben der Brettfelder für alle Aufgabenraster und Einzelansichten von Stellungen.",
+    "fr": "Choisissez les couleurs des cases pour toutes les grilles de problèmes et les vues de positions individuelles."
+  },
+  "settingsBoardPalette": {
+    "en": "Board palette",
+    "pl": "Paleta szachownicy",
+    "es": "Paleta del tablero",
+    "de": "Farbpalette des Schachbretts",
+    "fr": "Palette de l’échiquier"
+  },
+  "settingsBoardPreview": {
+    "en": "Live preview",
+    "pl": "Podgląd na żywo",
+    "es": "Vista previa en directo",
+    "de": "Live-Vorschau",
+    "fr": "Aperçu en direct"
+  },
+  "settingsThemeTerracotta": {
+    "en": "Terracotta Classic",
+    "pl": "Klasyczna terakota",
+    "es": "Terracota clásica",
+    "de": "Klassisches Terrakotta",
+    "fr": "Terracotta classique"
+  },
+  "settingsThemeTournamentGreen": {
+    "en": "Tournament Green",
+    "pl": "Zieleń turniejowa",
+    "es": "Verde de torneo",
+    "de": "Turniergrün",
+    "fr": "Vert tournoi"
+  },
+  "settingsThemeSlateBlue": {
+    "en": "Slate Blue",
+    "pl": "Błękit łupkowy",
+    "es": "Azul pizarra",
+    "de": "Schieferblau",
+    "fr": "Bleu ardoise"
+  },
+  "settingsThemeWalnut": {
+    "en": "Walnut Wood",
+    "pl": "Drewno orzechowe",
+    "es": "Madera de nogal",
+    "de": "Nussholz",
+    "fr": "Bois de noyer"
+  },
+  "settingsThemeActive": {
+    "en": "Active",
+    "pl": "Aktywna",
+    "es": "Activa",
+    "de": "Aktiv",
+    "fr": "Active"
+  },
+  "settingsThemeSelect": {
+    "en": "Select",
+    "pl": "Wybierz",
+    "es": "Seleccionar",
+    "de": "Auswählen",
+    "fr": "Sélectionner"
+  },
+  "settingsLogoPreview": {
+    "en": "Account logo preview",
+    "pl": "Podgląd logo konta",
+    "es": "Vista previa del logotipo de la cuenta",
+    "de": "Vorschau des Kontologos",
+    "fr": "Aperçu du logo du compte"
+  },
+  "settingsLogoLabel": {
+    "en": "Account logo",
+    "pl": "Logo konta",
+    "es": "Logotipo de la cuenta",
+    "de": "Kontologo",
+    "fr": "Logo du compte"
+  },
+  "settingsLogoFormats": {
+    "en": "PNG, JPG, or SVG · Up to 2 MB",
+    "pl": "PNG, JPG lub SVG · Do 2 MB",
+    "es": "PNG, JPG o SVG · Hasta 2 MB",
+    "de": "PNG, JPG oder SVG · Bis zu 2 MB",
+    "fr": "PNG, JPG ou SVG · 2 Mo maximum"
+  },
+  "settingsLogoUpload": {
+    "en": "Upload logo",
+    "pl": "Prześlij logo",
+    "es": "Subir logotipo",
+    "de": "Logo hochladen",
+    "fr": "Importer un logo"
+  },
+  "settingsLogoRemove": {
+    "en": "Remove",
+    "pl": "Usuń",
+    "es": "Eliminar",
+    "de": "Entfernen",
+    "fr": "Supprimer"
+  },
+  "sessionSignInTitle": {
+    "en": "Sign in — ChessCoach Studio",
+    "pl": "Logowanie — ChessCoach Studio",
+    "es": "Iniciar sesión — ChessCoach Studio",
+    "de": "Anmelden — ChessCoach Studio",
+    "fr": "Connexion — ChessCoach Studio"
+  },
+  "sessionStudioSubtitle": {
+    "en": "Internal Puzzle Studio",
+    "pl": "Wewnętrzne studio zadań szachowych",
+    "es": "Estudio interno de problemas de ajedrez",
+    "de": "Internes Studio für Schachaufgaben",
+    "fr": "Studio interne de problèmes d’échecs"
+  },
+  "sessionSignIn": {
+    "en": "Sign in",
+    "pl": "Zaloguj się",
+    "es": "Iniciar sesión",
+    "de": "Anmelden",
+    "fr": "Se connecter"
+  },
+  "sessionSignInDescription": {
+    "en": "Enter your coach credentials to access your puzzle lists and settings.",
+    "pl": "Podaj dane logowania do konta trenera, aby uzyskać dostęp do list zadań i ustawień.",
+    "es": "Introduce tus credenciales de entrenador para acceder a tus listas de problemas y a la configuración.",
+    "de": "Melde dich mit deinen Trainer-Zugangsdaten an, um auf deine Aufgabenlisten und Einstellungen zuzugreifen.",
+    "fr": "Saisissez vos identifiants d’entraîneur pour accéder à vos listes de problèmes et à vos paramètres."
+  },
+  "sessionEmail": {
+    "en": "Email",
+    "pl": "E-mail",
+    "es": "Correo electrónico",
+    "de": "E-Mail",
+    "fr": "Adresse e-mail"
+  },
+  "sessionEmailExample": {
+    "en": "coach@chesscoach.studio",
+    "pl": "trener@chesscoach.studio",
+    "es": "entrenador@chesscoach.studio",
+    "de": "trainer@chesscoach.studio",
+    "fr": "entraineur@chesscoach.studio"
+  },
+  "sessionPassword": {
+    "en": "Password",
+    "pl": "Hasło",
+    "es": "Contraseña",
+    "de": "Passwort",
+    "fr": "Mot de passe"
+  },
+  "sessionPasswordPlaceholder": {
+    "en": "Enter your password",
+    "pl": "Wpisz hasło",
+    "es": "Introduce tu contraseña",
+    "de": "Gib dein Passwort ein",
+    "fr": "Saisissez votre mot de passe"
+  },
+  "sessionHidePassword": {
+    "en": "Hide password",
+    "pl": "Ukryj hasło",
+    "es": "Ocultar contraseña",
+    "de": "Passwort ausblenden",
+    "fr": "Masquer le mot de passe"
+  },
+  "sessionShowPassword": {
+    "en": "Show password",
+    "pl": "Pokaż hasło",
+    "es": "Mostrar contraseña",
+    "de": "Passwort anzeigen",
+    "fr": "Afficher le mot de passe"
+  },
+  "sessionHide": {
+    "en": "Hide",
+    "pl": "Ukryj",
+    "es": "Ocultar",
+    "de": "Ausblenden",
+    "fr": "Masquer"
+  },
+  "sessionShow": {
+    "en": "Show",
+    "pl": "Pokaż",
+    "es": "Mostrar",
+    "de": "Anzeigen",
+    "fr": "Afficher"
+  },
+  "sessionFooter": {
+    "en": "Internal coach tool · Accounts are managed by your studio administrator.",
+    "pl": "Wewnętrzne narzędzie dla trenerów · Kontami zarządza administrator studia.",
+    "es": "Herramienta interna para entrenadores · El administrador del estudio gestiona las cuentas.",
+    "de": "Internes Werkzeug für Trainer · Die Studioadministration verwaltet die Konten.",
+    "fr": "Outil interne pour les entraîneurs · Les comptes sont gérés par l’administrateur du studio."
+  },
+  "demoPageTitle": {
+    "en": "Ruby on Rails + Inertia + React",
+    "pl": "Ruby on Rails + Inertia + React",
+    "es": "Ruby on Rails + Inertia + React",
+    "de": "Ruby on Rails + Inertia + React",
+    "fr": "Ruby on Rails + Inertia + React"
+  },
+  "demoAccountNavigation": {
+    "en": "Account navigation",
+    "pl": "Nawigacja po koncie",
+    "es": "Navegación de la cuenta",
+    "de": "Kontonavigation",
+    "fr": "Navigation du compte"
+  },
+  "demoRailsLogo": {
+    "en": "Ruby on Rails Logo",
+    "pl": "Logo Ruby on Rails",
+    "es": "Logotipo de Ruby on Rails",
+    "de": "Ruby-on-Rails-Logo",
+    "fr": "Logo de Ruby on Rails"
+  },
+  "demoInertiaLogo": {
+    "en": "Inertia logo",
+    "pl": "Logo Inertia",
+    "es": "Logotipo de Inertia",
+    "de": "Inertia-Logo",
+    "fr": "Logo d’Inertia"
+  },
+  "demoReactLogo": {
+    "en": "React logo",
+    "pl": "Logo React",
+    "es": "Logotipo de React",
+    "de": "React-Logo",
+    "fr": "Logo de React"
+  },
+  "demoEditInstruction": {
+    "en": "Edit {file} and save to test {hmr}.",
+    "pl": "Zmień plik {file} i zapisz go, aby przetestować {hmr}.",
+    "es": "Edita {file} y guarda los cambios para probar {hmr}.",
+    "de": "Bearbeite die Datei {file} und speichere sie, um {hmr} zu testen.",
+    "fr": "Modifiez le fichier {file} et enregistrez-le pour tester le {hmr}."
+  },
+  "demoHmrTitle": {
+    "en": "Hot Module Replacement",
+    "pl": "Wymiana modułów na gorąco",
+    "es": "Reemplazo de módulos en caliente",
+    "de": "Austausch von Modulen im laufenden Betrieb",
+    "fr": "Remplacement de modules à chaud"
+  },
+  "demoRailsVersion": {
+    "en": "Rails version:",
+    "pl": "Wersja Rails:",
+    "es": "Versión de Rails:",
+    "de": "Rails-Version:",
+    "fr": "Version de Rails :"
+  },
+  "demoRackVersion": {
+    "en": "Rack version:",
+    "pl": "Wersja Rack:",
+    "es": "Versión de Rack:",
+    "de": "Rack-Version:",
+    "fr": "Version de Rack :"
+  },
+  "demoRubyVersion": {
+    "en": "Ruby version:",
+    "pl": "Wersja Ruby:",
+    "es": "Versión de Ruby:",
+    "de": "Ruby-Version:",
+    "fr": "Version de Ruby :"
+  },
+  "demoInertiaRailsVersion": {
+    "en": "Inertia Rails version:",
+    "pl": "Wersja Inertia Rails:",
+    "es": "Versión de Inertia Rails:",
+    "de": "Inertia-Rails-Version:",
+    "fr": "Version d’Inertia Rails :"
+  },
+  "demoReactVersion": {
+    "en": "React version:",
+    "pl": "Wersja React:",
+    "es": "Versión de React:",
+    "de": "React-Version:",
+    "fr": "Version de React :"
+  }
+}

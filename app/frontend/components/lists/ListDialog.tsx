@@ -1,10 +1,12 @@
 import { useForm } from '@inertiajs/react'
 import { useId, useRef } from 'react'
 
+import { useTranslation } from '~/lib/i18n'
 import { primaryButton, secondaryButton } from '~/lib/studio'
 import type { PositionList } from '~/types/positionList'
 
 export default function ListDialog({ list }: { list?: PositionList }) {
+  const { t } = useTranslation()
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const initialValues = { name: list?.name ?? '', description: list?.description ?? '' }
@@ -20,7 +22,7 @@ export default function ListDialog({ list }: { list?: PositionList }) {
   return (
     <>
       <button type="button" className={secondaryButton} onClick={openDialog}>
-        {list ? 'Edit list' : <><span aria-hidden="true">＋ </span>New list</>}
+        {list ? t('uiEditList') : <><span aria-hidden="true">＋ </span>{t('uiNewList')}</>}
       </button>
       <dialog
         ref={dialog}
@@ -36,19 +38,19 @@ export default function ListDialog({ list }: { list?: PositionList }) {
             else form.post('/lists', options)
           }}
         >
-          <h2 id={titleId} className="text-xl font-bold">{list ? 'Edit worksheet list' : 'Create worksheet list'}</h2>
+          <h2 id={titleId} className="text-xl font-bold">{list ? t('uiEditWorksheet') : t('uiCreateWorksheet')}</h2>
           <label className="block space-y-1 text-sm font-semibold">
-            <span>List name</span>
+            <span>{t('uiListName')}</span>
             <input
               required
               value={form.data.name}
               onChange={(event) => form.setData('name', event.target.value)}
-              placeholder="e.g. Wednesday U1200 Forks"
+              placeholder={t('uiListNameExample')}
               className="block w-full rounded-lg border-studio-border bg-studio-bg text-sm focus:border-studio-primary focus:ring-studio-primary"
             />
           </label>
           <label className="block space-y-1 text-sm font-semibold">
-            <span>Description <span className="font-normal text-studio-muted">(optional)</span></span>
+            <span>{t('uiDescription')} <span className="font-normal text-studio-muted">{t('uiOptional')}</span></span>
             <textarea
               rows={3}
               value={form.data.description}
@@ -64,9 +66,9 @@ export default function ListDialog({ list }: { list?: PositionList }) {
             </ul>
           )}
           <footer className="flex flex-wrap justify-end gap-2">
-            <button type="button" className={secondaryButton} disabled={form.processing} onClick={() => dialog.current?.close()}>Cancel</button>
+            <button type="button" className={secondaryButton} disabled={form.processing} onClick={() => dialog.current?.close()}>{t('uiCancel')}</button>
             <button type="submit" className={primaryButton} disabled={form.processing || !form.data.name.trim()}>
-              {list ? 'Save changes' : 'Create list'}
+              {list ? t('uiSaveChanges') : t('uiCreateList')}
             </button>
           </footer>
         </form>

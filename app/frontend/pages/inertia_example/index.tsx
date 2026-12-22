@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react'
 import { version as react_version } from 'react'
 
 import SessionMenuItem from '~/components/SessionMenuItem'
+import { useTranslation } from '~/lib/i18n'
 
 import railsSvg from '/assets/rails.svg'
 import inertiaSvg from '/assets/inertia.svg'
@@ -13,25 +14,28 @@ export default function InertiaExample(
   { rails_version, ruby_version, rack_version, inertia_rails_version }:
   { rails_version: string, ruby_version: string, rack_version: string, inertia_rails_version: string }
 ) {
+  const { t } = useTranslation()
+  const editInstruction = t('demoEditInstruction', { file: '{file}', hmr: '{hmr}' })
+
   return (
     <div className={cs.root}>
-      <Head title="Ruby on Rails + Inertia + React" />
+      <Head title={t('demoPageTitle')} />
 
-      <nav aria-label="Account navigation">
+      <nav aria-label={t('demoAccountNavigation')}>
         <SessionMenuItem />
       </nav>
       <nav className={cs.subNav}>
         <a href="https://rubyonrails.org" target="_blank">
-          <img  className={`${cs.logo} ${cs.rails}`} alt="Ruby on Rails Logo" src={railsSvg} />
+          <img className={`${cs.logo} ${cs.rails}`} alt={t('demoRailsLogo')} src={railsSvg} />
         </a>
         <a href="https://inertia-rails.dev" target="_blank">
-          <img className={`${cs.logo} ${cs.inertia}`} src={inertiaSvg} alt="Inertia logo" />
+          <img className={`${cs.logo} ${cs.inertia}`} src={inertiaSvg} alt={t('demoInertiaLogo')} />
         </a>
         <a href="https://react.dev" target="_blank">
           <img
             className={`${cs.logo} ${cs.react}`}
             src={reactSvg}
-            alt="React logo"
+            alt={t('demoReactLogo')}
           />
         </a>
       </nav>
@@ -39,22 +43,26 @@ export default function InertiaExample(
       <div className={cs.footer}>
         <div className={cs.card}>
           <p>
-            Edit <code>app/frontend/pages/inertia_example/index.tsx</code> and save to test <abbr title="Hot Module Replacement">HMR</abbr>.
+            {editInstruction.split(/(\{file\}|\{hmr\})/).map((part) => {
+              if (part === '{file}') return <code key={part}>app/frontend/pages/inertia_example/index.tsx</code>
+              if (part === '{hmr}') return <abbr key={part} title={t('demoHmrTitle')}>HMR</abbr>
+              return part
+            })}
           </p>
         </div>
 
         <ul>
           <li>
             <ul>
-              <li><strong>Rails version:</strong> {rails_version}</li>
-              <li><strong>Rack version:</strong> {rack_version}</li>
+              <li><strong>{t('demoRailsVersion')}</strong> {rails_version}</li>
+              <li><strong>{t('demoRackVersion')}</strong> {rack_version}</li>
             </ul>
           </li>
-          <li><strong>Ruby version:</strong> {ruby_version}</li>
+          <li><strong>{t('demoRubyVersion')}</strong> {ruby_version}</li>
           <li>
             <ul>
-              <li><strong>Inertia Rails version:</strong> {inertia_rails_version}</li>
-              <li><strong>React version:</strong> {react_version}</li>
+              <li><strong>{t('demoInertiaRailsVersion')}</strong> {inertia_rails_version}</li>
+              <li><strong>{t('demoReactVersion')}</strong> {react_version}</li>
             </ul>
           </li>
           </ul>

@@ -1,0 +1,27 @@
+{
+  "levels": {
+    "beginner": { "en": "Beginner", "pl": "Początkujący", "es": "Principiante", "de": "Anfänger", "fr": "Débutant" },
+    "intermediate": { "en": "Intermediate", "pl": "Średnio zaawansowany", "es": "Intermedio", "de": "Fortgeschritten", "fr": "Intermédiaire" }
+  },
+  "categories": {
+    "tactics": { "en": "Tactics", "pl": "Taktyka", "es": "Táctica", "de": "Taktik", "fr": "Tactique" },
+    "endgames": { "en": "Endgames", "pl": "Końcówki", "es": "Finales", "de": "Endspiele", "fr": "Finales" },
+    "opening": { "en": "Opening", "pl": "Debiut", "es": "Apertura", "de": "Eröffnung", "fr": "Ouverture" },
+    "strategy": { "en": "Strategy", "pl": "Strategia", "es": "Estrategia", "de": "Strategie", "fr": "Stratégie" }
+  },
+  "subcategories": {
+    "tactics/checkmate": { "en": "Checkmate", "pl": "Mat", "es": "Jaque mate", "de": "Schachmatt", "fr": "Échec et mat" },
+    "tactics/forks": { "en": "Forks", "pl": "Widełki", "es": "Ataques dobles", "de": "Gabeln", "fr": "Fourchettes" },
+    "tactics/pins": { "en": "Pins", "pl": "Związania", "es": "Clavadas", "de": "Fesselungen", "fr": "Clouages" },
+    "tactics/discovered-attacks": { "en": "Discovered attacks", "pl": "Odkryte ataki", "es": "Ataques a la descubierta", "de": "Abzugsangriffe", "fr": "Attaques à la découverte" },
+    "endgames/king-and-pawn": { "en": "King and pawn", "pl": "Król i pion", "es": "Rey y peón", "de": "König und Bauer", "fr": "Roi et pion" },
+    "endgames/rook-endgames": { "en": "Rook endgames", "pl": "Końcówki wieżowe", "es": "Finales de torres", "de": "Turmendspiele", "fr": "Finales de tours" },
+    "endgames/pawn-breakthroughs": { "en": "Pawn breakthroughs", "pl": "Przełomy pionowe", "es": "Rupturas de peones", "de": "Bauerndurchbrüche", "fr": "Percées de pions" },
+    "opening/development": { "en": "Development", "pl": "Rozwój figur", "es": "Desarrollo", "de": "Entwicklung", "fr": "Développement" },
+    "opening/king-safety": { "en": "King safety", "pl": "Bezpieczeństwo króla", "es": "Seguridad del rey", "de": "Königssicherheit", "fr": "Sécurité du roi" },
+    "opening/central-control": { "en": "Central control", "pl": "Kontrola centrum", "es": "Control del centro", "de": "Zentrumskontrolle", "fr": "Contrôle du centre" },
+    "strategy/weak-squares": { "en": "Weak squares", "pl": "Słabe pola", "es": "Casillas débiles", "de": "Schwache Felder", "fr": "Cases faibles" },
+    "strategy/open-files": { "en": "Open files", "pl": "Otwarte linie", "es": "Columnas abiertas", "de": "Offene Linien", "fr": "Colonnes ouvertes" },
+    "strategy/piece-activity": { "en": "Piece activity", "pl": "Aktywność figur", "es": "Actividad de las piezas", "de": "Figurenaktivität", "fr": "Activité des pièces" }
+  }
+}
