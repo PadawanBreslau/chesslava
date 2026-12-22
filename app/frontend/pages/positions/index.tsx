@@ -1,23 +1,29 @@
-import { Head, Link, usePage } from '@inertiajs/react'
-import { useState } from 'react'
+import { Head, Link, router, usePage } from '@inertiajs/react'
+import { useState, type ReactNode } from 'react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
 import AddToLists from '~/components/lists/AddToLists'
 import ListSelector from '~/components/lists/ListSelector'
 import PositionCard, { positionGrid } from '~/components/position/PositionCard'
+import { ActivePositionFilters, PositionFilters } from '~/components/position/PositionFilters'
 import PositionPagination from '~/components/position/PositionPagination'
 import { useListMembership } from '~/hooks/useListMembership'
-import { positionCount, primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
+import { usePositionCatalog } from '~/hooks/usePositionCatalog'
+import { hasFilters, libraryUrl, noFilters, type LibraryFilters } from '~/lib/positionFilters'
+import { positionCount, primaryButton, secondaryButton } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
-type Props = PositionPage & MembershipProps & { page: number }
+type Props = PositionPage & MembershipProps & { page: number; filters: LibraryFilters }
 
-function PositionsList({ page, positions, pagination, targetListId, memberIds, targetSelection }: Props & { targetSelection?: string }) {
+function PositionsList({ page, positions, pagination, targetListId, memberIds, targetSelection, filters, filterChips }: Props & {
+  targetSelection?: string
+  filterChips: ReactNode
+}) {
   const { signedIn } = usePage<{ signedIn: boolean }>().props
   const { setMembership, addSelected, processing } = useListMembership(targetListId)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
-  const pageUrl = (page: number) => studioUrl('/positions', page, targetSelection)
+  const pageUrl = (page: number) => libraryUrl(filters, page, targetSelection)
 
   function selectPosition(id: string, checked: boolean) {
     setSelectedIds((ids) => checked ? [...ids, id] : ids.filter((selected) => selected !== id))
@@ -29,7 +35,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           {targetSelection !== undefined ? (
             <>
-              <ListSelector label="Target list" listId={targetSelection} urlFor={(id) => studioUrl('/positions', page, id)} disabled={processing} allowEmpty />
+              <ListSelector label="Target list" listId={targetSelection} urlFor={(id) => libraryUrl(filters, page, id)} disabled={processing} allowEmpty />
               {targetListId && <Link href={`/lists/${targetListId}`} className={secondaryButton}>View list</Link>}
             </>
           ) : signedIn ? <p className="text-sm text-studio-muted">Create a list to save positions.</p> : (
@@ -43,6 +49,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
       </header>
       <main className="space-y-4 p-6">
         <h1 className="border-b border-studio-border pb-3 text-2xl font-bold tracking-tight">All positions</h1>
+        {filterChips}
         {selectedIds.length > 0 && (
           <div className="flex flex-wrap items-center gap-3 rounded-xl border border-studio-border bg-studio-panel p-3">
             <span role="status" className="text-sm font-semibold">{selectedIds.length} selected</span>
@@ -83,7 +90,10 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
           </ul>
         ) : (
           <div className="rounded-xl border border-studio-border bg-white p-8 text-center">
-            <p role="status" className="text-sm text-studio-muted">No positions to display.</p>
+            <p role="status" className="text-sm text-studio-muted">{hasFilters(filters) && pagination.count === 0 ? 'No puzzles match these filters.' : 'No positions to display.'}</p>
+            {hasFilters(filters) && pagination.count === 0 && (
+              <Link href={libraryUrl(noFilters, 1, targetSelection)} className="text-sm font-semibold text-studio-primary underline">Clear all filters</Link>
+            )}
             {page > 1 && <Link href={pageUrl(1)} className="text-sm font-semibold text-studio-primary underline">Go to first page</Link>}
           </div>
         )}
@@ -95,11 +105,27 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
 export default function Index(props: Props) {
   const { lists } = usePage<{ lists: ListSummary[] }>().props
   const targetSelection = lists.length ? props.targetListId ?? '' : undefined
+  const { catalog, failed, retry } = usePositionCatalog()
+
+  function apply(filters: LibraryFilters) {
+    const url = libraryUrl(filters, 1, targetSelection)
+    if (url !== libraryUrl(props.filters, props.page, targetSelection)) {
+      router.get(url, {}, { preserveScroll: true, preserveState: true })
+    }
+  }
+
+  const sidebar = catalog ? <PositionFilters catalog={catalog} filters={props.filters} apply={apply} /> : (
+    <div role="status" className="text-sm text-studio-muted">
+      {failed ? <>Could not load filters. <button type="button" className="font-semibold underline" onClick={retry}>Retry</button></> : 'Loading filters…'}
+    </div>
+  )
 
   return (
-    <PositionsLayout targetListId={targetSelection}>
+    <PositionsLayout targetListId={targetSelection} sidebarContent={sidebar}>
       <Head title="Positions" />
-      <PositionsList key={`${props.page}:${props.targetListId}`} {...props} targetSelection={targetSelection} />
+      <PositionsList key={libraryUrl(props.filters, props.page, targetSelection)} {...props} targetSelection={targetSelection}
+        filterChips={<ActivePositionFilters catalog={catalog} filters={props.filters} apply={apply} />}
+      />
     </PositionsLayout>
   )
 }
