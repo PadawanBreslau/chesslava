@@ -3,6 +3,7 @@ module Frontend
     include Pagy::Method
 
     inertia_share lists: -> { list_summaries }
+    inertia_share studioPreferences: -> { current_account&.slice(:board_theme, :notation) }
 
     private
 

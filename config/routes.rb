@@ -9,6 +9,10 @@ Rails.application.routes.draw do
   post "positions/:id/lists", to: "frontend/list_positions#add_to_lists", as: :position_lists
 
   scope module: :frontend do
+    resource :settings, only: %i[show update] do
+      get :logo, on: :member
+    end
+
     resources :lists, only: %i[index show create update destroy] do
       resources :positions, only: %i[update destroy], controller: :list_positions do
         post :batch, on: :collection
