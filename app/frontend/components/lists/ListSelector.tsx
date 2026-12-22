@@ -2,11 +2,12 @@ import { router, usePage } from '@inertiajs/react'
 
 import type { ListSummary } from '~/types/positionList'
 
-export default function ListSelector({ label, listId, urlFor, disabled }: {
+export default function ListSelector({ label, listId, urlFor, disabled, allowEmpty }: {
   label: string
   listId: string
   urlFor: (id: string) => string
   disabled?: boolean
+  allowEmpty?: boolean
 }) {
   const { lists } = usePage<{ lists: ListSummary[] }>().props
 
@@ -19,6 +20,7 @@ export default function ListSelector({ label, listId, urlFor, disabled }: {
         disabled={disabled}
         className="min-w-0 border-0 bg-transparent py-0 pr-7 pl-0 text-sm font-semibold text-studio-ink focus:ring-studio-primary"
       >
+        {allowEmpty && <option value="">No target list</option>}
         {lists.map((list) => <option key={list.id} value={list.id}>{list.name}</option>)}
       </select>
     </label>

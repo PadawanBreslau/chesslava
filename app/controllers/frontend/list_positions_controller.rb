@@ -1,7 +1,14 @@
 module Frontend
   class ListPositionsController < StudioController
     before_action :authenticate_account!
-    before_action :find_list
+    before_action :find_list, except: :add_to_lists
+
+    def add_to_lists
+      position = PositionFinder.call(params[:id])
+      ids = params.expect(list_ids: []).uniq
+      add_position_to_lists(position, ids)
+      redirect_back_or_to account_root_path(target_list: ""), allow_other_host: false, status: :see_other
+    end
 
     def update
       add_positions([ PositionFinder.call(params[:id]) ])
@@ -23,6 +30,14 @@ module Frontend
     end
 
     private
+
+    def add_position_to_lists(position, ids)
+      PositionList.transaction do
+        visible_lists.reorder(:id).lock.find(ids).each do |list|
+          list.positions << position unless list.positions.exists?(position.id)
+        end
+      end
+    end
 
     def find_list
       @list = PositionListFinder.call(visible_lists, params[:list_id])

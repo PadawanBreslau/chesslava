@@ -4,7 +4,7 @@ export const primaryButton = 'rounded-full border border-studio-primary bg-studi
 export function studioUrl(path: string, page = 1, targetListId?: string | null) {
   const query = new URLSearchParams()
   if (page > 1) query.set('page', String(page))
-  if (targetListId) query.set('target_list', targetListId)
+  if (targetListId != null) query.set('target_list', targetListId)
   return query.size ? `${path}?${query}` : path
 }
 
