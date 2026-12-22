@@ -11,13 +11,13 @@ import { useListMembership } from '~/hooks/useListMembership'
 import type { StudioPreferences } from '~/lib/boardThemes'
 import { sideToMove } from '~/lib/fen'
 import { useTranslation } from '~/lib/i18n'
-import { figurineMove } from '~/lib/solution'
+import { figurineMove, localizedMove } from '~/lib/solution'
 import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
 export default function Show({ position, targetListId, memberIds }: { position: Position } & MembershipProps) {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const solution = useSolution(position.fen, position.solution)
   const { signedIn, lists, studioPreferences } = usePage<{ signedIn: boolean; lists: ListSummary[] } & StudioPreferences>().props
   const { setMembership, processing } = useListMembership(targetListId)
@@ -72,7 +72,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
                       aria-current={index + 1 === solution.step ? 'step' : undefined}
                       className={`rounded px-1.5 py-0.5 ${index + 1 === solution.step ? 'bg-studio-primary font-semibold text-white' : ''}`}
                     >
-                      {studioPreferences?.notation === 'figurine' ? figurineMove(move) : move}
+                      {studioPreferences?.notation === 'figurine' ? figurineMove(move) : localizedMove(move, locale)}
                     </li>
                   ))}
                 </ol>

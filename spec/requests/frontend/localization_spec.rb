@@ -57,4 +57,13 @@ RSpec.describe "Studio localization", type: :request do
     expect(account.reload.preferred_language).to eq("pl")
     expect(props.fetch("errors").fetch("preferred_language")).to include("ma niedozwoloną wartość")
   end
+
+  it "shares the selected locale with the position page" do
+    account.update!(preferred_language: "de")
+    sign_in account
+
+    get account_root_path, headers: inertia_headers
+
+    expect(props.fetch("locale")).to eq("de")
+  end
 end
