@@ -66,4 +66,14 @@ RSpec.describe "Studio localization", type: :request do
 
     expect(props.fetch("locale")).to eq("de")
   end
+
+  it "translates the notation language without changing the saved preference" do
+    account.update!(preferred_language: "pl")
+    sign_in account
+
+    get settings_path, headers: inertia_headers
+
+    expect(props.fetch("locale")).to eq("pl")
+    expect(account.reload.preferred_language).to eq("pl")
+  end
 end

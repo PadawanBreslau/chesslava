@@ -147,11 +147,11 @@
     "fr": "Notation algébrique"
   },
   "settingsNotationLetters": {
-    "en": "Letters (N, B, R, Q, K)",
-    "pl": "Litery (N, B, R, Q, K)",
-    "es": "Letras (N, B, R, Q, K)",
-    "de": "Buchstaben (N, B, R, Q, K)",
-    "fr": "Lettres (N, B, R, Q, K)"
+    "en": "Letters ({N}, {B}, {R}, {Q}, {K})",
+    "pl": "Litery ({N}, {B}, {R}, {Q}, {K})",
+    "es": "Letras ({N}, {B}, {R}, {Q}, {K})",
+    "de": "Buchstaben ({N}, {B}, {R}, {Q}, {K})",
+    "fr": "Lettres ({N}, {B}, {R}, {Q}, {K})"
   },
   "settingsNotationFigurine": {
     "en": "Figurine (♘♗♖♕♔)",

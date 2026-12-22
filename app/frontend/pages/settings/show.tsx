@@ -6,6 +6,7 @@ import BoardThemeField from '~/components/settings/BoardThemeField'
 import LogoField, { type SavedLogo } from '~/components/settings/LogoField'
 import type { BoardTheme, Notation } from '~/lib/boardThemes'
 import { languageNames, useTranslation } from '~/lib/i18n'
+import notationLetters from '~/locales/notation.json'
 import { primaryButton, secondaryButton } from '~/lib/studio'
 
 const creatorFields = [
@@ -29,7 +30,7 @@ function formValues(values: Settings, remove_logo = false) {
 }
 
 export default function Show({ settings, defaults }: { settings: Settings & { logo: SavedLogo | null }; defaults: Settings }) {
-  const { t } = useTranslation()
+  const { locale, t } = useTranslation()
   const { logo, ...values } = settings
   const form = useForm(formValues(values))
 
@@ -107,7 +108,7 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
                     <label className="cursor-pointer" key={notation}>
                       <input type="radio" name="notation" value={notation} className="peer sr-only" checked={form.data.notation === notation} onChange={() => form.setData('notation', notation)} />
                       <span className="block rounded-full border border-studio-border px-3 py-2 text-xs font-medium hover:bg-studio-accent peer-checked:border-studio-primary peer-checked:bg-studio-primary peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-studio-primary">
-                        {t(notations[notation])}
+                        {t(notations[notation], notation === 'letters' ? notationLetters[locale] : {})}
                       </span>
                     </label>
                   ))}
