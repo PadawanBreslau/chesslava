@@ -1,0 +1,7 @@
+PositionList.delete_all
+Position.delete_all
+Subcategory.delete_all
+Category.delete_all
+Level.delete_all
+Account.delete_all
+Administrator.delete_all
