@@ -6,18 +6,18 @@ import ListSelector from '~/components/lists/ListSelector'
 import PositionBoard from '~/components/position/PositionBoard'
 import PositionMetadata from '~/components/position/PositionMetadata'
 import SolutionControls from '~/components/position/SolutionControls'
+import SolutionMoves from '~/components/position/SolutionMoves'
 import { useSolution } from '~/hooks/useSolution'
 import { useListMembership } from '~/hooks/useListMembership'
 import type { StudioPreferences } from '~/lib/boardThemes'
 import { sideToMove } from '~/lib/fen'
 import { useTranslation } from '~/lib/i18n'
-import { figurineMove, localizedMove } from '~/lib/solution'
 import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
 export default function Show({ position, targetListId, memberIds }: { position: Position } & MembershipProps) {
-  const { t, locale } = useTranslation()
+  const { t } = useTranslation()
   const solution = useSolution(position.fen, position.solution)
   const { signedIn, lists, studioPreferences } = usePage<{ signedIn: boolean; lists: ListSummary[] } & StudioPreferences>().props
   const { setMembership, processing } = useListMembership(targetListId)
@@ -65,17 +65,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
             {solution.hasSolution && (
               <section className="flex flex-col gap-3 rounded-xl border border-studio-border bg-white p-5">
                 <h2 className="text-base font-semibold">{t('positionMoves')}</h2>
-                <ol className="flex flex-wrap gap-2 rounded-lg border border-studio-border bg-studio-panel p-3 font-mono text-sm">
-                  {solution.moves.map((move, index) => (
-                    <li
-                      key={`${index}-${move}`}
-                      aria-current={index + 1 === solution.step ? 'step' : undefined}
-                      className={`rounded px-1.5 py-0.5 ${index + 1 === solution.step ? 'bg-studio-primary font-semibold text-white' : ''}`}
-                    >
-                      {studioPreferences?.notation === 'figurine' ? figurineMove(move) : localizedMove(move, locale)}
-                    </li>
-                  ))}
-                </ol>
+                <SolutionMoves solution={solution} notation={studioPreferences?.notation} />
               </section>
             )}
             <section className="flex flex-col gap-2 rounded-xl border border-studio-border bg-white p-4">

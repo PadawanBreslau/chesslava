@@ -2,6 +2,9 @@ import { Link } from '@inertiajs/react'
 import 'gchessboard'
 import type { ReactNode } from 'react'
 
+import SolutionControls from '~/components/position/SolutionControls'
+import SolutionMoves from '~/components/position/SolutionMoves'
+import { useSolution } from '~/hooks/useSolution'
 import { sideToMove } from '~/lib/fen'
 import { useTranslation } from '~/lib/i18n'
 import { studioUrl } from '~/lib/studio'
@@ -15,6 +18,7 @@ export default function PositionCard({ position, targetListId, children }: {
   children?: ReactNode
 }) {
   const { t } = useTranslation()
+  const solution = useSolution(position.fen, position.solution)
 
   return (
     <li className="space-y-2 rounded-xl border border-studio-border bg-white p-3 transition-colors hover:border-studio-primary focus-within:border-studio-primary">
@@ -24,15 +28,16 @@ export default function PositionCard({ position, targetListId, children }: {
       >
         <div className="flex flex-wrap items-center justify-between gap-1">
           <h2 className="text-sm font-semibold">{t('positionTitle', { number: position.ordinal_number })}</h2>
-          <span className="rounded-full bg-studio-accent px-2 py-0.5 text-xs text-studio-muted">{t(sideToMove(position.fen) === 'White' ? 'positionWhiteToMove' : 'positionBlackToMove')}</span>
+          <span className="rounded-full bg-studio-accent px-2 py-0.5 text-xs text-studio-muted">{t(sideToMove(solution.fen) === 'White' ? 'positionWhiteToMove' : 'positionBlackToMove')}</span>
         </div>
+        <g-chess-board
+          aria-hidden="true"
+          fen={solution.fen}
+          className="pointer-events-none block aspect-square w-full overflow-hidden rounded-sm [--square-color-dark:var(--color-studio-board-dark)] [--square-color-light:var(--color-studio-board-light)]"
+        />
       </Link>
-      <g-chess-board
-        aria-label={t('positionTitle', { number: position.ordinal_number })}
-        fen={position.fen}
-        interactive
-        className="block aspect-square w-full overflow-hidden rounded-sm [--square-color-dark:var(--color-studio-board-dark)] [--square-color-light:var(--color-studio-board-light)]"
-      />
+      {solution.hasSolution && <SolutionControls solution={solution} />}
+      {solution.hasSolution && <SolutionMoves solution={solution} />}
       {children && <div className="flex justify-end">{children}</div>}
     </li>
   )
