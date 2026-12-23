@@ -16,8 +16,8 @@ RSpec.describe "Homepage", type: :system do
     visit root_path
 
     expect(page).to have_css("html[lang='pl']")
-    expect(page).to have_css("h1", text: "Zadania szachowe do nauki i treningu.")
-    expect(page).to have_text("tworzyć karty pracy do druku")
+    expect(page).to have_css("h1", text: "Pracownia zadań szachowych dla trenerów.")
+    expect(page).to have_text("wysoce konfigurowalne karty pracy w formacie PDF lub JPG")
     expect(page).to have_select("Język", selected: "Polski (PL)")
     expect(page).to have_field("E-mail", type: "email")
     expect(page).to have_field("Hasło", type: "password")
@@ -31,14 +31,14 @@ RSpec.describe "Homepage", type: :system do
     select "English (EN)", from: "home-language"
 
     expect(page).to have_css("html[lang='en']")
-    expect(page).to have_css("h1", text: "Chess puzzles for learning and training.")
+    expect(page).to have_css("h1", text: "A puzzle workspace built for chess coaches.")
     expect(page).to have_select("Language", selected: "English (EN)")
     expect(page).to have_field("Password", type: "password")
     expect(page).to have_link("Browse puzzle library", href: "/positions")
 
     select "Ελληνικά (EL)", from: "home-language"
     expect(page).to have_css("html[lang='el']")
-    expect(page).to have_css("h1", text: "Σκακιστικές ασκήσεις για μάθηση και προπόνηση.")
+    expect(page).to have_css("h1", text: "Ένας χώρος εργασίας ασκήσεων για προπονητές σκακιού.")
     expect(page).to have_select("Γλώσσα", selected: "Ελληνικά (EL)")
   end
 
@@ -72,7 +72,7 @@ RSpec.describe "Homepage", type: :system do
     login_as account, scope: :account
     visit root_path
 
-    expect(page).to have_css("h1", text: "Zadania szachowe do nauki i treningu.")
+    expect(page).to have_css("h1", text: "Pracownia zadań szachowych dla trenerów.")
     expect(page).to have_link("Przeglądaj bibliotekę zadań", href: "/positions")
     expect(page).to have_no_field("account[email]")
     expect(page).to have_no_field("account[password]")

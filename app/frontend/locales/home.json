@@ -7,24 +7,24 @@
     "fr": "Langue"
   },
   "homeTitle": {
-    "en": "Chess puzzles for learning and training.",
-    "pl": "Zadania szachowe do nauki i treningu.",
-    "es": "Problemas de ajedrez para aprender y entrenar.",
-    "de": "Schachaufgaben zum Lernen und Trainieren.",
-    "fr": "Des exercices d’échecs pour apprendre et s’entraîner."
+    "en": "A puzzle workspace built for chess coaches.",
+    "pl": "Pracownia zadań szachowych dla trenerów.",
+    "es": "Un espacio de trabajo de problemas creado para entrenadores de ajedrez.",
+    "de": "Eine Aufgabenwerkstatt für Schachtrainer.",
+    "fr": "Un espace de travail d’exercices conçu pour les entraîneurs d’échecs."
   },
   "homeDescription": {
-    "en": "Explore chess positions by difficulty and theme, and practise their solutions. Sign in to organize puzzles into your own lists and create printable worksheets for your students.",
-    "pl": "Przeglądaj pozycje szachowe według poziomu trudności i motywu oraz ćwicz ich rozwiązania. Zaloguj się, aby układać własne listy zadań i tworzyć karty pracy do druku dla swoich uczniów.",
-    "es": "Explora posiciones de ajedrez por dificultad y tema, y practica sus soluciones. Inicia sesión para organizar problemas en tus propias listas y crear hojas de ejercicios imprimibles para tus alumnos.",
-    "de": "Entdecke Schachstellungen nach Schwierigkeit und Thema und übe ihre Lösungen. Melde dich an, um Aufgaben in eigenen Listen zu organisieren und druckbare Arbeitsblätter für deine Schüler zu erstellen.",
-    "fr": "Explorez des positions d’échecs par difficulté et par thème, et entraînez-vous à les résoudre. Connectez-vous pour organiser les exercices dans vos propres listes et créer des fiches imprimables pour vos élèves."
+    "en": "Create ready-to-use puzzle sets for your students: filter positions by level and category, manage separate lists for every lesson or group, then download highly customizable worksheets as PDF or JPG. Chesslava is a coaching tool, not a player app.",
+    "pl": "Twórz gotowe zestawy zadań dla swoich uczniów: filtruj pozycje według poziomu i kategorii, zarządzaj osobnymi listami dla każdej lekcji lub grupy, a następnie pobieraj wysoce konfigurowalne karty pracy w formacie PDF lub JPG. Chesslava to narzędzie dla trenerów, nie aplikacja dla graczy.",
+    "es": "Crea conjuntos de problemas listos para tus alumnos: filtra posiciones por nivel y categoría, gestiona listas separadas para cada clase o grupo y descarga hojas altamente personalizables en PDF o JPG. Chesslava es una herramienta para entrenadores, no una aplicación para jugadores.",
+    "de": "Erstelle fertige Aufgabensätze für deine Schüler: Filtere Stellungen nach Niveau und Kategorie, verwalte getrennte Listen für jede Lektion oder Gruppe und lade hochgradig anpassbare Arbeitsblätter als PDF oder JPG herunter. Chesslava ist ein Werkzeug für Trainer, keine Spieler-App.",
+    "fr": "Créez des séries d’exercices prêtes pour vos élèves : filtrez les positions par niveau et catégorie, gérez des listes distinctes pour chaque cours ou groupe, puis téléchargez des fiches hautement personnalisables en PDF ou JPG. Chesslava est un outil pour entraîneurs, pas une application pour joueurs."
   },
   "homeGuestAccess": {
-    "en": "Browse the puzzle library without an account.",
-    "pl": "Przeglądaj bibliotekę zadań bez zakładania konta.",
-    "es": "Explora la biblioteca de problemas sin una cuenta.",
-    "de": "Durchsuche die Aufgabenbibliothek ohne Konto.",
-    "fr": "Parcourez la bibliothèque d’exercices sans compte."
+    "en": "Browse the catalog and start building your next training set.",
+    "pl": "Przeglądaj katalog i zacznij tworzyć kolejny zestaw treningowy.",
+    "es": "Explora el catálogo y empieza a crear tu próximo conjunto de entrenamiento.",
+    "de": "Durchsuche den Katalog und beginne mit deinem nächsten Trainingssatz.",
+    "fr": "Parcourez le catalogue et commencez à créer votre prochaine série d’entraînement."
   }
 }
