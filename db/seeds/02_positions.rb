@@ -35,7 +35,7 @@ positions.concat([
 positions.each do |attributes|
   position = Position.find_or_initialize_by(ordinal_number: attributes[:ordinal_number])
   position.update!(attributes.slice(:fen, :solution, :description, :source).merge(source: "Chesslava seed"))
-  position.levels = [ Level.find_by!(name: attributes[:level]) ]
+  position.levels = [ Level.find_by!(slug: attributes[:level].parameterize) ]
   subcategory = Subcategory.find_by!(name: attributes[:subcategory])
   position.subcategories = [ subcategory ]
   position.direct_categories = [ Category.find_by!(name: %w[Tactics Endgames Opening Strategy][position.ordinal_number % 4]) ]

@@ -1,7 +1,10 @@
 {
   "levels": {
     "beginner": { "en": "Beginner", "pl": "Początkujący", "es": "Principiante", "de": "Anfänger", "fr": "Débutant" },
-    "intermediate": { "en": "Intermediate", "pl": "Średnio zaawansowany", "es": "Intermedio", "de": "Fortgeschritten", "fr": "Intermédiaire" }
+    "intermediate": { "en": "Intermediate", "pl": "Średnio zaawansowany", "es": "Intermedio", "de": "Mittelstufe", "fr": "Intermédiaire" },
+    "advanced": { "en": "Advanced", "pl": "Zaawansowany", "es": "Avanzado", "de": "Fortgeschritten", "fr": "Avancé" },
+    "expert": { "en": "Expert", "pl": "Ekspert", "es": "Experto", "de": "Experte", "fr": "Expert" },
+    "master": { "en": "Master", "pl": "Mistrz", "es": "Maestro", "de": "Meister", "fr": "Maître" }
   },
   "categories": {
     "tactics": { "en": "Tactics", "pl": "Taktyka", "es": "Táctica", "de": "Taktik", "fr": "Tactique" },
