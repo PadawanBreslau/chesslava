@@ -12,7 +12,7 @@ class WorksheetImages
   end
 
   def self.rasterize(pdf, dir)
-    _, _, status = Open3.capture3("pdftoppm", "-jpeg", "-scale-to-x", "2480", "-scale-to-y", "3508",
+    _, _, status = Open3.capture3([ "pdftoppm", "pdftoppm" ], "-jpeg", "-scale-to-x", "2480", "-scale-to-y", "3508",
                                  "-", File.join(dir, "page"), stdin_data: pdf, binmode: true)
     pages = Dir.glob(File.join(dir, "page-*.jpg")).sort
     raise "Could not render worksheet images" unless status.success? && pages.any?

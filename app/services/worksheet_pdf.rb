@@ -47,7 +47,8 @@ class WorksheetPdf
 
   def draw_diagram(fen, number, x, top)
     turn = label(fen.split[1] == "b" ? "positionBlackToMove" : "positionWhiteToMove")
-    @pdf.text_box "#{number}. #{turn}", at: [ x, top ], width: @cell_width, height: DIAGRAM_HEADING_HEIGHT, size: 10
+    @pdf.text_box "#{number}. #{turn}", at: [ x, top ], width: @cell_width, height: DIAGRAM_HEADING_HEIGHT,
+                  size: 10, single_line: true, overflow: :shrink_to_fit
     board_top = top - DIAGRAM_HEADING_HEIGHT
     board.draw(fen, x, board_top)
     draw_move_line(x, board_top - board.height) if @options[:writing_lines]

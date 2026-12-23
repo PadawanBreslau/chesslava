@@ -1,0 +1,114 @@
+require "rails_helper"
+require "open3"
+
+RSpec.describe "Printable list worksheets", type: :request do
+  include Devise::Test::IntegrationHelpers
+
+  let(:account) { create(:account) }
+  let(:list) { create(:position_list, name: "Rook tactics", account: account) }
+  let(:position) { create(:position, solution: "1. e4 e5 2. Nf3") }
+
+  def pdf_text
+    text, error, status = Open3.capture3("pdftotext", "-layout", "-", "-", stdin_data: response.body, binmode: true)
+    expect(status.success?).to be(true), error
+    text.force_encoding(Encoding::UTF_8)
+  end
+
+  it "requires authentication for preview and downloads" do
+    %i[json pdf jpg].each do |format|
+      get list_worksheet_path(list, format: format)
+      expect(response).to have_http_status(:unauthorized)
+    end
+  end
+
+  context "when signed in" do
+    before { sign_in account }
+
+    it "does not expose foreign or archived lists in any format" do
+      foreign = create(:position_list)
+      archived = create(:position_list, account: account, visible: false)
+      get list_path(list)
+      expect(response).to have_http_status(:ok)
+
+      [ foreign, archived ].product(%i[json pdf jpg]).each do |unavailable, format|
+        get list_worksheet_path(unavailable, format: format)
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    it "previews the complete list in ordinal order, with only diagram fields" do
+      positions = create_list(:position, 25)
+      list.positions << positions.reverse
+      create(:position)
+
+      get list_worksheet_path(list.slug, format: :json), params: { page: 2 }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.headers["Cache-Control"]).to include("no-store")
+      expect(response.parsed_body).to eq(positions.map { |record| record.as_json(only: %i[id fen solution]) })
+    end
+
+    it "downloads an A4 PDF with the default worksheet fields and without solutions" do
+      list.positions << position
+
+      get list_worksheet_path(list, format: :pdf)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("application/pdf")
+      expect(response.headers["Content-Disposition"]).to include("attachment", "#{list.slug}.pdf")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+      text = pdf_text
+      expect(text).to include("Rook tactics", "Name:", "Date:", "1. White to move", "Move:", "♜", "♔")
+      expect(text).not_to include("Answer key", position.solution)
+    end
+
+    it "applies layout options and keeps diagram numbering and the answer key across pages" do
+      list.positions << [ position, create(:position, fen: position.fen.sub(" w ", " b ")) ]
+
+      get list_worksheet_path(list, format: :pdf), params: {
+        columns: 1, student_header: false, writing_lines: false, coordinates: true, answer_key: true
+      }
+
+      first, second = pdf_text.split("\f")
+      expect(first).to include("1. White to move")
+      expect(first).not_to include("Name:", "Move:", "2. Black to move")
+      expect(first).to match(/a\s+b\s+c\s+d\s+e\s+f\s+g\s+h/)
+      expect(second).to include("2. Black to move", "Answer key", "1. #{position.solution}", "2. No solution available")
+    end
+
+    it "prints localized labels and Unicode list names" do
+      account.update!(preferred_language: "pl")
+      list.update!(name: "Łamigłówki")
+      list.positions << position
+
+      get list_worksheet_path(list, format: :pdf)
+
+      expect(pdf_text).to include("Łamigłówki", "Imię:", "Ruch białych")
+    end
+
+    it "downloads a JPEG image for a single page" do
+      list.positions << position
+
+      get list_worksheet_path(list, format: :jpg)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("image/jpeg")
+      expect(response.headers["Content-Disposition"]).to include("attachment", "#{list.slug}.jpg")
+      expect(response.body.b).to start_with("\xFF\xD8\xFF".b)
+    end
+
+    it "downloads a ZIP containing every JPEG page for a multi-page sheet" do
+      list.positions << [ position, create(:position) ]
+
+      get list_worksheet_path(list, format: :jpg), params: { columns: 1 }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("application/zip")
+      expect(response.headers["Content-Disposition"]).to include("attachment", "#{list.slug}.zip")
+      Zip::File.open_buffer(response.body.b) do |zip|
+        expect(zip.entries.map(&:name)).to eq(%w[page-1.jpg page-2.jpg])
+        expect(zip.entries).to all(satisfy { |entry| entry.get_input_stream.read(3) == "\xFF\xD8\xFF".b })
+      end
+    end
+  end
+end
