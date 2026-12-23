@@ -31,6 +31,11 @@ RSpec.describe "List confirmation dialogs", type: :system do
     expect(list.reload).to be_visible
 
     click_button "Archive list"
+    find("dialog[open] button", text: "Cancel").send_keys(:escape)
+    expect(page).to have_no_css("dialog[open]")
+    expect(list.reload).to be_visible
+
+    click_button "Archive list"
     within("dialog[open]") { click_button "Confirm" }
     expect(page).to have_no_css("dialog[open]")
     expect(list.reload).not_to be_visible
