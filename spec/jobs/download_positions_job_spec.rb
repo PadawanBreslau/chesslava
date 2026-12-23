@@ -11,7 +11,7 @@ RSpec.describe DownloadPositionsJob do
   before do
     allow(Net::HTTP).to receive(:start).and_yield(http)
     allow(http).to receive(:get).and_return(response)
-    allow(described_class).to receive(:perform_async)
+    allow(described_class).to receive(:perform_in)
   end
 
   it "requests the Lichess dataset at the given offset using HTTPS" do
@@ -22,7 +22,7 @@ RSpec.describe DownloadPositionsJob do
     expect(http).to have_received(:get).with(
       "/rows?dataset=Lichess%2Fchess-puzzles&config=default&split=train&offset=100&length=100"
     )
-    expect(described_class).not_to have_received(:perform_async)
+    expect(described_class).not_to have_received(:perform_in)
   end
 
   context "with a nonempty page" do
@@ -32,20 +32,20 @@ RSpec.describe DownloadPositionsJob do
     it "advances by the number of source rows even if none were imported" do
       described_class.new.perform(100, 2)
 
-      expect(described_class).to have_received(:perform_async).with(101, 1)
+      expect(described_class).to have_received(:perform_in).with(satisfy { |wait| wait.between?(0, 4.minutes) }, 101, 1)
     end
 
     it "keeps an unlimited import unlimited" do
       described_class.new.perform(100)
 
-      expect(described_class).to have_received(:perform_async).with(101, nil)
+      expect(described_class).to have_received(:perform_in).with(satisfy { |wait| wait.between?(0, 4.minutes) }, 101, nil)
     end
 
     it "does not enqueue a job after the last requested step or the last row" do
       described_class.new.perform(100, 1)
       described_class.new.perform(104)
 
-      expect(described_class).not_to have_received(:perform_async)
+      expect(described_class).not_to have_received(:perform_in)
     end
   end
 
@@ -54,6 +54,6 @@ RSpec.describe DownloadPositionsJob do
 
     expect { described_class.new.perform }.to raise_error(Net::HTTPServerException)
     expect(described_class.get_sidekiq_options.fetch("retry")).to eq(10)
-    expect(described_class).not_to have_received(:perform_async)
+    expect(described_class).not_to have_received(:perform_in)
   end
 end

@@ -11,6 +11,6 @@ namespace :positions do
   task download: :environment do
     steps = non_negative_integer.call(ENV["STEPS"] || ENV["STEP"], "STEPS")
     offset = non_negative_integer.call(ENV["OFFSET"], "OFFSET") || 0
-    DownloadPositionsJob.perform_async(offset, steps) unless steps == 0
+    DownloadPositionsJob.perform_in(rand(5).minutes, offset, steps) unless steps == 0
   end
 end

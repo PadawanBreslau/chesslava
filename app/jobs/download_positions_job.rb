@@ -38,6 +38,6 @@ class DownloadPositionsJob
     next_offset = offset + count
     return if count.zero? || next_offset >= total || steps == 1
 
-    self.class.perform_async(next_offset, steps && steps - 1)
+    self.class.perform_in(rand(5).minutes, next_offset, steps && steps - 1)
   end
 end
