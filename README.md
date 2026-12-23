@@ -25,7 +25,7 @@ entries use their stored names. Translation does not change catalog IDs,
 API responses, or user-entered content.
 
 For an existing database, run `bin/rails runner 'LevelCatalog.call'` after
-migrating to add the canonical rating levels and update their bounds without
+migrating to add the canonical rating levels, including Novice, and update their bounds without
 changing position assignments. New databases load these levels through the
 seeds. The levels API returns inclusive `min_rating` and `max_rating` bounds,
 with a `null` maximum for an open-ended level.

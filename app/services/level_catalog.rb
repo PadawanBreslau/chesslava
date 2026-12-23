@@ -1,9 +1,10 @@
 class LevelCatalog
   LEVELS = {
     "beginner" => [ 0..1000, "Simple one-move tactics." ],
-    "intermediate" => [ 1001..1400, "Short combinations." ],
-    "advanced" => [ 1401..1800 ],
-    "expert" => [ 1801..2199 ],
+    "novice" => [ 1001..1300, "Basic tactical patterns." ],
+    "intermediate" => [ 1301..1600, "Short combinations." ],
+    "advanced" => [ 1601..1900 ],
+    "expert" => [ 1901..2199 ],
     "master" => [ 2200.. ]
   }.freeze
 

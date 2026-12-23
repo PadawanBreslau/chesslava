@@ -1,6 +1,7 @@
 {
   "levels": {
     "beginner": { "en": "Beginner", "pl": "Początkujący", "es": "Principiante", "de": "Anfänger", "fr": "Débutant" },
+    "novice": { "en": "Novice", "pl": "Nowicjusz", "es": "Novato", "de": "Neuling", "fr": "Novice" },
     "intermediate": { "en": "Intermediate", "pl": "Średnio zaawansowany", "es": "Intermedio", "de": "Mittelstufe", "fr": "Intermédiaire" },
     "advanced": { "en": "Advanced", "pl": "Zaawansowany", "es": "Avanzado", "de": "Fortgeschritten", "fr": "Avancé" },
     "expert": { "en": "Expert", "pl": "Ekspert", "es": "Experto", "de": "Experte", "fr": "Expert" },

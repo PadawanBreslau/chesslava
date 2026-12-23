@@ -1,14 +1,15 @@
 require "rails_helper"
 
 RSpec.describe LevelCatalog do
-  it "defines five ordered rating bands without gaps or overlaps" do
+  it "defines six ordered rating bands without gaps or overlaps" do
     described_class.call
 
     expect(Level.order(:ordinal_value).pluck(:slug, :min_rating, :max_rating)).to eq([
       [ "beginner", 0, 1000 ],
-      [ "intermediate", 1001, 1400 ],
-      [ "advanced", 1401, 1800 ],
-      [ "expert", 1801, 2199 ],
+      [ "novice", 1001, 1300 ],
+      [ "intermediate", 1301, 1600 ],
+      [ "advanced", 1601, 1900 ],
+      [ "expert", 1901, 2199 ],
       [ "master", 2200, nil ]
     ])
   end
@@ -33,7 +34,7 @@ RSpec.describe LevelCatalog do
     StudioLocale::LANGUAGES.each do |language|
       labels = levels.map { |level| StudioLocale::TAXONOMY.fetch("levels").fetch(level.slug).fetch(language) }
       expect(labels).to all(be_present)
-      expect(labels.uniq.size).to eq(5)
+      expect(labels.uniq.size).to eq(6)
     end
   end
 end
