@@ -1,5 +1,8 @@
 class Account < ApplicationRecord
-  SETTINGS_FIELDS = %w[creator_name creator_club creator_role creator_contact printable_footer_note preferred_language notation board_theme].freeze
+  SETTINGS_FIELDS = %w[
+    creator_name creator_club creator_role creator_contact printable_footer_note
+    preferred_language notation board_theme no_confirmation_needed
+  ].freeze
   LOGO_TYPES = %w[image/png image/jpeg image/svg+xml].freeze
 
   devise :database_authenticatable, :validatable, :lockable, :timeoutable
@@ -12,6 +15,7 @@ class Account < ApplicationRecord
   validates :preferred_language, inclusion: { in: StudioLocale::LANGUAGES }
   validates :notation, inclusion: { in: %w[letters figurine] }
   validates :board_theme, inclusion: { in: %w[terracotta tournament-green slate-blue walnut] }
+  validates :no_confirmation_needed, inclusion: { in: [ true, false ] }
   validate :validate_logo_upload
 
   private

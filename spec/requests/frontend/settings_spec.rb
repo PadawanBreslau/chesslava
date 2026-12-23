@@ -45,6 +45,25 @@ RSpec.describe "Studio settings", type: :request do
       expect(account.reload).to have_attributes(creator_name: "Saved coach", board_theme: "walnut")
     end
 
+    it "allows an account to turn removal confirmations back on" do
+      account.update!(no_confirmation_needed: true)
+      post settings_path, params: { _method: "patch", settings: { no_confirmation_needed: "0" } },
+        headers: inertia_headers
+      follow_redirect!(headers: inertia_headers)
+
+      expect(props.fetch("defaults").fetch("no_confirmation_needed")).to be(false)
+      expect(props.fetch("settings").fetch("no_confirmation_needed")).to be(false)
+      expect(account.reload.no_confirmation_needed).to be(false)
+    end
+
+    it "rejects a blank confirmation preference" do
+      patch settings_path, params: { settings: { no_confirmation_needed: "" } }, headers: inertia_headers
+      follow_redirect!(headers: inertia_headers)
+
+      expect(props.fetch("errors")).to have_key("no_confirmation_needed")
+      expect(account.reload.no_confirmation_needed).to be(false)
+    end
+
     it "updates only the current account and shares board and notation preferences in the studio" do
       other = create(:account)
       creator = {

@@ -20,6 +20,7 @@ type Settings = Record<typeof creatorFields[number]['field'] | 'printable_footer
   preferred_language: string
   notation: Notation
   board_theme: BoardTheme
+  no_confirmation_needed: boolean
 }
 
 const notations = { letters: 'settingsNotationLetters', figurine: 'settingsNotationFigurine' } as const
@@ -117,6 +118,12 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
             </Panel>
             <Panel title={t('settingsBoardTitle')} icon="▦" description={t('settingsBoardDescription')}>
               <BoardThemeField value={form.data.board_theme} onChange={(theme) => form.setData('board_theme', theme)} />
+            </Panel>
+            <Panel title={t('settingsListTitle')} icon="≡" description={t('settingsListDescription')}>
+              <label className="flex items-center gap-2 text-sm font-medium">
+                <input type="checkbox" className="rounded border-studio-border text-studio-primary focus:ring-studio-primary" checked={form.data.no_confirmation_needed} onChange={(event) => form.setData('no_confirmation_needed', event.target.checked)} />
+                {t('settingsNoConfirmationNeeded')}
+              </label>
             </Panel>
           </fieldset>
         </main>
