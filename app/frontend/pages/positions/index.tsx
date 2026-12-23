@@ -2,6 +2,7 @@ import { Head, Link, router, usePage } from '@inertiajs/react'
 import { useState, type ReactNode } from 'react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
+import ConfirmationDialog from '~/components/ConfirmationDialog'
 import AddToLists from '~/components/lists/AddToLists'
 import ListSelector from '~/components/lists/ListSelector'
 import PositionCard, { positionGrid } from '~/components/position/PositionCard'
@@ -23,7 +24,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
 }) {
   const { t, positionCount, locale } = useTranslation()
   const { signedIn } = usePage<{ signedIn: boolean }>().props
-  const { setMembership, addSelected, processing } = useListMembership(targetListId)
+  const { setMembership, addSelected, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(targetListId)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const pageUrl = (page: number) => libraryUrl(filters, page, targetSelection)
   const noMatches = hasFilters(filters) && pagination.count === 0
@@ -81,7 +82,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
                         type="button"
                         aria-label={t(added ? 'positionLibraryRemovePositionFromList' : 'positionLibraryAddPositionToList', { number })}
                         disabled={processing}
-                        onClick={() => setMembership(position.id, !added)}
+                        onClick={() => setMembership(position.id, !added, number)}
                         className={added ? addedButton : secondaryButton}
                       >
                         {added ? '✓' : '＋'} {t(added ? 'positionLibraryAdded' : 'positionLibraryAdd')}
@@ -102,6 +103,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
           </div>
         )}
       </main>
+      <ConfirmationDialog open={!!pending} title={t('uiRemoveDialogTitle')} description={pending ? t('uiRemoveDialogDescription', pending) : ''} processing={processing} onCancel={cancelRemoval} onConfirm={confirmRemoval} />
     </>
   )
 }

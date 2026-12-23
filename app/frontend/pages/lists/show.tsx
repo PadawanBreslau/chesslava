@@ -1,6 +1,8 @@
 import { Head, Link, useForm } from '@inertiajs/react'
+import { useState } from 'react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
+import ConfirmationDialog from '~/components/ConfirmationDialog'
 import ListDialog from '~/components/lists/ListDialog'
 import ListSelector from '~/components/lists/ListSelector'
 import PositionCard, { positionGrid } from '~/components/position/PositionCard'
@@ -16,18 +18,18 @@ type ListPage = PositionPage & { list: PositionList; levels: string[]; subcatego
 function ArchiveButton({ list }: { list: PositionList }) {
   const form = useForm({})
   const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
 
   return (
-    <button
-      type="button"
-      className={secondaryButton}
-      disabled={form.processing}
-      onClick={() => {
-        if (window.confirm(t('uiArchiveConfirmation', { name: list.name }))) form.delete(`/lists/${list.id}`)
-      }}
-    >
-      {t('uiArchiveList')}
-    </button>
+    <>
+      <button type="button" className={secondaryButton} disabled={form.processing} onClick={() => setOpen(true)}>
+        {t('uiArchiveList')}
+      </button>
+      <ConfirmationDialog open={open} title={t('uiArchiveDialogTitle')} description={t('uiArchiveConfirmation', { name: list.name })}
+        processing={form.processing} onCancel={() => setOpen(false)} onConfirm={() => {
+          if (!form.processing) form.delete(`/lists/${list.id}`, { onSuccess: () => setOpen(false) })
+        }} />
+    </>
   )
 }
 
@@ -43,7 +45,7 @@ function Tags({ label, names }: { label: string; names: string[] }) {
 }
 
 function ListPositions({ list, positions, pagination, levels, subcategories }: ListPage) {
-  const { setMembership, processing } = useListMembership(list.id)
+  const { setMembership, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(list.id)
   const { t, positionCount } = useTranslation()
   const libraryUrl = studioUrl('/positions', 1, list.id)
 
@@ -82,7 +84,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
                   aria-label={t('uiRemovePosition', { number: position.ordinal_number })}
                   className={secondaryButton}
                   disabled={processing}
-                  onClick={() => setMembership(position.id, false)}
+                  onClick={() => setMembership(position.id, false, position.ordinal_number)}
                 >
                   {t('uiRemove')}
                 </button>
@@ -97,6 +99,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
         )}
         <PositionPagination pagination={pagination} urlFor={(page) => studioUrl(`/lists/${list.id}`, page)} />
       </main>
+      <ConfirmationDialog open={!!pending} title={t('uiRemoveDialogTitle')} description={pending ? t('uiRemoveDialogDescription', pending) : ''} processing={processing} onCancel={cancelRemoval} onConfirm={confirmRemoval} />
     </>
   )
 }

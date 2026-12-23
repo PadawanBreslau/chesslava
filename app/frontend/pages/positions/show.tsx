@@ -1,6 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
+import ConfirmationDialog from '~/components/ConfirmationDialog'
 import AddToLists from '~/components/lists/AddToLists'
 import ListSelector from '~/components/lists/ListSelector'
 import PositionBoard from '~/components/position/PositionBoard'
@@ -20,7 +21,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
   const { t, locale } = useTranslation()
   const solution = useSolution(position.fen, position.solution)
   const { signedIn, lists, studioPreferences } = usePage<{ signedIn: boolean; lists: ListSummary[] } & StudioPreferences>().props
-  const { setMembership, processing } = useListMembership(targetListId)
+  const { setMembership, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(targetListId)
   const added = memberIds.includes(position.id)
   const targetSelection = lists.length ? targetListId ?? '' : undefined
 
@@ -46,7 +47,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
             {targetListId ? (
               <>
                 <Link href={`/lists/${targetListId}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>
-                <button type="button" className={added ? addedButton : primaryButton} disabled={processing} onClick={() => setMembership(position.id, !added)}>
+                <button type="button" className={added ? addedButton : primaryButton} disabled={processing} onClick={() => setMembership(position.id, !added, position.ordinal_number)}>
                   {t(added ? 'positionLibraryRemoveFromList' : 'positionLibraryAddToList')}
                 </button>
               </>
@@ -85,6 +86,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
           </section>
         </div>
       </main>
+      <ConfirmationDialog open={!!pending} title={t('uiRemoveDialogTitle')} description={pending ? t('uiRemoveDialogDescription', pending) : ''} processing={processing} onCancel={cancelRemoval} onConfirm={confirmRemoval} />
     </PositionsLayout>
   )
 }

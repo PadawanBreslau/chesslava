@@ -1,18 +1,28 @@
 import { useForm, usePage } from '@inertiajs/react'
+import { useState } from 'react'
 
-import { useTranslation } from '~/lib/i18n'
+import type { ListSummary } from '~/types/positionList'
 
 export function useListMembership(listId: string | null) {
   const form = useForm({ position_ids: [] as string[] })
-  const { noConfirmationNeeded } = usePage<{ noConfirmationNeeded: boolean }>().props
-  const { t } = useTranslation()
+  const { noConfirmationNeeded, lists } = usePage<{ noConfirmationNeeded: boolean; lists: ListSummary[] }>().props
+  const [pending, setPending] = useState<{ positionId: string; number: number; listId: string; name: string } | null>(null)
 
-  function setMembership(positionId: string, add: boolean) {
+  function setMembership(positionId: string, add: boolean, number: number) {
     if (!listId || form.processing) return
-    if (!add && !noConfirmationNeeded && !window.confirm(t('uiConfirmPositionRemoval'))) return
+    const list = lists.find((item) => item.id === listId)
+    if (!add && !noConfirmationNeeded && list) {
+      setPending({ positionId, number, listId, name: list.name })
+      return
+    }
+    if (!add && !noConfirmationNeeded) return
+    updateMembership(listId, positionId, add)
+  }
 
-    const url = `/lists/${listId}/positions/${positionId}`
-    const options = { preserveScroll: true }
+  function updateMembership(targetId: string, positionId: string, add: boolean) {
+    if (form.processing) return
+    const url = `/lists/${targetId}/positions/${positionId}`
+    const options = { preserveScroll: true, onSuccess: () => setPending(null) }
     form.transform(() => ({}))
     if (add) form.put(url, options)
     else form.delete(url, options)
@@ -25,5 +35,9 @@ export function useListMembership(listId: string | null) {
     form.post(`/lists/${listId}/positions/batch`, { preserveScroll: true, onSuccess })
   }
 
-  return { setMembership, addSelected, processing: form.processing }
+  return {
+    setMembership, addSelected, processing: form.processing, pending,
+    cancelRemoval: () => setPending(null),
+    confirmRemoval: () => { if (pending) updateMembership(pending.listId, pending.positionId, false) },
+  }
 }
