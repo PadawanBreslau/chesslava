@@ -38,6 +38,31 @@ can be run again safely. It does not import or tag positions. The themes are
 based on [Lichess puzzle themes](https://github.com/lichess-org/lila/blob/master/translation/source/puzzleTheme.xml);
 game-source filters and the mixed selection are not position themes.
 
+To import [Lichess puzzles](https://huggingface.co/datasets/Lichess/chess-puzzles),
+first run the migrations and populate the levels and taxonomy as described above.
+Start Redis 7+ (or Valkey 7.2+) and run Sidekiq in a separate process:
+
+```sh
+REDIS_URL=redis://localhost:6379/0 bundle exec sidekiq -C config/sidekiq.yml
+```
+
+Set `REDIS_URL` in the environment instead when it is already configured.
+Sidekiq processes only the `position_imports` queue; existing Rails jobs are unaffected.
+
+List available Rails Rake tasks with `bin/rails --tasks` (or
+`bin/rake --tasks`). Run a task with `bin/rails TASK_NAME`; for example,
+`bin/rails runner 'LevelCatalog.call'` updates rating levels and
+`bin/rails positions:download STEPS=5` queues five import pages. Pass environment
+variables before the command when needed, such as `RAILS_ENV=test bin/rails db:test:prepare`.
+
+Run `bin/rails positions:download` to queue the import. Each job downloads up to
+100 rows and queues the next page, with up to 10 retries per job. Use
+`bin/rails positions:download STEPS=5` to limit the run to five page jobs (`STEP`
+is an alias), or pass `OFFSET=500` to resume at a specific row. The importer skips
+negative-popularity puzzles, existing puzzle IDs, and duplicate starting FENs.
+Imported positions are shown after Lichess's setup move, with a playable solution,
+matching catalog themes, and a level based on the puzzle rating.
+
 Signed-in accounts can create worksheet lists from **My lists**. Choose a target
 list in the puzzle library to add individual positions or a selection, or use
 **Add to list** on a position page. With **No target list** selected, adding a

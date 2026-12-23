@@ -13,6 +13,7 @@ class Position < ApplicationRecord
 
   validates :ordinal_number, numericality: { only_integer: true }, uniqueness: true
   validates :fen, presence: true, uniqueness: true, fen: true
+  validates :external_id, uniqueness: true, allow_nil: true
 
   def categories
     Category.where(id: direct_categories.select(:id))
