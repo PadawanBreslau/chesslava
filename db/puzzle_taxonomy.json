@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "tactics",
+    "name": "Tactics",
+    "subcategories": [
+      "checkmate", "forks", "pins", "discovered-attacks", "skewer", "attraction",
+      "capture-the-defender", "clearance", "collinear-move", "deflection",
+      "discovered-check", "double-check", "en-passant", "hanging-piece",
+      "interference", "intermezzo", "sacrifice", "trapped-piece", "x-ray-attack"
+    ]
+  },
+  {
+    "slug": "endgames",
+    "name": "Endgames",
+    "subcategories": [
+      "king-and-pawn", "rook-endgames", "pawn-breakthroughs", "bishop-endgame",
+      "knight-endgame", "queen-endgame", "queen-and-rook", "promotion",
+      "underpromotion", "zugzwang"
+    ]
+  },
+  {
+    "slug": "opening",
+    "name": "Opening",
+    "subcategories": [
+      "development", "king-safety", "central-control", "opening-tactics", "castling"
+    ]
+  },
+  {
+    "slug": "strategy",
+    "name": "Strategy",
+    "subcategories": [
+      "weak-squares", "open-files", "piece-activity", "middlegame-tactics",
+      "advanced-pawn", "quiet-move"
+    ]
+  },
+  {
+    "slug": "attacking-the-king",
+    "name": "Attacking the King",
+    "subcategories": [
+      "attacking-f2-or-f7", "kingside-attack", "queenside-attack", "exposed-king",
+      "mate-in-1", "mate-in-2", "mate-in-3", "mate-in-4", "mate-in-5-or-more",
+      "anastasia-mate", "arabian-mate", "back-rank-mate", "balestra-mate",
+      "blind-swine-mate", "boden-mate", "corner-mate", "double-bishop-mate",
+      "dovetail-mate", "epaulette-mate", "hook-mate", "kill-box-mate", "morphy-mate",
+      "opera-mate", "pillsbury-mate", "smothered-mate", "swallows-tail-mate",
+      "triangle-mate", "vukovic-mate"
+    ]
+  },
+  {
+    "slug": "calculation-and-defense",
+    "name": "Calculation & Defense",
+    "subcategories": [
+      "defensive-move", "equality", "advantage", "crushing-advantage",
+      "one-move-puzzle", "short-puzzle", "long-puzzle", "very-long-puzzle"
+    ]
+  }
+]
