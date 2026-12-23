@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
 import ConfirmationDialog from '~/components/ConfirmationDialog'
+import ExportWorksheetDialog, { type WorksheetBranding } from '~/components/lists/ExportWorksheetDialog'
 import ListDialog from '~/components/lists/ListDialog'
 import ListSelector from '~/components/lists/ListSelector'
 import PositionCard, { positionGrid } from '~/components/position/PositionCard'
@@ -13,7 +14,12 @@ import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
 import type { PositionList } from '~/types/positionList'
 
-type ListPage = PositionPage & { list: PositionList; levels: string[]; subcategories: string[] }
+type ListPage = PositionPage & {
+  list: PositionList
+  levels: string[]
+  subcategories: string[]
+  worksheetBranding: WorksheetBranding
+}
 
 function ArchiveButton({ list }: { list: PositionList }) {
   const form = useForm({})
@@ -44,7 +50,7 @@ function Tags({ label, names }: { label: string; names: string[] }) {
   )
 }
 
-function ListPositions({ list, positions, pagination, levels, subcategories }: ListPage) {
+function ListPositions({ list, positions, pagination, levels, subcategories, worksheetBranding }: ListPage) {
   const { setMembership, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(list.id)
   const { t, positionCount } = useTranslation()
   const libraryUrl = studioUrl('/positions', 1, list.id)
@@ -66,6 +72,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
             <h1 className="min-w-0 text-2xl font-bold tracking-tight wrap-anywhere">{list.name}</h1>
             <div className="flex flex-wrap gap-2">
               <ListDialog list={list} />
+              <ExportWorksheetDialog list={list} count={pagination.count} branding={worksheetBranding} />
               <ArchiveButton list={list} />
             </div>
           </div>
