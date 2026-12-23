@@ -160,6 +160,27 @@
     "de": "Figurensymbole (♘♗♖♕♔)",
     "fr": "Figurines (♘♗♖♕♔)"
   },
+  "settingsListTitle": {
+    "en": "Position lists",
+    "pl": "Listy pozycji",
+    "es": "Listas de posiciones",
+    "de": "Stellungslisten",
+    "fr": "Listes de positions"
+  },
+  "settingsListDescription": {
+    "en": "Choose whether to confirm when removing a position from a list.",
+    "pl": "Wybierz, czy potwierdzać usuwanie pozycji z listy.",
+    "es": "Elige si quieres confirmar al quitar una posición de una lista.",
+    "de": "Wähle, ob du das Entfernen einer Stellung aus einer Liste bestätigen möchtest.",
+    "fr": "Choisissez si le retrait d’une position d’une liste doit être confirmé."
+  },
+  "settingsNoConfirmationNeeded": {
+    "en": "No confirmation needed",
+    "pl": "Potwierdzenie nie jest wymagane",
+    "es": "No se necesita confirmación",
+    "de": "Keine Bestätigung erforderlich",
+    "fr": "Aucune confirmation nécessaire"
+  },
   "settingsBoardTitle": {
     "en": "Chessboard color",
     "pl": "Kolor szachownicy",

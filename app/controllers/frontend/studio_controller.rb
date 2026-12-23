@@ -4,6 +4,7 @@ module Frontend
 
     inertia_share lists: -> { list_summaries }
     inertia_share studioPreferences: -> { current_account&.slice(:board_theme, :notation) }
+    inertia_share noConfirmationNeeded: -> { current_account&.no_confirmation_needed? || false }
 
     private
 
