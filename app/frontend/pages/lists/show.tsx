@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
 import ConfirmationDialog from '~/components/ConfirmationDialog'
+import ExportWorksheetDialog, { type WorksheetBranding } from '~/components/lists/ExportWorksheetDialog'
 import ListDialog from '~/components/lists/ListDialog'
 import ListSelector from '~/components/lists/ListSelector'
 import PositionCard, { positionGrid } from '~/components/position/PositionCard'
@@ -66,6 +67,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
             <h1 className="min-w-0 text-2xl font-bold tracking-tight wrap-anywhere">{list.name}</h1>
             <div className="flex flex-wrap gap-2">
               <ListDialog list={list} />
+              <ExportWorksheetDialog list={list} count={pagination.count} />
               <ArchiveButton list={list} />
             </div>
           </div>

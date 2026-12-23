@@ -15,4 +15,16 @@ RSpec.describe "Frontend list actions", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.parsed_body.fetch("props")).not_to have_key("worksheetBranding")
   end
+
+  it "returns worksheet branding for the export preview" do
+    account.update!(creator_name: "Coach Example", printable_footer_note: "Write down your move.")
+    sign_in account
+
+    get "/lists/#{list.id}/worksheet/branding", headers: { "Accept" => "application/json" }
+
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body).to include(
+      "details" => ["Coach Example"], "hasLogo" => false, "footer" => "Write down your move."
+    )
+  end
 end
