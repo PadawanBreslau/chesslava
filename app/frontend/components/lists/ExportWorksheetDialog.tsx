@@ -73,7 +73,9 @@ function SheetPreview({ title, diagrams, options, branding }: { title: string; d
   )
 }
 
-export default function ExportWorksheetDialog({ list, count, branding }: { list: PositionList; count: number; branding: WorksheetBranding }) {
+const emptyBranding: WorksheetBranding = { details: [], hasLogo: false, footer: null }
+
+export default function ExportWorksheetDialog({ list, count }: { list: PositionList; count: number }) {
   const { t, positionCount } = useTranslation()
   const dialog = useRef<HTMLDialogElement>(null)
   const pendingRequest = useRef<AbortController | null>(null)
@@ -81,6 +83,7 @@ export default function ExportWorksheetDialog({ list, count, branding }: { list:
   const [options, setOptions] = useState(defaultOptions)
   const [format, setFormat] = useState<Format>('PDF')
   const [preview, setPreview] = useState<Preview>({ status: 'loading' })
+  const [branding, setBranding] = useState(emptyBranding)
   const path = `/lists/${list.id}/worksheet`
   const query = new URLSearchParams(Object.entries(options).map(([key, value]) => [key, String(value)]))
   const downloadLabel = t('worksheetDownload', { format })
@@ -94,10 +97,16 @@ export default function ExportWorksheetDialog({ list, count, branding }: { list:
     setPreview({ status: 'loading' })
 
     try {
-      const response = await fetch(`${path}.json`, { signal: request.signal })
-      if (!response.ok) throw new Error('Worksheet preview failed')
-      const diagrams: Diagram[] = await response.json()
-      if (!request.signal.aborted) setPreview({ status: 'ready', diagrams })
+      const [response, brandingResponse] = await Promise.all([
+        fetch(`${path}.json`, { signal: request.signal }),
+        fetch(`${path}/branding.json`, { signal: request.signal }),
+      ])
+      if (!response.ok || !brandingResponse.ok) throw new Error('Worksheet preview failed')
+      const [diagrams, nextBranding] = await Promise.all([response.json() as Promise<Diagram[]>, brandingResponse.json() as Promise<WorksheetBranding>])
+      if (!request.signal.aborted) {
+        setBranding(nextBranding)
+        setPreview({ status: 'ready', diagrams })
+      }
     } catch {
       if (!request.signal.aborted) setPreview({ status: 'error' })
     }
@@ -121,6 +130,7 @@ export default function ExportWorksheetDialog({ list, count, branding }: { list:
         aria-labelledby={titleId}
         onClose={() => {
           pendingRequest.current?.abort()
+          setBranding(emptyBranding)
           setPreview({ status: 'loading' })
         }}
         className="m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-xl border border-studio-border bg-white p-4 text-studio-ink backdrop:bg-studio-ink/40 sm:p-6"

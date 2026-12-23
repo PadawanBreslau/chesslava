@@ -12,6 +12,11 @@ module Frontend
       end
     end
 
+    def branding
+      no_store
+      render json: WorksheetBranding.new(current_account).preview
+    end
+
     private
 
     def load_worksheet

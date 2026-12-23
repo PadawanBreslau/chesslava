@@ -13,7 +13,7 @@ module Frontend
     def show
       pagination, records = position_page(@list.positions)
       props = position_props(records, pagination).merge(list: PositionListBlueprint.render_as_hash(@list))
-      render inertia: "lists/show", props: props.merge(taxonomy_props, worksheetBranding: WorksheetBranding.new(current_account).preview)
+      render inertia: "lists/show", props: props.merge(taxonomy_props)
     end
 
     def create
