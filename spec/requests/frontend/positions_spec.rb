@@ -37,6 +37,13 @@ RSpec.describe "Frontend position page", type: :request do
     expect(response.body).to include("This page stepped off the board.")
   end
 
+  it "renders the 404 page for unknown browser routes" do
+    get "/positionsx", headers: browser_headers
+
+    expect(response).to have_http_status(:not_found)
+    expect(response.body).to include("This page stepped off the board.")
+  end
+
   it "exposes the branded error pages through routes" do
     get "/404"
     expect(response).to have_http_status(:not_found)

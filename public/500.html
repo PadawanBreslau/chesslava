@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>500 Internal Server Error — ChessCoach Studio</title>
     <link rel="stylesheet" href="/error-pages.css">
-    <script defer src="/error-positions.js"></script>
+    <script type="module" src="/error-positions.js"></script>
   </head>
   <body>
     <main>
@@ -36,7 +36,13 @@
             <small class="position-meta" aria-live="polite"></small>
             <button type="button" class="action shuffle"><span aria-hidden="true">↻</span> New position</button>
           </div>
-          <div class="board" aria-hidden="true"></div>
+          <g-chess-board class="board" coordinates="inside"></g-chess-board>
+          <div class="board-controls" role="group" aria-label="Position controls">
+            <button type="button" data-position="first" aria-label="First position">|&lt;</button>
+            <button type="button" data-position="previous" aria-label="Previous position">&lt;</button>
+            <button type="button" data-position="next" aria-label="Next position">&gt;</button>
+            <button type="button" data-position="last" aria-label="Last position">&gt;|</button>
+          </div>
           <figcaption></figcaption>
         </figure>
       </section>

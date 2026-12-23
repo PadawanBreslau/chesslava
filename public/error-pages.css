@@ -114,22 +114,15 @@ nav { padding-top: 4px; }
 figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
 
 .board {
-  display: grid;
-  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  display: block;
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 8px;
-  container-type: inline-size;
+  --square-color-light: #f6efea;
+  --square-color-dark: #c89b84;
 }
 
-.square {
-  display: grid;
-  place-items: center;
-  background: #f6efea;
-  font: 10cqi/1 "DejaVu Sans", "Segoe UI Symbol", serif;
-  user-select: none;
-}
-
-.square.dark { background: #c89b84; }
-.square.white { color: var(--paper); -webkit-text-stroke: 1px var(--ink); }
+.board-controls { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+.board-controls button { min-width: 32px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--paper); cursor: pointer; }
+.board-controls button:hover { background: var(--highlight); }
