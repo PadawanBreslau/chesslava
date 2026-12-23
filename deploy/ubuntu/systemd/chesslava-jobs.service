@@ -1,0 +1,19 @@
+[Unit]
+Description=Chesslava Solid Queue worker
+Wants=postgresql.service
+After=network.target postgresql.service
+
+[Service]
+User=chesslava
+Group=chesslava
+WorkingDirectory=/home/chesslava/app
+EnvironmentFile=/etc/chesslava/app.env
+ExecStart=/usr/bin/rbenv exec ruby /home/chesslava/app/bin/jobs
+NoNewPrivileges=true
+PrivateTmp=true
+KillMode=mixed
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
