@@ -108,6 +108,15 @@ RSpec.describe "Printable list worksheets", type: :request do
       expect(pdf_text).to include("Łamigłówki", "Imię:", "Ruch białych")
     end
 
+    it "uses the account language for the answer sheet" do
+      account.update!(preferred_language: "pl")
+      list.positions << create(:position)
+
+      get list_worksheet_path(list, format: :pdf), params: { answer_key: true }
+
+      expect(pdf_text).to include("Klucz odpowiedzi", "Brak rozwiązania")
+    end
+
     it "downloads a JPEG image for a single page" do
       list.positions << position
 

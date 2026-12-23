@@ -23,7 +23,8 @@ module Frontend
       branding = WorksheetBranding.new(current_account)
       WorksheetPdf.new(title: @list.name, positions: @positions, options: worksheet_options,
                        creator: checked?(:creator) ? branding.creator : nil,
-                       footer: checked?(:footer) ? branding.footer : nil).render
+                       footer: checked?(:footer) ? branding.footer : nil,
+                       locale: StudioLocale.resolve(current_account.preferred_language)).render
     end
 
     def download(extension, data)

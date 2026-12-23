@@ -5,9 +5,10 @@ class WorksheetPdf
   GAP = 14
   DIAGRAM_HEADING_HEIGHT = 18
 
-  def initialize(title:, positions:, options:, creator: nil, footer: nil)
+  def initialize(title:, positions:, options:, creator: nil, footer: nil, locale: StudioLocale::DEFAULT)
     @title, @positions, @options = title, positions, options
     @creator, @footer = creator, footer
+    @locale = StudioLocale.resolve(locale)
     @pdf = Prawn::Document.new(page_size: "A4", bottom_margin: footer ? 140 : 62)
     @pdf.font(ENV.fetch("WORKSHEET_FONT", FONT))
     @columns = @options.fetch(:columns)
@@ -26,7 +27,7 @@ class WorksheetPdf
 
   def label(key)
     labels = LABELS.fetch(key)
-    labels.fetch(I18n.locale.to_s) { labels.fetch("en") }
+    labels.fetch(@locale) { labels.fetch("en") }
   end
 
   def draw_header
