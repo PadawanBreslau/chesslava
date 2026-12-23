@@ -1,10 +1,15 @@
-import { useForm } from '@inertiajs/react'
+import { useForm, usePage } from '@inertiajs/react'
+
+import { useTranslation } from '~/lib/i18n'
 
 export function useListMembership(listId: string | null) {
   const form = useForm({ position_ids: [] as string[] })
+  const { noConfirmationNeeded } = usePage<{ noConfirmationNeeded: boolean }>().props
+  const { t } = useTranslation()
 
   function setMembership(positionId: string, add: boolean) {
     if (!listId || form.processing) return
+    if (!add && !noConfirmationNeeded && !window.confirm(t('uiConfirmPositionRemoval'))) return
 
     const url = `/lists/${listId}/positions/${positionId}`
     const options = { preserveScroll: true }

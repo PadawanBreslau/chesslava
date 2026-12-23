@@ -36,6 +36,7 @@
   "uiLevels": { "en": "Levels", "pl": "Poziomy", "es": "Niveles", "de": "Stufen", "fr": "Niveaux" },
   "uiSubcategories": { "en": "Subcategories", "pl": "Podkategorie", "es": "Subcategorías", "de": "Unterkategorien", "fr": "Sous-catégories" },
   "uiRemovePosition": { "en": "Remove position #{number} from list", "pl": "Usuń pozycję nr {number} z listy", "es": "Quitar la posición n.º {number} de la lista", "de": "Stellung Nr. {number} aus der Liste entfernen", "fr": "Retirer la position n° {number} de la liste" },
+  "uiConfirmPositionRemoval": { "en": "Remove this position from the list?", "pl": "Usunąć tę pozycję z listy?", "es": "¿Quitar esta posición de la lista?", "de": "Diese Stellung aus der Liste entfernen?", "fr": "Retirer cette position de la liste ?" },
   "uiRemove": { "en": "Remove", "pl": "Usuń", "es": "Quitar", "de": "Entfernen", "fr": "Retirer" },
   "uiNoPositionsOnPage": { "en": "No positions on this page.", "pl": "Brak pozycji na tej stronie.", "es": "No hay posiciones en esta página.", "de": "Keine Stellungen auf dieser Seite.", "fr": "Aucune position sur cette page." },
   "uiEmptyList": { "en": "This list has no positions yet.", "pl": "Na tej liście nie ma jeszcze pozycji.", "es": "Esta lista aún no tiene posiciones.", "de": "Diese Liste enthält noch keine Stellungen.", "fr": "Cette liste ne contient pas encore de positions." },

@@ -12,7 +12,7 @@ import type { StudioPreferences } from '~/lib/boardThemes'
 import { sideToMove } from '~/lib/fen'
 import { useTranslation } from '~/lib/i18n'
 import { figurineMove, localizedMove } from '~/lib/solution'
-import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
+import { addedButton, primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
@@ -46,7 +46,7 @@ export default function Show({ position, targetListId, memberIds }: { position: 
             {targetListId ? (
               <>
                 <Link href={`/lists/${targetListId}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>
-                <button type="button" className={added ? secondaryButton : primaryButton} disabled={processing} onClick={() => setMembership(position.id, !added)}>
+                <button type="button" className={added ? addedButton : primaryButton} disabled={processing} onClick={() => setMembership(position.id, !added)}>
                   {t(added ? 'positionLibraryRemoveFromList' : 'positionLibraryAddToList')}
                 </button>
               </>

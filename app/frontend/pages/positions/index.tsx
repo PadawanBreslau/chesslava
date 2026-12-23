@@ -11,7 +11,7 @@ import { useListMembership } from '~/hooks/useListMembership'
 import { usePositionCatalog } from '~/hooks/usePositionCatalog'
 import { useTranslation } from '~/lib/i18n'
 import { hasFilters, libraryUrl, noFilters, type LibraryFilters } from '~/lib/positionFilters'
-import { primaryButton, secondaryButton } from '~/lib/studio'
+import { addedButton, primaryButton, secondaryButton } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
@@ -82,7 +82,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
                         aria-label={t(added ? 'positionLibraryRemovePositionFromList' : 'positionLibraryAddPositionToList', { number })}
                         disabled={processing}
                         onClick={() => setMembership(position.id, !added)}
-                        className={`${secondaryButton} ${added ? 'border-studio-primary bg-studio-accent' : ''}`}
+                        className={added ? addedButton : secondaryButton}
                       >
                         {added ? '✓' : '＋'} {t(added ? 'positionLibraryAdded' : 'positionLibraryAdd')}
                       </button>

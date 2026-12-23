@@ -11,6 +11,9 @@
   --color-studio-ink: #241916;
   --color-studio-muted: #57423d;
   --color-studio-primary: #88260f;
+  --color-studio-secondary: #356476;
+  --color-studio-secondary-container: #baeafe;
+  --color-studio-on-secondary-container: #1a4c5d;
   --color-studio-board-light: #f6efea;
   --color-studio-board-dark: #c89b84;
 }
