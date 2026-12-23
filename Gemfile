@@ -11,6 +11,7 @@ gem "prawn", "~> 2.5"
 gem "rubyzip", "~> 3.7", require: "zip"
 gem "sidekiq", "~> 8.1", ">= 8.1.8"
 gem "chess", "~> 0.5.0", require: false
+gem "philio_uci", "~> 1.0"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record

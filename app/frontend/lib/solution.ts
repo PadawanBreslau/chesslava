@@ -25,7 +25,7 @@ export function parseSolution(solution: string | null): string[] {
 }
 
 export type MoveSquares = { from: Square; to: Square }
-type SolutionFrame = { fen: string; lastMove?: MoveSquares; uciMove?: string }
+type SolutionFrame = { fen: string; lastMove?: MoveSquares; uciMove?: string; san?: string }
 
 export function solutionFrames(fen: string, moves: string[]): SolutionFrame[] {
   const frames: SolutionFrame[] = [{ fen }]
@@ -34,8 +34,8 @@ export function solutionFrames(fen: string, moves: string[]): SolutionFrame[] {
   try {
     const game = new Chess(fen)
     for (const move of moves) {
-      const { from, to, after, lan } = game.move(move)
-      frames.push({ fen: after, lastMove: { from, to }, uciMove: lan })
+      const { from, to, after, lan, san } = game.move(move)
+      frames.push({ fen: after, lastMove: { from, to }, uciMove: lan, san })
     }
   } catch {
     return frames

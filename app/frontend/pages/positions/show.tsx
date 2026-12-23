@@ -4,6 +4,7 @@ import { PositionsLayout } from '~/components/PositionsLayout'
 import ConfirmationDialog from '~/components/ConfirmationDialog'
 import AddToLists from '~/components/lists/AddToLists'
 import ListSelector from '~/components/lists/ListSelector'
+import EngineAnalysis from '~/components/position/EngineAnalysis'
 import PositionBoard from '~/components/position/PositionBoard'
 import PositionMetadata from '~/components/position/PositionMetadata'
 import SolutionControls from '~/components/position/SolutionControls'
@@ -18,13 +19,13 @@ import { addedButton, primaryButton, secondaryButton, studioUrl } from '~/lib/st
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
-type Props = { position: Position } & MembershipProps
+type Props = { position: Position; engines: string[] } & MembershipProps
 
 export default function Show(props: Props) {
   return <PositionView key={props.position.id} {...props} />
 }
 
-function PositionView({ position, targetListId, memberIds }: Props) {
+function PositionView({ position, engines, targetListId, memberIds }: Props) {
   const { t, locale } = useTranslation()
   const solution = useSolution(position.fen, position.solution)
   const { signedIn, lists, studioPreferences } = usePage<{ signedIn: boolean; lists: ListSummary[] } & StudioPreferences>().props
@@ -98,6 +99,8 @@ function PositionView({ position, targetListId, memberIds }: Props) {
                 </ol>
               </section>
             )}
+            <EngineAnalysis positionId={position.id} fen={solution.fen} moves={solution.uciMoves}
+              engines={engines} figurines={studioPreferences?.notation === 'figurine'} />
             <section className="flex flex-col gap-2 rounded-xl border border-studio-border bg-white p-4">
               <h2 className="text-xs font-semibold tracking-wider text-studio-muted uppercase">{t('positionFen')}</h2>
               <code className="break-all font-mono text-xs text-studio-muted">{position.fen}</code>

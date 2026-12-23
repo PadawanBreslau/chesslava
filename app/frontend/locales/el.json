@@ -1,5 +1,12 @@
 {
   "messages": {
+    "positionEngineAnalysis": "Ανάλυση μηχανής",
+    "positionEngineToggle": "Ενεργοποίηση ή απενεργοποίηση μηχανής",
+    "positionEngine": "Μηχανή",
+    "positionEngineUnavailable": "Δεν έχουν εγκατασταθεί μηχανές.",
+    "positionEngineFailed": "Η ανάλυση δεν είναι διαθέσιμη. Δοκιμάστε ξανά.",
+    "positionEngineLoading": "Ανάλυση θέσης…",
+    "positionEngineNoMoves": "Δεν βρέθηκαν συνέχειες.",
     "uiPuzzleStudio": "Στούντιο ασκήσεων",
     "uiWorkspaceNavigation": "Πλοήγηση στον χώρο εργασίας",
     "uiPuzzleLibrary": "Βιβλιοθήκη ασκήσεων",

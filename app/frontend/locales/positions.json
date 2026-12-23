@@ -1,4 +1,11 @@
 {
+  "positionEngineAnalysis": {"en": "Engine analysis", "pl": "Analiza silnika", "es": "Análisis del motor", "de": "Engine-Analyse", "fr": "Analyse du moteur"},
+  "positionEngineToggle": {"en": "Toggle engine", "pl": "Włącz lub wyłącz silnik", "es": "Activar o desactivar el motor", "de": "Engine ein- oder ausschalten", "fr": "Activer ou désactiver le moteur"},
+  "positionEngine": {"en": "Engine", "pl": "Silnik", "es": "Motor", "de": "Engine", "fr": "Moteur"},
+  "positionEngineUnavailable": {"en": "No engines installed.", "pl": "Brak zainstalowanych silników.", "es": "No hay motores instalados.", "de": "Keine Engines installiert.", "fr": "Aucun moteur installé."},
+  "positionEngineFailed": {"en": "Analysis unavailable. Try again.", "pl": "Analiza jest niedostępna. Spróbuj ponownie.", "es": "Análisis no disponible. Inténtalo de nuevo.", "de": "Analyse nicht verfügbar. Versuche es erneut.", "fr": "Analyse indisponible. Réessayez."},
+  "positionEngineLoading": {"en": "Analyzing position…", "pl": "Analizowanie pozycji…", "es": "Analizando la posición…", "de": "Stellung wird analysiert…", "fr": "Analyse de la position…"},
+  "positionEngineNoMoves": {"en": "No continuations found.", "pl": "Nie znaleziono kontynuacji.", "es": "No se encontraron continuaciones.", "de": "Keine Fortsetzungen gefunden.", "fr": "Aucune continuation trouvée."},
   "positionLibraryTitle": {"en": "Positions", "pl": "Pozycje", "es": "Posiciones", "de": "Stellungen", "fr": "Positions"},
   "positionLibraryTargetList": {"en": "Target list", "pl": "Lista docelowa", "es": "Lista de destino", "de": "Zielliste", "fr": "Liste de destination"},
   "positionLibraryViewList": {"en": "View list", "pl": "Zobacz listę", "es": "Ver lista", "de": "Liste ansehen", "fr": "Voir la liste"},
