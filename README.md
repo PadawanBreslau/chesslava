@@ -15,11 +15,13 @@ notation preferences, and the Studio board palette. **Reset defaults** resets
 the form; click **Save settings** to apply the reset.
 
 Set **Interface language** in **Settings** to use English, Polish, Spanish,
-German, or French. The Studio uses the saved language across pages and defaults
+German, French, or Greek. The Studio uses the saved language across pages and defaults
 to English for guests. Interface labels live in `app/frontend/locales/`, with
-Rails validation messages in `config/locales/studio.json`.
+Rails validation messages in `config/locales/studio.json`. Greek interface and
+taxonomy translations are in `app/frontend/locales/el.json`.
 
-Add taxonomy labels to `app/frontend/locales/taxonomy.json` using the catalog
+Add taxonomy labels to `app/frontend/locales/taxonomy.json` and the Greek
+translations in `app/frontend/locales/el.json` using the catalog
 slug, or `category-slug/subcategory-slug` for subcategories. Untranslated
 entries use their stored names. Translation does not change catalog IDs,
 API responses, or user-entered content.
