@@ -1,5 +1,6 @@
 {
   "messages": {
+    "positionEngineEvaluationWhite": "Αξιολόγηση (από την πλευρά των λευκών)",
     "positionEngineAnalysis": "Ανάλυση μηχανής",
     "positionEngineToggle": "Ενεργοποίηση ή απενεργοποίηση μηχανής",
     "positionEngine": "Μηχανή",

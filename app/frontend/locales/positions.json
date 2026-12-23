@@ -1,4 +1,5 @@
 {
+  "positionEngineEvaluationWhite": {"en": "Evaluation (White's perspective)", "pl": "Ocena (z perspektywy białych)", "es": "Evaluación (desde las blancas)", "de": "Bewertung (aus weißer Sicht)", "fr": "Évaluation (du point de vue des blancs)"},
   "positionEngineAnalysis": {"en": "Engine analysis", "pl": "Analiza silnika", "es": "Análisis del motor", "de": "Engine-Analyse", "fr": "Analyse du moteur"},
   "positionEngineToggle": {"en": "Toggle engine", "pl": "Włącz lub wyłącz silnik", "es": "Activar o desactivar el motor", "de": "Engine ein- oder ausschalten", "fr": "Activer ou désactiver le moteur"},
   "positionEngine": {"en": "Engine", "pl": "Silnik", "es": "Motor", "de": "Engine", "fr": "Moteur"},

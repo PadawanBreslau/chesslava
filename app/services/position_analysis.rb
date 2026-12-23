@@ -14,20 +14,20 @@ class PositionAnalysis
     end.index_by { |path| path.basename.to_s }
   end
 
-  def self.call(engine_path, fen, moves)
+  def self.call(engine_path, fen, moves, &)
     position = new(fen, moves).uci_position
     raise Busy unless SEARCH_SLOT.try_lock
 
     begin
-      search(engine_path, position)
+      search(engine_path, position, &)
     ensure
       SEARCH_SLOT.unlock
     end
   end
 
-  def self.search(path, position)
+  def self.search(path, position, &)
     engine = Engine.new(engine_path: path.to_s, response_timeout: 2, reconnections: 0)
-    Timeout.timeout(5) { engine.lines(position) }
+    Timeout.timeout(5) { engine.lines(position, &) }
   rescue PhilioUCI::InvalidEngineOptionException, PhilioUCI::InvalidEngineCallException, SystemCallError, IOError, Timeout::Error
     raise Unavailable
   ensure
@@ -69,12 +69,12 @@ class PositionAnalysis
       [ output, input ]
     end
 
-    def lines(position)
+    def lines(position, &)
       configure
       send_command("position", "fen", position)
       output = send_command("go", "movetime", 500)
       output += engine_response(until_token: "bestmove") unless best_move(output)
-      variations(output)
+      variations(output, &)
     end
 
     def close
@@ -106,11 +106,17 @@ class PositionAnalysis
     end
 
     def variations(output)
-      lines = PhilioUCI::DataParser.parse_eval_strings(output).sort_by { |rank, _| rank.to_i }.first(3)
-      return lines.map { |_, data| data.fetch(:variation) } if lines.any?
+      lines = parsed_variations(output)
+      yield lines.map { |data| data.slice(:score, :mate, :score_bound, :depth) } if block_given?
+      lines.map { |data| data.fetch(:variation) }
+    end
+
+    def parsed_variations(output)
+      lines = PhilioUCI::DataParser.parse_eval_strings(output).sort_by { |rank, _| rank.to_i }.first(3).map(&:last)
+      return lines if lines.any?
 
       move = best_move(output)
-      move && MOVE.match?(move) ? [ move ] : []
+      move && MOVE.match?(move) ? [ { variation: move } ] : []
     end
   end
   private_constant :Engine
