@@ -29,4 +29,21 @@ RSpec.describe "Frontend position page", type: :request do
 
     expect(response).to have_http_status(:not_found)
   end
+
+  it "renders the 404 page for malformed position identifiers" do
+    get "/positions/x", headers: browser_headers
+
+    expect(response).to have_http_status(:not_found)
+    expect(response.body).to include("This page stepped off the board.")
+  end
+
+  it "exposes the branded error pages through routes" do
+    get "/404"
+    expect(response).to have_http_status(:not_found)
+    expect(response.body).to include("ERROR 404")
+
+    get "/500"
+    expect(response).to have_http_status(:internal_server_error)
+    expect(response.body).to include("ERROR 500")
+  end
 end
