@@ -31,6 +31,15 @@ position opens a picker where you can choose multiple lists. Open a list to
 remove positions, edit the list, or archive it. Archiving hides the list without
 deleting its positions.
 
+Choose **Export printable** on a list to preview and download all its positions
+as an A4 PDF or JPG worksheet. JPG exports with more than one page arrive as a
+ZIP of page images. The export can include student name and date fields, move
+lines, board coordinates, and an answer key.
+
+Worksheet exports need DejaVu Sans and Poppler (`fonts-dejavu-core` and
+`poppler-utils` on Debian/Ubuntu, included in the Docker image). Set
+`WORKSHEET_FONT` to the path to `DejaVuSans.ttf` if installed elsewhere.
+
 Use `position.direct_categories` for direct assignments and `position.subcategories`
 for subcategory assignments. `position.categories` returns the combined set without
 duplicates; `category.positions` likewise includes positions assigned through its

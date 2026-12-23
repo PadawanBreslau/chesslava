@@ -7,6 +7,8 @@ gem "slimak", "~> 0.2.1"
 gem "jsonb_accessor", "~> 1.4"
 gem "blueprinter", "~> 1.3"
 gem "pagy", "~> 43.0"
+gem "prawn", "~> 2.5"
+gem "rubyzip", "~> 3.7", require: "zip"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record
