@@ -9,6 +9,8 @@ gem "blueprinter", "~> 1.3"
 gem "pagy", "~> 43.0"
 gem "prawn", "~> 2.5"
 gem "rubyzip", "~> 3.7", require: "zip"
+gem "sidekiq", "~> 8.1", ">= 8.1.8"
+gem "chess", "~> 0.5.0", require: false
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record
