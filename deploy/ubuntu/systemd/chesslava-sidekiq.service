@@ -1,0 +1,19 @@
+[Unit]
+Description=Chesslava Sidekiq puzzle imports
+Wants=postgresql.service redis-server.service
+After=network.target postgresql.service redis-server.service
+
+[Service]
+User=chesslava
+Group=chesslava
+WorkingDirectory=/home/chesslava/app
+EnvironmentFile=/etc/chesslava/app.env
+ExecStart=/usr/bin/rbenv exec bundle exec sidekiq -C /home/chesslava/app/config/sidekiq.yml
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStopSec=45
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
