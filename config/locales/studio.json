@@ -31,6 +31,15 @@
       "logo": { "unsupported_format": "muss ein PNG-, JPG- oder SVG-Bild sein", "too_large": "darf höchstens 2 MB groß sein" }
     } } } } }
   },
+  "el": {
+    "errors": { "format": "%{attribute}: %{message}", "messages": { "blank": "δεν μπορεί να είναι κενό", "taken": "χρησιμοποιείται ήδη", "inclusion": "δεν είναι έγκυρη τιμή", "too_long": "υπερβαίνει το όριο (%{count})" } },
+    "activerecord": { "attributes": {
+      "position_list": { "name": "Όνομα λίστας", "slug": "Αναγνωριστικό λίστας" },
+      "account": { "creator_name": "Όνομα δημιουργού", "creator_club": "Σύλλογος / Ακαδημία", "creator_role": "Ρόλος / Τίτλος", "creator_contact": "Επικοινωνία / Email", "printable_footer_note": "Υποσέλιδο εκτύπωσης", "preferred_language": "Γλώσσα", "notation": "Σημειογραφία", "board_theme": "Χρώματα σκακιέρας", "logo": "Λογότυπο" }
+    }, "errors": { "models": { "account": { "attributes": {
+      "logo": { "unsupported_format": "πρέπει να είναι εικόνα PNG, JPG ή SVG", "too_large": "δεν μπορεί να υπερβαίνει τα 2 MB" }
+    } } } } }
+  },
   "fr": {
     "errors": { "format": "%{attribute} : %{message}", "messages": { "blank": "ne peut pas être vide", "taken": "est déjà utilisé", "inclusion": "a une valeur non autorisée", "too_long": "dépasse la limite (%{count})" } },
     "activerecord": { "attributes": {

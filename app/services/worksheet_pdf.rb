@@ -27,6 +27,8 @@ class WorksheetPdf
 
   def label(key)
     labels = LABELS.fetch(key)
+    return StudioLocale::GREEK.fetch("messages").fetch(key) if @locale == "el"
+
     labels.fetch(@locale) { labels.fetch("en") }
   end
 
