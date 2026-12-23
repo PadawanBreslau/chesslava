@@ -56,6 +56,14 @@ RSpec.describe "Studio settings", type: :request do
       expect(account.reload.no_confirmation_needed).to be(false)
     end
 
+    it "rejects a blank confirmation preference" do
+      patch settings_path, params: { settings: { no_confirmation_needed: "" } }, headers: inertia_headers
+      follow_redirect!(headers: inertia_headers)
+
+      expect(props.fetch("errors")).to have_key("no_confirmation_needed")
+      expect(account.reload.no_confirmation_needed).to be(false)
+    end
+
     it "updates only the current account and shares board and notation preferences in the studio" do
       other = create(:account)
       creator = {

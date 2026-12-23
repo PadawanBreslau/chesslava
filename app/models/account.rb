@@ -15,6 +15,7 @@ class Account < ApplicationRecord
   validates :preferred_language, inclusion: { in: StudioLocale::LANGUAGES }
   validates :notation, inclusion: { in: %w[letters figurine] }
   validates :board_theme, inclusion: { in: %w[terracotta tournament-green slate-blue walnut] }
+  validates :no_confirmation_needed, inclusion: { in: [ true, false ] }
   validate :validate_logo_upload
 
   private

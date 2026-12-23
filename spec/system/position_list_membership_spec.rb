@@ -44,8 +44,9 @@ RSpec.describe "Position list membership", type: :system do
     expect(page).to have_css("button.bg-studio-secondary-container", text: "Added")
 
     visit list_path(list)
-    click_button "Remove position ##{position.ordinal_number} from list"
-    expect(page).to have_no_button("Remove position ##{position.ordinal_number} from list")
+    remove_button = "button[aria-label='Remove position ##{position.ordinal_number} from list']"
+    find(remove_button).click
+    expect(page).to have_no_css(remove_button)
     expect(list.positions).not_to exist(position.id)
   end
 end
