@@ -40,8 +40,13 @@ game-source filters and the mixed selection are not position themes.
 
 To import [Lichess puzzles](https://huggingface.co/datasets/Lichess/chess-puzzles),
 first run the migrations and populate the levels and taxonomy as described above.
-Start `bundle exec sidekiq` in a separate process with Redis 7+ (or Valkey 7.2+).
-Set `REDIS_URL` for both the worker and the Rake task if not using local Redis.
+Start Redis 7+ (or Valkey 7.2+) and run Sidekiq in a separate process:
+
+```sh
+REDIS_URL=redis://localhost:6379/0 bundle exec sidekiq -C config/sidekiq.yml
+```
+
+Set `REDIS_URL` in the environment instead when it is already configured.
 Sidekiq processes only the `position_imports` queue; existing Rails jobs are unaffected.
 
 Run `bin/rails positions:download` to queue the import. Each job downloads up to
