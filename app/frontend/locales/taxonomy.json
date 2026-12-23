@@ -4,7 +4,6 @@
     "novice": { "en": "Novice", "pl": "Nowicjusz", "es": "Novato", "de": "Neuling", "fr": "Novice" },
     "intermediate": { "en": "Intermediate", "pl": "Średnio zaawansowany", "es": "Intermedio", "de": "Mittelstufe", "fr": "Intermédiaire" },
     "advanced": { "en": "Advanced", "pl": "Zaawansowany", "es": "Avanzado", "de": "Fortgeschritten", "fr": "Avancé" },
-    "expert": { "en": "Expert", "pl": "Ekspert", "es": "Experto", "de": "Experte", "fr": "Expert" },
     "master": { "en": "Master", "pl": "Mistrz", "es": "Maestro", "de": "Meister", "fr": "Maître" }
   },
   "categories": {

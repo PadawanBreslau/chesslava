@@ -1,15 +1,16 @@
 class LevelCatalog
+  OBSOLETE_SLUGS = %w[expert].freeze
   LEVELS = {
     "beginner" => [ 0..1000, "Simple one-move tactics." ],
     "novice" => [ 1001..1300, "Basic tactical patterns." ],
     "intermediate" => [ 1301..1600, "Short combinations." ],
-    "advanced" => [ 1601..1900 ],
-    "expert" => [ 1901..2199 ],
+    "advanced" => [ 1601..2199 ],
     "master" => [ 2200.. ]
   }.freeze
 
   def self.call
     Level.transaction do
+      Level.where(slug: OBSOLETE_SLUGS).delete_all
       LEVELS.each.with_index(1) { |(slug, definition), ordinal| define_level(slug, *definition, ordinal: ordinal) }
     end
   end
