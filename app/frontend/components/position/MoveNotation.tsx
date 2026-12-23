@@ -7,15 +7,16 @@ type Props = {
   step?: number
   figurines: boolean
   onSelect: (step: number) => void
+  compact?: boolean
 }
 
-export default function MoveNotation({ fen, moves, step, figurines, onSelect }: Props) {
+export default function MoveNotation({ fen, moves, step, figurines, onSelect, compact = false }: Props) {
   const { locale } = useTranslation()
   const [, turn, , , , fullmove] = fen.split(' ')
   const initialPly = turn === 'b' ? 1 : 0
 
   return (
-    <ol className="flex flex-wrap gap-2 rounded-lg border border-studio-border bg-studio-panel p-3 font-mono text-sm">
+    <ol className={`flex flex-wrap ${compact ? 'gap-0.5 p-1' : 'gap-2 rounded-lg border border-studio-border bg-studio-panel p-3'} font-mono text-sm`}>
       {moves.map((move, index) => {
         const ply = initialPly + index
         const number = Number(fullmove) + Math.floor(ply / 2)

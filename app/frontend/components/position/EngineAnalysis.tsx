@@ -100,8 +100,8 @@ function EngineLines({ engine, positionId, fen, moves, figurines, activeVariatio
       {failed ? t('positionEngineFailed') : !variations ? t('positionEngineLoading') : variations.length ? (
         <ol className="space-y-3">
           {variations.map(({ line, index, moves }) => (
-            <li key={`${index}-${line}`} className="flex flex-col items-start gap-2">
-              <MoveNotation fen={fen} moves={moves} step={activeVariation === index ? step : undefined} figurines={figurines}
+            <li key={`${index}-${line}`} className="flex flex-wrap items-center gap-1">
+              <MoveNotation compact fen={fen} moves={moves} step={activeVariation === index ? step : undefined} figurines={figurines}
                 onSelect={(step) => onSelect(index, line, step)} />
               <EngineEvaluation fen={fen} evaluation={analysis?.evaluations?.[index]} />
             </li>
