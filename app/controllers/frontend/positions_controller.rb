@@ -11,7 +11,7 @@ module Frontend
 
     def show
       position = PositionFinder.call(params[:id])
-      props = { position: PositionBlueprint.render_as_hash(position) }
+      props = { position: PositionBlueprint.render_as_hash(position), engines: PositionAnalysis.engines.keys }
       render inertia: "positions/show", props: props.merge(target_list_props([ position.id ]))
     end
 

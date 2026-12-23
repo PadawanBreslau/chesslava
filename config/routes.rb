@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   get "inertia-example", to: "inertia_example#index"
   get "positions", to: "frontend/positions#index", as: :account_root
   get "positions/:id", to: "frontend/positions#show"
+  post "positions/:id/analysis", to: "frontend/position_analyses#create"
   post "positions/:id/lists", to: "frontend/list_positions#add_to_lists", as: :position_lists
 
   scope module: :frontend do

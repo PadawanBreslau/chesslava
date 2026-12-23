@@ -94,6 +94,22 @@ taxonomy. Filters accept records or IDs and can be combined.
 
 ## Chess board component (gchessboard)
 
+On a single position page, click a numbered solution move or use the left and
+right arrow keys to step through the solution. Turn on **Toggle engine** to see
+the best continuations from the position currently on the board.
+
+Engine variations use the same numbered, clickable notation. Click a variation
+move to preview it, then use the playback controls or arrow keys to explore that
+line without restarting analysis. Click a solution move or turn off the engine
+to return to the solution. Evaluations use White's perspective: positive scores
+are blue, negative scores orange, and equal scores neutral. Mate scores use `M`;
+unknown scores are omitted, and bounds are marked with `≥` or `≤`.
+
+The engine selector lists executable files in `engine/` on the Rails server.
+Install only trusted UCI engines built for the server's operating system and CPU.
+The bundled Stockfish binary targets x86-64 Linux. Engines that support MultiPV
+can return up to three lines; other engines return their best line.
+
 The [`gchessboard`](https://mganjoo.github.io/gchessboard/) package is installed as a
 dependency. It provides a dependency-free `<g-chess-board>` web component with click,
 drag and keyboard input.
