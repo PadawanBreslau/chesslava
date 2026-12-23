@@ -14,6 +14,7 @@ Rails.application.routes.draw do
     end
 
     resources :lists, only: %i[index show create update destroy] do
+      resource :worksheet, only: :show, controller: :list_worksheets
       resources :positions, only: %i[update destroy], controller: :list_positions do
         post :batch, on: :collection
       end

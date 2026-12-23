@@ -5,6 +5,7 @@ import positions from '~/locales/positions.json'
 import settings from '~/locales/settings.json'
 import studio from '~/locales/studio.json'
 import taxonomyMessages from '~/locales/taxonomy.json'
+import worksheet from '~/locales/worksheet.json'
 
 export { languageNames }
 
@@ -12,7 +13,7 @@ type Locale = keyof typeof languageNames
 type Values = Record<string, string | number>
 type LocalizedText = Record<Locale, string>
 const defaultLocale = 'en'
-const messages = { ...studio, ...positions, ...settings } satisfies Record<string, LocalizedText>
+const messages = { ...studio, ...positions, ...settings, ...worksheet } satisfies Record<string, LocalizedText>
 const taxonomy: Record<keyof typeof taxonomyMessages, Record<string, LocalizedText | undefined>> = taxonomyMessages
 
 export function resolveLocale(locale: unknown): Locale {
