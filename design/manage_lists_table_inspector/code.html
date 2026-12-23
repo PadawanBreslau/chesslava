@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Lists — ChessCoach Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'board-light': '#F6EFEA',
+        'board-dark': '#C89B84',
+        'board-highlight': '#E9C46A',
+        'success': '#1B6B44',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#88260F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A83D24',
+        'light-on-primary-container': '#FFD2C7',
+        'light-secondary': '#356476',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BAEAFE',
+        'light-on-secondary-container': '#1A4C5D',
+        'light-tertiary': '#004F67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E3DF',
+        'light-surface-container-highest': '#F3DED9',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDBD4',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716B',
+        'light-outline-variant': '#DEC0B9',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'dark-primary': '#FFB4A3',
+        'dark-on-primary': '#621000',
+        'dark-primary-container': '#A83D24',
+        'dark-on-primary-container': '#FFD2C7',
+        'dark-secondary': '#9ECEE1',
+        'dark-on-secondary': '#003544',
+        'dark-secondary-container': '#1D4F5F',
+        'dark-on-secondary-container': '#BAEAFE',
+        'dark-tertiary': '#85D0F2',
+        'dark-on-tertiary': '#003546',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F3DED9',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#160C09',
+        'dark-surface-bright': '#443633',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322F',
+        'dark-on-surface': '#F3DED9',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DEC0B9',
+        'dark-outline': '#A68B84',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#F3DED9',
+        'dark-inverse-on-surface': '#3A2D2A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Sidebar (Clean, no duplicate lists) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-xl min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Brand Header -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chess</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">ChessCoach</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Internal Puzzle Studio</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Navigation -->
+      <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+        <a href="../puzzle-library/PuzzleLibrary.html" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">grid_view</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Puzzle Library</span>
+        </a>
+        <a href="../list-positions/ListPositions.html" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">view_list</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">List Positions</span>
+        </a>
+        <a href="../manage-list-v2/ManageListV2.html" aria-current="page" class="w-full rounded-md border border-light-primary bg-light-surface-container-lowest px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Manage Lists</span>
+        </a>
+      </nav>
+
+      <!-- Bottom Settings & Logout Links -->
+      <div class="mt-auto pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+        <a href="../settings/Settings.html" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Settings</span>
+        </a>
+        <a href="../login/Login.html" class="w-full rounded-md border border-transparent hover:border-light-outline-variant hover:bg-light-surface-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Manage Lists</h1>
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter lists by status">
+              <button type="button" data-filter="active" class="list-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Active (3)</button>
+              <button type="button" data-filter="archived" class="list-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">Archived (1)</button>
+              <button type="button" data-filter="all" class="list-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">All (4)</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a href="../list-positions/ListPositions.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">List Positions</span>
+            </a>
+
+            <button id="open-new-list-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">New list</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Split View: Lists Table (Left) + Selected List Inspector (Right) -->
+      <main class="flex-1 p-gutter-xl">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left: Lists Table -->
+          <section class="xl:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden" aria-label="Puzzle lists table">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">List</th>
+                    <th class="px-gutter-md py-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Puzzles</th>
+                    <th class="px-gutter-md py-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Status</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right" data-design-text-token="label-sm">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="lists-table-body" class="divide-y divide-light-outline-variant">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right: Side Inspector for Selected List -->
+          <aside class="xl:col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg" aria-labelledby="inspector-heading">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Edit selected list</span>
+                <h2 id="inspector-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Tuesday U1400 Tactics</h2>
+              </div>
+              <span id="inspector-status-pill" class="px-gutter-md py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Name</span>
+                <input id="edit-list-name" type="text" required class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Description</span>
+                <textarea id="edit-list-description" rows="4" placeholder="Optional notes for coaches or students..." class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <button id="toggle-archive-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span id="toggle-archive-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">archive</span>
+                <span id="toggle-archive-label" class="font-label text-label-md" data-design-text-token="label-md">Archive</span>
+              </button>
+
+              <div class="flex items-center gap-gutter-sm">
+                <span id="save-status-badge" hidden class="font-label text-label-sm text-success" data-design-text-token="label-sm">Saved</span>
+                <button id="save-list-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Save</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create New List Modal (requires only name) -->
+  <div id="new-list-modal" hidden class="fixed inset-0 z-40 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="new-list-modal-title">
+    <div class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="new-list-modal-title" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Create new list</h2>
+        <button id="close-new-list-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="new-list-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">List name</span>
+          <input id="new-list-name-input" type="text" required placeholder="e.g. Friday Endgame Warmups" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-new-list-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">Create list</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      lists: [
+        {
+          id: "list-1",
+          name: "Tuesday U1400 Tactics",
+          description: "Weekly tactical warmup for intermediate group focusing on forks, back-rank mates, and skewers.",
+          count: 3,
+          archived: false
+        },
+        {
+          id: "list-2",
+          name: "Endgame Rook Study",
+          description: "Lucena and Philidor rook endgame drills.",
+          count: 0,
+          archived: false
+        },
+        {
+          id: "list-3",
+          name: "Mate in 2 Warmups",
+          description: "",
+          count: 0,
+          archived: false
+        },
+        {
+          id: "list-4",
+          name: "Autumn Camp 2026",
+          description: "Completed camp worksheet set.",
+          count: 8,
+          archived: true
+        }
+      ],
+      selectedId: "list-1",
+      filter: "active"
+    };
+
+    function getSelectedList() {
+      return state.lists.find(l => l.id === state.selectedId) || state.lists[0];
+    }
+
+    function renderFilterCounts() {
+      const activeCount = state.lists.filter(l => !l.archived).length;
+      const archivedCount = state.lists.filter(l => l.archived).length;
+      const allCount = state.lists.length;
+
+      document.querySelectorAll(".list-filter-btn").forEach(btn => {
+        const f = btn.dataset.filter;
+        if (f === "active") btn.textContent = `Active (${activeCount})`;
+        if (f === "archived") btn.textContent = `Archived (${archivedCount})`;
+        if (f === "all") btn.textContent = `All (${allCount})`;
+
+        const isActive = f === state.filter;
+        btn.className = isActive
+          ? "list-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change"
+          : "list-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change";
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("lists-table-body");
+      tbody.innerHTML = "";
+
+      const filtered = state.lists.filter(l => {
+        if (state.filter === "active") return !l.archived;
+        if (state.filter === "archived") return l.archived;
+        return true;
+      });
+
+      filtered.forEach(list => {
+        const isSelected = list.id === state.selectedId;
+        const tr = document.createElement("tr");
+        tr.className = isSelected
+          ? "bg-light-surface-container-low cursor-pointer transition-colors duration-state-change"
+          : "hover:bg-light-surface-container-low/60 cursor-pointer transition-colors duration-state-change";
+
+        tr.innerHTML = `
+          <td class="px-gutter-lg py-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-lg ${isSelected ? "text-light-primary" : "text-light-on-surface"}" data-design-text-token="label-lg">${list.name}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${list.description || "No description"}</span>
+            </div>
+          </td>
+          <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">${list.count}</td>
+          <td class="px-gutter-md py-gutter-md">
+            <span class="px-gutter-sm py-0.5 rounded-full ${list.archived ? "bg-light-surface-container text-light-on-surface-variant" : "bg-light-secondary-container text-light-on-secondary-container"} font-label text-label-sm" data-design-text-token="label-sm">${list.archived ? "Archived" : "Active"}</span>
+          </td>
+          <td class="px-gutter-lg py-gutter-md text-right">
+            <div class="inline-flex items-center gap-gutter-xs">
+              <a
+                href="../list-positions/ListPositions.html"
+                title="Open positions"
+                aria-label="Open ${list.name}"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container"
+              >
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </td>
+        `;
+
+        tr.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
+          state.selectedId = list.id;
+          renderAll();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderInspector() {
+      const list = getSelectedList();
+      document.getElementById("inspector-heading").textContent = list.name;
+      document.getElementById("edit-list-name").value = list.name;
+      document.getElementById("edit-list-description").value = list.description || "";
+
+      const pill = document.getElementById("inspector-status-pill");
+      const toggleIcon = document.getElementById("toggle-archive-icon");
+      const toggleLabel = document.getElementById("toggle-archive-label");
+
+      if (list.archived) {
+        pill.textContent = "Archived";
+        pill.className = "px-gutter-md py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm";
+        toggleIcon.textContent = "unarchive";
+        toggleLabel.textContent = "Restore";
+      } else {
+        pill.textContent = "Active";
+        pill.className = "px-gutter-md py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm";
+        toggleIcon.textContent = "archive";
+        toggleLabel.textContent = "Archive";
+      }
+    }
+
+    function renderAll() {
+      renderFilterCounts();
+      renderTable();
+      renderInspector();
+    }
+
+    document.querySelectorAll(".list-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    document.getElementById("save-list-btn").addEventListener("click", () => {
+      const list = getSelectedList();
+      const newName = document.getElementById("edit-list-name").value.trim();
+      if (newName) list.name = newName;
+      list.description = document.getElementById("edit-list-description").value.trim();
+      renderAll();
+      const badge = document.getElementById("save-status-badge");
+      badge.hidden = false;
+      setTimeout(() => { badge.hidden = true; }, 2000);
+    });
+
+    document.getElementById("toggle-archive-btn").addEventListener("click", () => {
+      const list = getSelectedList();
+      list.archived = !list.archived;
+      renderAll();
+    });
+
+    const newModal = document.getElementById("new-list-modal");
+    const newInput = document.getElementById("new-list-name-input");
+    document.getElementById("open-new-list-btn").addEventListener("click", () => {
+      newModal.hidden = false;
+      newInput.value = "";
+      newInput.focus();
+    });
+    document.getElementById("close-new-list-btn").addEventListener("click", () => { newModal.hidden = true; });
+    document.getElementById("cancel-new-list-btn").addEventListener("click", () => { newModal.hidden = true; });
+    document.getElementById("new-list-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = newInput.value.trim();
+      if (!name) return;
+      const newId = "list-" + Date.now();
+      state.lists.push({ id: newId, name, description: "", count: 0, archived: false });
+      state.selectedId = newId;
+      state.filter = "active";
+      newModal.hidden = true;
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>
