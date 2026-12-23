@@ -92,6 +92,7 @@ RSpec.describe "Printable list worksheets", type: :request do
       get list_worksheet_path(list, format: :pdf), params: { creator: true, footer: true, answer_key: true }
       first, answers = pdf_text.split("\f")
       expect(first).to include("Coach Example", "Chess Club", "Instructor", "Club office", "Write down your move.", "1/2")
+      expect(first).to match(/Coach Example.*Instructor.*Chess Club.*Club office/)
       expect(answers).to include("Answer key", "Write down your move.", "2/2")
       expect(answers).not_to include("Coach Example")
       expect(response.body.b).to include("/Subtype /Image")

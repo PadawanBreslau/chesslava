@@ -34,9 +34,9 @@ function SheetPreview({ title, diagrams, options, branding }: { title: string; d
     <div className="max-h-[55vh] space-y-3 overflow-y-auto rounded-lg border border-studio-border bg-white p-3 sm:p-4">
       <header className="space-y-2 border-b border-studio-border pb-2">
         {options.creator && (
-          <div className="space-y-1 text-xs wrap-anywhere">
-            {branding.hasLogo && <img src="/settings/logo" alt="" className="max-h-12 max-w-24 object-contain" />}
-            {branding.details.map((detail, index) => <p key={index}>{detail}</p>)}
+          <div className="flex items-center gap-3 text-xs wrap-anywhere">
+            {branding.hasLogo && <img src="/settings/logo" alt="" className="h-10 w-10 object-contain" />}
+            <p>{branding.details.join(' · ')}</p>
           </div>
         )}
         <p className="font-bold wrap-anywhere">{title}</p>

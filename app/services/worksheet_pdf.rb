@@ -41,9 +41,11 @@ class WorksheetPdf
 
   def draw_creator
     logo = @creator[:logo]
-    @pdf.image StringIO.new(logo), fit: [ 64, 48 ] if logo
-    @creator[:details].each { |detail| @pdf.text detail, size: 10 }
-    @pdf.move_down 8 if logo || @creator[:details].any?
+    details = @creator[:details].join(" · ")
+    @pdf.image StringIO.new(logo), fit: [ 42, 42 ] if logo
+    @pdf.text_box details, at: [ logo ? 54 : 0, @pdf.cursor ], width: @pdf.bounds.width - (logo ? 54 : 0),
+                  height: 42, valign: :center, size: 10, overflow: :shrink_to_fit if details.present?
+    @pdf.move_down 48 if logo || details.present?
   end
 
   def draw_student_header
