@@ -1,6 +1,7 @@
 import { usePage } from '@inertiajs/react'
 
 import greek from '~/locales/el.json'
+import home from '~/locales/home.json'
 import languageNames from '~/locales/languages.json'
 import positions from '~/locales/positions.json'
 import settings from '~/locales/settings.json'
@@ -14,7 +15,7 @@ type Locale = keyof typeof languageNames
 type Values = Record<string, string | number>
 type LocalizedText = Record<Exclude<Locale, 'el'>, string>
 const defaultLocale = 'en'
-const messages = { ...studio, ...positions, ...settings, ...worksheet } satisfies Record<string, LocalizedText>
+const messages = { ...studio, ...positions, ...settings, ...worksheet, ...home } satisfies Record<string, LocalizedText>
 const taxonomy: Record<keyof typeof taxonomyMessages, Record<string, LocalizedText | undefined>> = taxonomyMessages
 const greekMessages: Record<keyof typeof messages, string> = greek.messages
 const greekTaxonomy: Record<keyof typeof taxonomyMessages, Record<string, string | undefined>> = greek.taxonomy

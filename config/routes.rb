@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   devise_for :accounts, skip: :registrations, controllers: { sessions: "frontend/sessions" }
   devise_for :administrators
 
-  root "inertia_example#index"
+  root "frontend/home#index"
   get "inertia-example", to: "inertia_example#index"
   get "positions", to: "frontend/positions#index", as: :account_root
   get "positions/:id", to: "frontend/positions#show"

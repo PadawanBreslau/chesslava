@@ -4,6 +4,10 @@ For local development, run `bin/rails db:prepare` to set up PostgreSQL and
 `bundle exec rspec` to run the catalog and authentication specs. For production,
 use the [Ubuntu VPS deployment guide](#deploy-to-an-ubuntu-2604-lts-vps) instead.
 
+The public homepage at `/` introduces the puzzle library, links to `/positions`,
+and includes an account login form. It defaults to Polish; its language switcher
+changes only the homepage language, without changing saved Studio preferences.
+
 Accounts and administrators sign in at `/accounts/sign_in` and
 `/administrators/sign_in`; both must be provisioned by a trusted operator because
 neither role has public registration. Both roles are locked for one hour after
