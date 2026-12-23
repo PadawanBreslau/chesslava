@@ -215,6 +215,22 @@ npm --version
 exit
 ```
 
+If `rbenv install` fails with `No space left on device` while writing to
+`/tmp`, run `df -h /tmp "$HOME"` to check both filesystems. `/tmp` can be a
+small `tmpfs` even when the disk has free space. If the filesystem containing
+`$HOME` has enough free space and allows execution, retry from `$HOME/app`
+as `chesslava` with a private temporary directory on that filesystem:
+
+```sh
+ruby_version=$(cat "$HOME/app/.ruby-version")
+ruby_build_tmp=$(mktemp -d "$HOME/ruby-build.XXXXXXXX") &&
+  TMPDIR="$ruby_build_tmp" rbenv install -s "${ruby_version#ruby-}"
+```
+
+Once the install succeeds, continue at the `export PATH` line above. You can
+remove the temporary directory after the build or keep it to inspect a failed
+build's logs.
+
 Use Node 24 LTS (or Node 22.13+). If Ubuntu's package is too old, install a
 current Node 24 LTS release from [nodejs.org](https://nodejs.org/en/download)
 and put its `bin` directory on the `chesslava` user's `PATH` when building
