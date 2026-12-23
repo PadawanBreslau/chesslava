@@ -1,7 +1,7 @@
 import { Head, Link, useForm } from '@inertiajs/react'
 
 import { PositionsLayout } from '~/components/PositionsLayout'
-import ExportWorksheetDialog from '~/components/lists/ExportWorksheetDialog'
+import ExportWorksheetDialog, { type WorksheetBranding } from '~/components/lists/ExportWorksheetDialog'
 import ListDialog from '~/components/lists/ListDialog'
 import ListSelector from '~/components/lists/ListSelector'
 import PositionCard, { positionGrid } from '~/components/position/PositionCard'
@@ -12,7 +12,7 @@ import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
 import type { PositionList } from '~/types/positionList'
 
-type ListPage = PositionPage & { list: PositionList; levels: string[]; subcategories: string[] }
+type ListPage = PositionPage & { list: PositionList; levels: string[]; subcategories: string[]; worksheetBranding: WorksheetBranding }
 
 function ArchiveButton({ list }: { list: PositionList }) {
   const form = useForm({})
@@ -43,7 +43,7 @@ function Tags({ label, names }: { label: string; names: string[] }) {
   )
 }
 
-function ListPositions({ list, positions, pagination, levels, subcategories }: ListPage) {
+function ListPositions({ list, positions, pagination, levels, subcategories, worksheetBranding }: ListPage) {
   const { setMembership, processing } = useListMembership(list.id)
   const { t, positionCount } = useTranslation()
   const libraryUrl = studioUrl('/positions', 1, list.id)
@@ -57,7 +57,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href={libraryUrl} className={secondaryButton}>＋ {t('uiAddMore')}</Link>
-          <ExportWorksheetDialog list={list} count={pagination.count} />
+          <ExportWorksheetDialog list={list} count={pagination.count} branding={worksheetBranding} />
         </div>
       </header>
       <main className="space-y-4 p-6">

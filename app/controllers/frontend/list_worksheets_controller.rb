@@ -20,7 +20,10 @@ module Frontend
     end
 
     def render_pdf
-      WorksheetPdf.new(title: @list.name, positions: @positions, options: worksheet_options).render
+      branding = WorksheetBranding.new(current_account)
+      WorksheetPdf.new(title: @list.name, positions: @positions, options: worksheet_options,
+                       creator: checked?(:creator) ? branding.creator : nil,
+                       footer: checked?(:footer) ? branding.footer : nil).render
     end
 
     def download(extension, data)

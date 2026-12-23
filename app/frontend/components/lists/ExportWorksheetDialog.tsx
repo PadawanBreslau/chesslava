@@ -12,25 +12,40 @@ type Diagram = Pick<Position, 'id' | 'fen' | 'solution'>
 type Preview = { status: 'loading' | 'error' } | { status: 'ready'; diagrams: Diagram[] }
 type Format = 'PDF' | 'JPG'
 
-const defaultOptions = { columns: 3, student_header: true, writing_lines: true, coordinates: false, answer_key: false }
+export type WorksheetBranding = { details: string[]; hasLogo: boolean; footer: string | null }
+
+const defaultOptions = { columns: 3, student_header: true, writing_lines: true, coordinates: false, creator: false, footer: false, answer_key: false }
 type Options = typeof defaultOptions
 const extras = {
   student_header: 'worksheetStudentHeader',
   writing_lines: 'worksheetWritingLines',
   coordinates: 'worksheetCoordinates',
+  creator: 'worksheetIncludeCreator',
+  footer: 'worksheetIncludeFooter',
   answer_key: 'worksheetIncludeAnswers',
 } as const
 const columns = ['grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4']
 const formats: Format[] = ['PDF', 'JPG']
 
-function SheetPreview({ title, diagrams, options }: { title: string; diagrams: Diagram[]; options: Options }) {
+function SheetPreview({ title, diagrams, options, branding }: { title: string; diagrams: Diagram[]; options: Options; branding: WorksheetBranding }) {
   const { t } = useTranslation()
 
   return (
     <div className="max-h-[55vh] space-y-3 overflow-y-auto rounded-lg border border-studio-border bg-white p-3 sm:p-4">
-      <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-studio-border pb-2">
+      <header className="space-y-2 border-b border-studio-border pb-2">
+        {options.creator && (
+          <div className="space-y-1 text-xs wrap-anywhere">
+            {branding.hasLogo && <img src="/settings/logo" alt="" className="max-h-12 max-w-24 object-contain" />}
+            {branding.details.map((detail, index) => <p key={index}>{detail}</p>)}
+          </div>
+        )}
         <p className="font-bold wrap-anywhere">{title}</p>
-        {options.student_header && <p className="text-xs">{t('worksheetName')}: ____________ {t('worksheetDate')}: ________</p>}
+        {options.student_header && (
+          <div className="flex gap-4 text-xs">
+            <p className="flex flex-1 gap-1">{t('worksheetName')}: <span className="flex-1 border-b border-studio-muted" /></p>
+            <p className="flex gap-1">{t('worksheetDate')}: <span className="w-12 border-b border-studio-muted" /></p>
+          </div>
+        )}
       </header>
       <ol className={`grid gap-2 ${columns[options.columns - 1]}`}>
         {diagrams.map(({ id, fen }, index) => (
@@ -45,8 +60,9 @@ function SheetPreview({ title, diagrams, options }: { title: string; diagrams: D
           </li>
         ))}
       </ol>
+      {options.footer && branding.footer && <footer className="border-t border-studio-border pt-2 text-xs wrap-anywhere">{branding.footer}</footer>}
       {options.answer_key && (
-        <section className="space-y-1 border-t border-studio-border pt-2">
+        <section className="space-y-1 border-t-4 border-double border-studio-border pt-3">
           <h3 className="text-sm font-bold">{t('worksheetAnswerKey')}</h3>
           <ol className="list-decimal space-y-1 ps-5 text-xs wrap-anywhere">
             {diagrams.map(({ id, solution }) => <li key={id}>{solution?.trim() || t('worksheetNoSolution')}</li>)}
@@ -57,7 +73,7 @@ function SheetPreview({ title, diagrams, options }: { title: string; diagrams: D
   )
 }
 
-export default function ExportWorksheetDialog({ list, count }: { list: PositionList; count: number }) {
+export default function ExportWorksheetDialog({ list, count, branding }: { list: PositionList; count: number; branding: WorksheetBranding }) {
   const { t, positionCount } = useTranslation()
   const dialog = useRef<HTMLDialogElement>(null)
   const pendingRequest = useRef<AbortController | null>(null)
@@ -189,7 +205,7 @@ export default function ExportWorksheetDialog({ list, count }: { list: PositionL
               </div>
             )}
             {preview.status === 'ready' && (preview.diagrams.length > 0
-              ? <SheetPreview title={list.name} diagrams={preview.diagrams} options={options} />
+              ? <SheetPreview title={list.name} diagrams={preview.diagrams} options={options} branding={branding} />
               : <p>{t('uiEmptyList')}</p>)}
           </section>
         </div>

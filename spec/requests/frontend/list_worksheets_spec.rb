@@ -69,11 +69,32 @@ RSpec.describe "Printable list worksheets", type: :request do
         columns: 1, student_header: false, writing_lines: false, coordinates: true, answer_key: true
       }
 
-      first, second = pdf_text.split("\f")
+      first, second, answers = pdf_text.split("\f")
       expect(first).to include("1. White to move")
       expect(first).not_to include("Name:", "Move:", "2. Black to move")
       expect(first).to match(/a\s+b\s+c\s+d\s+e\s+f\s+g\s+h/)
-      expect(second).to include("2. Black to move", "Answer key", "1. #{position.solution}", "2. No solution available")
+      expect(second).to include("2. Black to move", "2/3")
+      expect(second).not_to include("Answer key", position.solution)
+      expect(answers).to include("Answer key", "1. #{position.solution}", "2. No solution available", "3/3")
+    end
+
+    it "includes the signed-in account's creator fields, logo, and repeated footer only when selected" do
+      account.update!(creator_name: "Coach Example", creator_club: "Chess Club", creator_role: "Instructor",
+                      creator_contact: "Club office", printable_footer_note: "Write down your move.")
+      svg = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>'
+      account.logo.attach(io: StringIO.new(svg), filename: "logo.svg", content_type: "image/svg+xml")
+      list.positions << position
+
+      get list_worksheet_path(list, format: :pdf)
+      expect(pdf_text).not_to include("Coach Example", "Write down your move.")
+      expect(response.body.b).not_to include("/Subtype /Image")
+
+      get list_worksheet_path(list, format: :pdf), params: { creator: true, footer: true, answer_key: true }
+      first, answers = pdf_text.split("\f")
+      expect(first).to include("Coach Example", "Chess Club", "Instructor", "Club office", "Write down your move.", "1/2")
+      expect(answers).to include("Answer key", "Write down your move.", "2/2")
+      expect(answers).not_to include("Coach Example")
+      expect(response.body.b).to include("/Subtype /Image")
     end
 
     it "prints localized labels and Unicode list names" do
