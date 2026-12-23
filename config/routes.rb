@@ -53,4 +53,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  match "*unmatched", to: ->(env) { Frontend::ErrorPages.new(Rails.public_path).not_found(env) }, via: :all, format: false
 end
