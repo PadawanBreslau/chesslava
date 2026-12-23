@@ -36,25 +36,25 @@ class WorksheetPdf
       @pdf.move_down 6
       draw_student_header
     end
-
-    def draw_creator
-      logo = @creator[:logo]
-      @pdf.image StringIO.new(logo), fit: [ 64, 48 ] if logo
-      @creator[:details].each { |detail| @pdf.text detail, size: 10 }
-      @pdf.move_down 8 if logo || @creator[:details].any?
-    end
-
-    def draw_student_header
-      width = @pdf.bounds.width
-      top = @pdf.cursor
-      { worksheetName: [ 0, width - 122 ], worksheetDate: [ width - 104, width ] }.each do |key, (left, right)|
-        text = "#{label(key.to_s)}:"
-        @pdf.text_box text, at: [ left, top ], width: right - left, height: 15, size: 10
-        @pdf.stroke_horizontal_line left + @pdf.width_of(text, size: 10) + 6, right, at: top - 12
-      end
-      @pdf.move_down 16
-    end
     @pdf.move_down GAP
+  end
+
+  def draw_creator
+    logo = @creator[:logo]
+    @pdf.image StringIO.new(logo), fit: [ 64, 48 ] if logo
+    @creator[:details].each { |detail| @pdf.text detail, size: 10 }
+    @pdf.move_down 8 if logo || @creator[:details].any?
+  end
+
+  def draw_student_header
+    width = @pdf.bounds.width
+    top = @pdf.cursor
+    { worksheetName: [ 0, width - 122 ], worksheetDate: [ width - 104, width ] }.each do |key, (left, right)|
+      text = "#{label(key.to_s)}:"
+      @pdf.text_box text, at: [ left, top ], width: right - left, height: 15, size: 10
+      @pdf.stroke_horizontal_line left + @pdf.width_of(text, size: 10) + 6, right, at: top - 12
+    end
+    @pdf.move_down 16
   end
 
   def draw_row(positions, row)
@@ -95,15 +95,15 @@ class WorksheetPdf
     @positions.each_with_index do |position, index|
       @pdf.text "#{index + 1}. #{position.solution.presence || label('worksheetNoSolution')}", size: 9
     end
+  end
 
-    def draw_footer
-      width = @pdf.bounds.width
-      note_height = @footer ? 78 : 0
-      @pdf.repeat(:all) do
-        @pdf.stroke_horizontal_line 0, width, at: -8
-        @pdf.text_box @footer, at: [ 0, -14 ], width: width, height: note_height, size: 9, overflow: :shrink_to_fit if @footer
-      end
-      @pdf.number_pages "<page>/<total>", at: [ 0, -14 - note_height ], width: width, align: :right, size: 9
+  def draw_footer
+    width = @pdf.bounds.width
+    note_height = @footer ? 78 : 0
+    @pdf.repeat(:all) do
+      @pdf.stroke_horizontal_line 0, width, at: -8
+      @pdf.text_box @footer, at: [ 0, -14 ], width: width, height: note_height, size: 9, overflow: :shrink_to_fit if @footer
     end
+    @pdf.number_pages "<page>/<total>", at: [ 0, -14 - note_height ], width: width, align: :right, size: 9
   end
 end

@@ -51,25 +51,25 @@ RSpec.describe "Exporting a printable worksheet", type: :system do
       click_button "Cancel"
     end
 
-    it "previews creator and footer settings when selected" do
-      account.update!(creator_name: "Coach Example", printable_footer_note: "Write down your move.")
-      list.positions << create(:position)
-      visit list_path(list)
-      click_button "Export printable"
-
-      within "dialog[open]" do
-        expect(page).to have_link("Export PDF")
-        expect(page).to have_no_text("Coach Example")
-        expect(page).to have_no_text("Write down your move.")
-        check "Include creator details and logo"
-        check "Include saved footer note"
-        expect(page).to have_text("Coach Example")
-        expect(page).to have_text("Write down your move.")
-        expect(find_link("Export PDF")[:href]).to include("creator=true", "footer=true")
-      end
-    end
-
     expect(page).to have_no_css("dialog[open]")
+  end
+
+  it "previews creator and footer settings when selected" do
+    account.update!(creator_name: "Coach Example", printable_footer_note: "Write down your move.")
+    list.positions << create(:position)
+    visit list_path(list)
+    click_button "Export printable"
+
+    within "dialog[open]" do
+      expect(page).to have_link("Export PDF")
+      expect(page).to have_no_text("Coach Example")
+      expect(page).to have_no_text("Write down your move.")
+      check "Include creator details and logo"
+      check "Include saved footer note"
+      expect(page).to have_text("Coach Example")
+      expect(page).to have_text("Write down your move.")
+      expect(find_link("Export PDF")[:href]).to include("creator=true", "footer=true")
+    end
   end
 
   it "disables printable export for an empty list" do
