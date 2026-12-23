@@ -49,6 +49,12 @@ REDIS_URL=redis://localhost:6379/0 bundle exec sidekiq -C config/sidekiq.yml
 Set `REDIS_URL` in the environment instead when it is already configured.
 Sidekiq processes only the `position_imports` queue; existing Rails jobs are unaffected.
 
+List available Rails Rake tasks with `bin/rails --tasks` (or
+`bin/rake --tasks`). Run a task with `bin/rails TASK_NAME`; for example,
+`bin/rails runner 'LevelCatalog.call'` updates rating levels and
+`bin/rails positions:download STEPS=5` queues five import pages. Pass environment
+variables before the command when needed, such as `RAILS_ENV=test bin/rails db:test:prepare`.
+
 Run `bin/rails positions:download` to queue the import. Each job downloads up to
 100 rows and queues the next page, with up to 10 retries per job. Use
 `bin/rails positions:download STEPS=5` to limit the run to five page jobs (`STEP`
