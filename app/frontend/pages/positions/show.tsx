@@ -8,6 +8,7 @@ import PositionBoard from '~/components/position/PositionBoard'
 import PositionMetadata from '~/components/position/PositionMetadata'
 import SolutionControls from '~/components/position/SolutionControls'
 import { useSolution } from '~/hooks/useSolution'
+import { usePlaybackKeys } from '~/hooks/usePlaybackKeys'
 import { useListMembership } from '~/hooks/useListMembership'
 import type { StudioPreferences } from '~/lib/boardThemes'
 import { sideToMove } from '~/lib/fen'
@@ -17,13 +18,22 @@ import { addedButton, primaryButton, secondaryButton, studioUrl } from '~/lib/st
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
-export default function Show({ position, targetListId, memberIds }: { position: Position } & MembershipProps) {
+type Props = { position: Position } & MembershipProps
+
+export default function Show(props: Props) {
+  return <PositionView key={props.position.id} {...props} />
+}
+
+function PositionView({ position, targetListId, memberIds }: Props) {
   const { t, locale } = useTranslation()
   const solution = useSolution(position.fen, position.solution)
   const { signedIn, lists, studioPreferences } = usePage<{ signedIn: boolean; lists: ListSummary[] } & StudioPreferences>().props
   const { setMembership, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(targetListId)
   const added = memberIds.includes(position.id)
   const targetSelection = lists.length ? targetListId ?? '' : undefined
+  const [, turn, , , , fullmove] = position.fen.split(' ')
+  const initialPly = turn === 'b' ? 1 : 0
+  usePlaybackKeys(solution.previous, solution.next, solution.hasSolution && !pending)
 
   return (
     <PositionsLayout targetListId={targetSelection}>
@@ -67,15 +77,24 @@ export default function Show({ position, targetListId, memberIds }: { position: 
               <section className="flex flex-col gap-3 rounded-xl border border-studio-border bg-white p-5">
                 <h2 className="text-base font-semibold">{t('positionMoves')}</h2>
                 <ol className="flex flex-wrap gap-2 rounded-lg border border-studio-border bg-studio-panel p-3 font-mono text-sm">
-                  {solution.moves.map((move, index) => (
-                    <li
-                      key={`${index}-${move}`}
-                      aria-current={index + 1 === solution.step ? 'step' : undefined}
-                      className={`rounded px-1.5 py-0.5 ${index + 1 === solution.step ? 'bg-studio-primary font-semibold text-white' : ''}`}
-                    >
-                      {studioPreferences?.notation === 'figurine' ? figurineMove(move) : localizedMove(move, locale)}
-                    </li>
-                  ))}
+                  {solution.moves.map((move, index) => {
+                    const ply = initialPly + index
+                    const number = Number(fullmove) + Math.floor(ply / 2)
+                    const prefix = ply % 2 === 0 ? `${number}. ` : index === 0 ? `${number}... ` : ''
+                    const active = index + 1 === solution.step
+                    return (
+                      <li key={`${index}-${move}`}>
+                        <button
+                          type="button"
+                          aria-current={active ? 'step' : undefined}
+                          className={`rounded px-1.5 py-0.5 ${active ? 'bg-studio-primary font-semibold text-white' : 'hover:bg-studio-accent'}`}
+                          onClick={() => solution.goTo(index + 1)}
+                        >
+                          {prefix}{studioPreferences?.notation === 'figurine' ? figurineMove(move) : localizedMove(move, locale)}
+                        </button>
+                      </li>
+                    )
+                  })}
                 </ol>
               </section>
             )}

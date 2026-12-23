@@ -16,6 +16,8 @@ export function useSolution(fen: string, solution: string | null) {
     moves: moves.slice(0, lastStep),
     hasSolution: lastStep > 0,
     lastStep,
+    uciMoves: frames.slice(1, step + 1).map((frame) => frame.uciMove).join(' '),
+    goTo: (index: number) => setStep(Math.max(0, Math.min(index, lastStep))),
     start: () => setStep(0),
     previous: () => setStep((current) => Math.max(Math.min(current, lastStep) - 1, 0)),
     next: () => setStep((current) => Math.min(current + 1, lastStep)),
