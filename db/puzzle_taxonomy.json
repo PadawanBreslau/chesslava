@@ -15,7 +15,7 @@
     "subcategories": [
       "king-and-pawn", "rook-endgames", "pawn-breakthroughs", "bishop-endgame",
       "knight-endgame", "queen-endgame", "queen-and-rook", "promotion",
-      "underpromotion", "zugzwang"
+      "underpromotion", "zugzwang", "endgame-tactics"
     ]
   },
   {

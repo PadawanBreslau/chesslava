@@ -24,6 +24,14 @@ slug, or `category-slug/subcategory-slug` for subcategories. Untranslated
 entries use their stored names. Translation does not change catalog IDs,
 API responses, or user-entered content.
 
+After setting up the database, run `bin/rails runner 'PuzzleTaxonomyImporter.call'`
+to import the six categories and their themes from `db/puzzle_taxonomy.json`.
+The import adds missing categories by slug and missing subcategories by parent
+and slug. It leaves existing records and position assignments untouched, so it
+can be run again safely. It does not import or tag positions. The themes are
+based on [Lichess puzzle themes](https://github.com/lichess-org/lila/blob/master/translation/source/puzzleTheme.xml);
+game-source filters and the mixed selection are not position themes.
+
 Signed-in accounts can create worksheet lists from **My lists**. Choose a target
 list in the puzzle library to add individual positions or a selection, or use
 **Add to list** on a position page. With **No target list** selected, adding a

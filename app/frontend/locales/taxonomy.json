@@ -41,6 +41,7 @@
     "endgames/promotion": { "en": "Promotion", "pl": "Promocja", "es": "Promoción", "de": "Umwandlung", "fr": "Promotion" },
     "endgames/underpromotion": { "en": "Underpromotion", "pl": "Promocja na inną figurę niż hetman", "es": "Subpromoción", "de": "Unterverwandlung", "fr": "Sous-promotion" },
     "endgames/zugzwang": { "en": "Zugzwang", "pl": "Zugzwang", "es": "Zugzwang", "de": "Zugzwang", "fr": "Zugzwang" },
+    "endgames/endgame-tactics": { "en": "Endgame tactics", "pl": "Taktyka w końcówce", "es": "Táctica en el final", "de": "Endspieltaktik", "fr": "Tactique en finale" },
     "opening/development": { "en": "Development", "pl": "Rozwój figur", "es": "Desarrollo", "de": "Entwicklung", "fr": "Développement" },
     "opening/king-safety": { "en": "King safety", "pl": "Bezpieczeństwo króla", "es": "Seguridad del rey", "de": "Königssicherheit", "fr": "Sécurité du roi" },
     "opening/central-control": { "en": "Central control", "pl": "Kontrola centrum", "es": "Control del centro", "de": "Zentrumskontrolle", "fr": "Contrôle du centre" },
