@@ -10,6 +10,7 @@ import MoveNotation from '~/components/position/MoveNotation'
 import PositionBoard from '~/components/position/PositionBoard'
 import PositionMetadata from '~/components/position/PositionMetadata'
 import SolutionControls from '~/components/position/SolutionControls'
+import TurnIndicator from '~/components/position/TurnIndicator'
 import { useSolution } from '~/hooks/useSolution'
 import { usePlaybackKeys } from '~/hooks/usePlaybackKeys'
 import { useListMembership } from '~/hooks/useListMembership'
@@ -44,9 +45,7 @@ function PositionView({ position, engines, targetListId, memberIds }: Props) {
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
         <div className="flex items-center gap-3">
           <h1 className="font-mono text-lg font-bold tabular-nums">#{position.ordinal_number}</h1>
-          <span className="rounded-full bg-studio-accent px-3 py-1 text-xs font-medium text-studio-muted">
-            {t(sideToMove(playback.fen) === 'White' ? 'positionWhiteToMove' : 'positionBlackToMove')}
-          </span>
+          <TurnIndicator side={sideToMove(playback.fen)} />
         </div>
         {targetSelection !== undefined ? (
           <div className="flex min-w-0 flex-wrap items-center gap-2">

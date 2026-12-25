@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import MoveHighlight from '~/components/position/MoveHighlight'
 import SolutionControls from '~/components/position/SolutionControls'
+import TurnIndicator from '~/components/position/TurnIndicator'
 import { useSolution } from '~/hooks/useSolution'
 import { sideToMove } from '~/lib/fen'
 import { useTranslation } from '~/lib/i18n'
@@ -28,7 +29,7 @@ export default function PositionCard({ position, targetListId, children }: {
       >
         <div className="flex flex-wrap items-center justify-between gap-1">
           <h2 className="text-sm font-semibold tabular-nums">{t('positionTitle', { number: position.ordinal_number })}</h2>
-          <span className="rounded-full bg-studio-accent px-2 py-0.5 text-xs text-studio-muted">{t(sideToMove(solution.fen) === 'White' ? 'positionWhiteToMove' : 'positionBlackToMove')}</span>
+          <TurnIndicator side={sideToMove(solution.fen)} compact />
         </div>
         <g-chess-board
           aria-hidden="true"
