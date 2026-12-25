@@ -59,7 +59,7 @@ function PositionView({ position, engines, targetListId, memberIds }: Props) {
             {targetListId ? (
               <>
                 <Link href={`/lists/${listSlug(lists, targetListId)}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>
-                <button type="button" className={added ? addedButton : primaryButton} disabled={processing} onClick={() => setMembership(position.id, !added, position.ordinal_number)}>
+                <button type="button" className={added ? addedButton : primaryButton} disabled={processing} onClick={() => setMembership(position.ordinal_number, !added)}>
                   {t(added ? 'positionLibraryRemoveFromList' : 'positionLibraryAddToList')}
                 </button>
               </>

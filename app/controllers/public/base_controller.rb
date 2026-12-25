@@ -13,7 +13,7 @@ module Public
     end
 
     def find_taxonomy(scope, identifier)
-      return scope.find(identifier) if identifier.to_s.match?(PositionFinder::UUID_FORMAT)
+      return scope.find_by(slug: identifier) || scope.find(identifier) if identifier.to_s.match?(PositionFinder::UUID_FORMAT)
 
       scope.find_by!(slug: identifier)
     end

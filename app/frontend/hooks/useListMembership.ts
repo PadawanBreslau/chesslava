@@ -7,13 +7,13 @@ import type { ListSummary } from '~/types/positionList'
 export function useListMembership(listId: string | null) {
   const form = useForm({ position_ids: [] as string[] })
   const { noConfirmationNeeded, lists } = usePage<{ noConfirmationNeeded: boolean; lists: ListSummary[] }>().props
-  const [pending, setPending] = useState<{ positionId: string; number: number; listId: string; name: string } | null>(null)
+  const [pending, setPending] = useState<{ number: number; listId: string; name: string } | null>(null)
 
-  function setMembership(positionId: string, add: boolean, number: number) {
+  function setMembership(number: number, add: boolean) {
     if (!listId || form.processing) return
     const list = lists.find((item) => item.id === listId)
     if (!add && !noConfirmationNeeded && list) {
-      setPending({ positionId, number, listId, name: list.name })
+      setPending({ number, listId, name: list.name })
       return
     }
     if (!add && !noConfirmationNeeded) return

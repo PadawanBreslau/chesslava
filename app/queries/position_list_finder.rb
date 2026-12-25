@@ -1,9 +1,7 @@
 class PositionListFinder
   def self.call(scope, identifier)
-    if identifier.to_s.match?(PositionFinder::UUID_FORMAT)
-      scope.find(identifier)
-    else
-      scope.find_by!(slug: identifier.to_s)
-    end
+    return scope.find_by!(slug: identifier.to_s) unless identifier.to_s.match?(PositionFinder::UUID_FORMAT)
+
+    scope.find_by(slug: identifier.to_s) || scope.find(identifier)
   end
 end

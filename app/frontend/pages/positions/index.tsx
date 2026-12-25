@@ -82,7 +82,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
                         type="button"
                         aria-label={t(added ? 'positionLibraryRemovePositionFromList' : 'positionLibraryAddPositionToList', { number })}
                         disabled={processing}
-                        onClick={() => setMembership(position.id, !added, number)}
+                        onClick={() => setMembership(number, !added)}
                         className={added ? addedButton : secondaryButton}
                       >
                         {added ? '✓' : '＋'} {t(added ? 'positionLibraryAdded' : 'positionLibraryAdd')}

@@ -39,4 +39,23 @@ RSpec.describe "Readable studio URLs", type: :request do
     expect(list.reload.positions).to be_empty
     expect(response).to redirect_to(list_path(list))
   end
+
+  it "resolves UUID-shaped list slugs before trying an id" do
+    named_uuid = "11111111-1111-1111-1111-111111111111"
+    special = create(:position_list, account: account, name: named_uuid)
+
+    get list_path(special), headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body.fetch("props").fetch("list").fetch("id")).to eq(special.id)
+  end
+
+  it "uses a negative position number when a position has one" do
+    negative = create(:position, ordinal_number: -5)
+
+    get "/positions/#{negative.to_param}", headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body.fetch("props").fetch("position").fetch("id")).to eq(negative.id)
+  end
 end

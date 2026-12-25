@@ -1,6 +1,6 @@
 class PositionFinder
   UUID_FORMAT = /\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/
-  NUMBER_FORMAT = /\A\d+\z/
+  NUMBER_FORMAT = /\A-?\d+\z/
 
   def self.call(identifier)
     case identifier.to_s

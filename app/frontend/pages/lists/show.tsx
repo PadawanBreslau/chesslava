@@ -87,7 +87,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
                   aria-label={t('uiRemovePosition', { number: position.ordinal_number })}
                   className={secondaryButton}
                   disabled={processing}
-                  onClick={() => setMembership(position.id, false, position.ordinal_number)}
+                  onClick={() => setMembership(position.ordinal_number, false)}
                 >
                   {t('uiRemove')}
                 </button>
