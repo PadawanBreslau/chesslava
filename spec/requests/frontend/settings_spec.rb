@@ -38,11 +38,19 @@ RSpec.describe "Studio settings", type: :request do
     end
 
     it "persists changes submitted through the settings form" do
-      patch settings_path, params: { settings: { creator_name: "Saved coach", board_theme: "walnut" } },
+      patch settings_path, params: { settings: { creator_name: "Saved coach", board_theme: "walnut", position_grid_columns: 2 } },
         headers: inertia_headers
 
       expect(response).to redirect_to(settings_path)
-      expect(account.reload).to have_attributes(creator_name: "Saved coach", board_theme: "walnut")
+      expect(account.reload).to have_attributes(creator_name: "Saved coach", board_theme: "walnut", position_grid_columns: 2)
+    end
+
+    it "rejects position grid columns outside the supported range" do
+      patch settings_path, params: { settings: { position_grid_columns: 1 } }, headers: inertia_headers
+      follow_redirect!(headers: inertia_headers)
+
+      expect(props.fetch("errors")).to have_key("position_grid_columns")
+      expect(account.reload.position_grid_columns).to eq(4)
     end
 
     it "allows an account to turn removal confirmations back on" do

@@ -12,7 +12,7 @@ RSpec.describe "All Positions move playback", type: :system do
     visit account_root_path
 
     within find("main li", text: "Position ##{position.ordinal_number}") do
-      find('button[aria-label="Next move"]').click
+      find('button[aria-label="e4"]').click
       expect(page).to have_css('g-chess-board [slot="e2"]')
       expect(page).to have_css('g-chess-board [slot="e4"]')
     end

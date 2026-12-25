@@ -1,7 +1,7 @@
 class Account < ApplicationRecord
   SETTINGS_FIELDS = %w[
     creator_name creator_club creator_role creator_contact printable_footer_note
-    preferred_language notation board_theme no_confirmation_needed
+    preferred_language notation board_theme position_grid_columns no_confirmation_needed
   ].freeze
   LOGO_TYPES = %w[image/png image/jpeg image/svg+xml].freeze
 
@@ -15,6 +15,7 @@ class Account < ApplicationRecord
   validates :preferred_language, inclusion: { in: StudioLocale::LANGUAGES }
   validates :notation, inclusion: { in: %w[letters figurine] }
   validates :board_theme, inclusion: { in: %w[terracotta tournament-green slate-blue walnut] }
+  validates :position_grid_columns, inclusion: { in: 2..8 }
   validates :no_confirmation_needed, inclusion: { in: [ true, false ] }
   validate :validate_logo_upload
 

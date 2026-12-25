@@ -11,7 +11,7 @@ export type BoardTheme = keyof typeof boardThemes
 export type Notation = 'letters' | 'figurine'
 
 export type StudioPreferences = {
-  studioPreferences: { board_theme: BoardTheme; notation: Notation } | null
+  studioPreferences: { board_theme: BoardTheme; notation: Notation; position_grid_columns: number } | null
 }
 
 export function boardThemeStyle(theme: BoardTheme = 'terracotta') {

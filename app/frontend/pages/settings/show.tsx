@@ -20,6 +20,7 @@ type Settings = Record<typeof creatorFields[number]['field'] | 'printable_footer
   preferred_language: string
   notation: Notation
   board_theme: BoardTheme
+  position_grid_columns: number
   no_confirmation_needed: boolean
 }
 
@@ -118,6 +119,14 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
             </Panel>
             <Panel title={t('settingsBoardTitle')} icon="▦" description={t('settingsBoardDescription')}>
               <BoardThemeField value={form.data.board_theme} onChange={(theme) => form.setData('board_theme', theme)} />
+            </Panel>
+            <Panel title={t('settingsGridTitle')} icon="▦" description={t('settingsGridDescription')}>
+              <label className="block max-w-xs space-y-1 text-xs font-medium">
+                <span>{t('settingsGridColumns')}</span>
+                <select className={controlClass} value={form.data.position_grid_columns} onChange={(event) => form.setData('position_grid_columns', Number(event.target.value))}>
+                  {[2, 3, 4, 5, 6, 7, 8].map((columns) => <option key={columns} value={columns}>{columns}</option>)}
+                </select>
+              </label>
             </Panel>
             <Panel title={t('settingsListTitle')} icon="≡" description={t('settingsListDescription')}>
               <label className="flex items-center gap-2 text-sm font-medium">
