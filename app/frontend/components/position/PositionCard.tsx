@@ -60,7 +60,17 @@ export default function PositionCard({ position, targetListId, children }: {
       </Link>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
         <SolutionControls solution={solution} compact />
-        {firstMove && <span className="font-mono text-sm text-studio-muted">{firstMove}</span>}
+        {firstMove && (
+          <button
+            type="button"
+            aria-label={firstMove}
+            title={firstMove}
+            onClick={() => solution.goTo(1)}
+            className="rounded px-1.5 py-0.5 font-mono text-sm text-studio-muted hover:bg-studio-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-primary"
+          >
+            {firstMove}
+          </button>
+        )}
         {children}
       </div>
     </li>
