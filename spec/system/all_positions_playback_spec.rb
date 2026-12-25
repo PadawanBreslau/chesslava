@@ -13,6 +13,7 @@ RSpec.describe "All Positions move playback", type: :system do
 
     within find("main li", text: "Position ##{position.ordinal_number}") do
       find('button[aria-label="Next move"]').click
+      expect(page).to have_text("First move: e4")
       expect(page).to have_css('g-chess-board [slot="e2"]')
       expect(page).to have_css('g-chess-board [slot="e4"]')
     end

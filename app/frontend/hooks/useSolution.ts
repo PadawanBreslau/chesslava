@@ -14,6 +14,7 @@ export function useSolution(fen: string, solution: string | null) {
     ...frames[step],
     step,
     moves: moves.slice(0, lastStep),
+    firstMove: frames[1]?.san,
     hasSolution: lastStep > 0,
     lastStep,
     uciMoves: frames.slice(1, step + 1).map((frame) => frame.uciMove).join(' '),

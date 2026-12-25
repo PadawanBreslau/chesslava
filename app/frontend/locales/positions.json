@@ -29,6 +29,7 @@
   "positionLibraryRetryFilters": {"en": "Retry", "pl": "Spróbuj ponownie", "es": "Reintentar", "de": "Erneut versuchen", "fr": "Réessayer"},
   "positionLibraryLoadingFilters": {"en": "Loading filters…", "pl": "Wczytywanie filtrów…", "es": "Cargando filtros…", "de": "Filter werden geladen…", "fr": "Chargement des filtres…"},
   "positionTitle": {"en": "Position #{number}", "pl": "Pozycja nr {number}", "es": "Posición n.º {number}", "de": "Stellung Nr. {number}", "fr": "Position nº {number}"},
+  "positionFirstMove": {"en": "First move: {move}", "pl": "Pierwszy ruch: {move}", "es": "Primer movimiento: {move}", "de": "Erster Zug: {move}", "fr": "Premier coup : {move}"},
   "positionWhiteToMove": {"en": "White to move", "pl": "Ruch białych", "es": "Juegan las blancas", "de": "Weiß am Zug", "fr": "Aux blancs de jouer"},
   "positionBlackToMove": {"en": "Black to move", "pl": "Ruch czarnych", "es": "Juegan las negras", "de": "Schwarz am Zug", "fr": "Aux noirs de jouer"},
   "positionCreateList": {"en": "Create a list to save this position.", "pl": "Utwórz listę, aby zapisać tę pozycję.", "es": "Crea una lista para guardar esta posición.", "de": "Erstelle eine Liste, um diese Stellung zu speichern.", "fr": "Créez une liste pour enregistrer cette position."},

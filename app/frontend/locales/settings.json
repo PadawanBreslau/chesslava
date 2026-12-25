@@ -209,6 +209,9 @@
     "de": "Live-Vorschau",
     "fr": "Aperçu en direct"
   },
+  "settingsGridTitle": {"en": "Position grid", "pl": "Siatka pozycji", "es": "Cuadrícula de posiciones", "de": "Stellungsraster", "fr": "Grille des positions"},
+  "settingsGridDescription": {"en": "Choose how many columns to show in position grids.", "pl": "Wybierz liczbę kolumn w siatkach pozycji.", "es": "Elige cuántas columnas mostrar en las cuadrículas de posiciones.", "de": "Wähle die Anzahl der Spalten in Stellungsrastern.", "fr": "Choisissez le nombre de colonnes dans les grilles de positions."},
+  "settingsGridColumns": {"en": "Columns", "pl": "Kolumny", "es": "Columnas", "de": "Spalten", "fr": "Colonnes"},
   "settingsThemeTerracotta": {
     "en": "Terracotta Classic",
     "pl": "Klasyczna terakota",

@@ -5,7 +5,7 @@ import { PositionsLayout } from '~/components/PositionsLayout'
 import ConfirmationDialog from '~/components/ConfirmationDialog'
 import AddToLists from '~/components/lists/AddToLists'
 import ListSelector from '~/components/lists/ListSelector'
-import PositionCard, { positionGrid } from '~/components/position/PositionCard'
+import PositionCard, { positionGrid, type PositionGridColumns } from '~/components/position/PositionCard'
 import { ActivePositionFilters, PositionFilters } from '~/components/position/PositionFilters'
 import PositionPagination from '~/components/position/PositionPagination'
 import { useListMembership } from '~/hooks/useListMembership'
@@ -62,7 +62,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
           </div>
         )}
         {positions.length > 0 ? (
-          <ul className={positionGrid}>
+          <ul className={positionGrid((studioPreferences?.position_grid_columns ?? 4) as PositionGridColumns)}>
             {positions.map((position) => {
               const added = memberIds.includes(position.id)
               const number = position.ordinal_number
@@ -110,7 +110,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
 
 export default function Index(props: Props) {
   const { t } = useTranslation()
-  const { lists } = usePage<{ lists: ListSummary[] }>().props
+  const { lists, studioPreferences } = usePage<{ lists: ListSummary[]; studioPreferences: { position_grid_columns?: number } | null }>().props
   const targetSelection = lists.length ? props.targetListId ?? '' : undefined
   const { catalog, failed, retry } = usePositionCatalog()
 

@@ -6,9 +6,10 @@ import ConfirmationDialog from '~/components/ConfirmationDialog'
 import ExportWorksheetDialog, { type WorksheetBranding } from '~/components/lists/ExportWorksheetDialog'
 import ListDialog from '~/components/lists/ListDialog'
 import ListSelector from '~/components/lists/ListSelector'
-import PositionCard, { positionGrid } from '~/components/position/PositionCard'
+import PositionCard, { positionGrid, type PositionGridColumns } from '~/components/position/PositionCard'
 import PositionPagination from '~/components/position/PositionPagination'
 import { useListMembership } from '~/hooks/useListMembership'
+import { usePage } from '@inertiajs/react'
 import { useTranslation } from '~/lib/i18n'
 import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
@@ -48,6 +49,7 @@ function Tags({ label, names }: { label: string; names: string[] }) {
 function ListPositions({ list, positions, pagination, levels, subcategories }: ListPage) {
   const { setMembership, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(list.id)
   const { t, positionCount } = useTranslation()
+  const { studioPreferences } = usePage<{ studioPreferences: { position_grid_columns?: number } | null }>().props
   const libraryUrl = studioUrl('/positions', 1, list.id)
 
   return (
@@ -78,7 +80,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
           </div>
         </section>
         {positions.length > 0 ? (
-          <ul className={positionGrid}>
+          <ul className={positionGrid((studioPreferences?.position_grid_columns ?? 4) as PositionGridColumns)}>
             {positions.map((position) => (
               <PositionCard key={position.id} position={position} targetListId={list.id}>
                 <button
