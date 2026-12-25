@@ -58,7 +58,7 @@ export default function PositionVoting({ position, userVote, signedIn }: {
           <div role="group" aria-label={t('positionYourRating')} className="flex gap-1">
             {[1, 2, 3, 4, 5].map((stars) => (
               <button key={stars} type="button" disabled={processing} onClick={() => void rate(stars)}
-                aria-label={t('positionRateStars', { count: stars })} aria-pressed={mine?.stars === stars}
+                aria-label={t(stars === 1 ? 'positionRateOneStar' : 'positionRateStars', { count: stars })} aria-pressed={mine?.stars === stars}
                 className={`rounded px-1 text-2xl hover:text-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-primary disabled:opacity-50 ${stars <= (mine?.stars ?? 0) ? 'text-amber-500' : 'text-studio-muted'}`}>
                 <span aria-hidden="true">★</span>
               </button>

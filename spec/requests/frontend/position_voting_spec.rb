@@ -5,7 +5,7 @@ RSpec.describe "Frontend position voting", type: :request do
 
   let(:position) { create(:position) }
   let(:account) { create(:account) }
-  let(:headers) { { "Accept" => "text/html", "X-Inertia" => "true" } }
+  let(:headers) { { "Accept" => "text/html", "X-Inertia" => "true", "X-Inertia-Version" => ViteRuby.digest } }
 
   it "does not identify another account's vote to a guest" do
     create(:position_vote, position: position, account: account, stars: 4)

@@ -17,9 +17,9 @@ RSpec.describe "Position voting", type: :system do
     create(:position_vote, position: position, stars: 4)
     visit "/positions/#{position.id}"
 
-    expect(page).to have_text("Average: 4.0 / 5 (1 votes)")
+    expect(page).to have_text("Average: 4.0 / 5 · Votes: 1")
     expect(page).to have_link("Sign in to rate this position")
-    expect(page).to have_no_button("Rate 4 stars")
+    expect(page).to have_no_css('button[aria-label="Rate 4 stars"]')
   end
 
   it "lets an account submit and change a rating without creating another vote" do
@@ -27,17 +27,17 @@ RSpec.describe "Position voting", type: :system do
     visit "/positions/#{position.id}"
 
     expect(page).to have_text("No ratings yet")
-    click_button "Rate 3 stars"
-    expect(page).to have_button("Rate 3 stars", pressed: true)
-    expect(page).to have_text("Average: 3.0 / 5 (1 votes)")
+    find('button[aria-label="Rate 3 stars"]').click
+    expect(page).to have_css('button[aria-label="Rate 3 stars"][aria-pressed="true"]')
+    expect(page).to have_text("Average: 3.0 / 5 · Votes: 1")
     expect(position.position_votes.find_by!(account: account).stars).to eq(3)
 
-    click_button "Rate 5 stars"
-    expect(page).to have_button("Rate 5 stars", pressed: true)
-    expect(page).to have_text("Average: 5.0 / 5 (1 votes)")
+    find('button[aria-label="Rate 5 stars"]').click
+    expect(page).to have_css('button[aria-label="Rate 5 stars"][aria-pressed="true"]')
+    expect(page).to have_text("Average: 5.0 / 5 · Votes: 1")
     expect(position.position_votes.where(account: account).count).to eq(1)
 
     visit "/positions/#{position.id}"
-    expect(page).to have_button("Rate 5 stars", pressed: true)
+    expect(page).to have_css('button[aria-label="Rate 5 stars"][aria-pressed="true"]')
   end
 end
