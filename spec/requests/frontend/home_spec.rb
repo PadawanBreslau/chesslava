@@ -13,7 +13,9 @@ RSpec.describe "Homepage", type: :request do
     document = Nokogiri::HTML(response.body)
     page = JSON.parse(document.at_css("script[data-page]").text)
     expect(document.at_css("html")["lang"]).to eq("pl")
-    expect(page).to include("component" => "home/index", "props" => include("locale" => "pl", "signedIn" => false))
+    expect(page).to include("component" => "home/index",
+                            "props" => include("locale" => "pl", "signedIn" => false, "version" => "1.0.0"))
+    expect(document.text).to include("Chesslava, 2027", "Version 1.0.0")
   end
 
   StudioLocale::LANGUAGES.each do |locale|
