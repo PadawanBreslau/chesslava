@@ -18,7 +18,7 @@ module Frontend
     private
 
     def library_filters
-      { levelId: filter_ids(:level_id).first,
+      { levelIds: filter_ids(:level_ids),
         categoryIds: filter_ids(:category_ids),
         subcategoryIds: filter_ids(:subcategory_ids) }
     end
@@ -28,7 +28,7 @@ module Frontend
     end
 
     def library_positions(filters)
-      scope = PositionsQuery.call(level: filters[:levelId])
+      scope = PositionsQuery.call(level: filters[:levelIds])
       motifs = motif_positions(filters)
       motifs ? scope.merge(motifs) : scope
     end
