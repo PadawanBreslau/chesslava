@@ -1,7 +1,7 @@
 module Frontend
   class HomeController < InertiaController
     def index
-      render inertia: "home/index"
+      render inertia: "home/index", props: { version: Chesslava::Application::VERSION }
     end
 
     private

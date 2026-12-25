@@ -3,7 +3,7 @@ import { Head, router } from '@inertiajs/react'
 import SignInForm from '~/components/SignInForm'
 import { languageNames, useTranslation } from '~/lib/i18n'
 
-export default function Home({ signedIn }: { signedIn: boolean }) {
+export default function Home({ signedIn, version }: { signedIn: boolean; version: string }) {
   const { locale, t } = useTranslation()
 
   return (
@@ -38,6 +38,9 @@ export default function Home({ signedIn }: { signedIn: boolean }) {
 
           {!signedIn && <SignInForm />}
         </main>
+        <footer className="border-t border-studio-border py-6 text-center text-sm text-studio-muted">
+          Chesslava, 2027 · Version {version}
+        </footer>
       </div>
     </div>
   )

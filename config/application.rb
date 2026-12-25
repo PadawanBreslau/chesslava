@@ -8,6 +8,8 @@ Bundler.require(*Rails.groups)
 
 module Chesslava
   class Application < Rails::Application
+    VERSION = "1.0.0"
+
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
