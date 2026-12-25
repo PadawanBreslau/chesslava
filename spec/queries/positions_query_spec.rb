@@ -1,6 +1,13 @@
 require "rails_helper"
 
 RSpec.describe PositionsQuery do
+  it "does not filter when no levels are selected" do
+    matching = create(:position)
+    levelled = create(:position, levels: [ create(:level) ])
+
+    expect(described_class.call(level: [])).to contain_exactly(matching, levelled)
+  end
+
   it "filters positions by level, category, and subcategory" do
     level = create(:level)
     category = create(:category)

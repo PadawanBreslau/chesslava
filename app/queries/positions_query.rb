@@ -22,7 +22,7 @@ class PositionsQuery
   private
 
   def by_level(scope)
-    return scope unless @level
+    return scope if @level.blank?
 
     scope.joins(:levels).where(levels: { id: ids_for(@level) })
   end
