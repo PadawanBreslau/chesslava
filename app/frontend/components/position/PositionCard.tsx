@@ -58,7 +58,7 @@ export default function PositionCard({ position, targetListId, children }: {
           <MoveHighlight move={solution.lastMove} />
         </g-chess-board>
       </Link>
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div className="relative mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
         <SolutionControls solution={solution} compact />
         {firstMove && (
           <button
@@ -66,7 +66,7 @@ export default function PositionCard({ position, targetListId, children }: {
             aria-label={firstMove}
             title={firstMove}
             onClick={() => solution.goTo(1)}
-            className="rounded px-1.5 py-0.5 font-mono text-sm text-studio-muted hover:bg-studio-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-primary"
+            className="absolute left-1/2 -translate-x-1/2 rounded px-1.5 py-0.5 font-mono text-sm text-studio-muted hover:bg-studio-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-primary"
           >
             {firstMove}
           </button>
