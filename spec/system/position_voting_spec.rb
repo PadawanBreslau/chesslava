@@ -18,6 +18,7 @@ RSpec.describe "Position voting", type: :system do
     visit "/positions/#{position.id}"
 
     expect(page).to have_text("Average: 4.0 / 5 · Votes: 1")
+    expect(page).to have_css('[aria-label="Average rating: 4.0 / 5"]')
     expect(page).to have_link("Sign in to rate this position")
     expect(page).to have_no_css('button[aria-label="Rate 4 stars"]')
   end

@@ -94,6 +94,7 @@
     "positionInformationAndMoves": "Πληροφορίες θέσης και κινήσεις",
     "positionMoves": "Κινήσεις",
     "positionRating": "Αξιολόγηση θέσης",
+    "positionAverageRatingLabel": "Μέση αξιολόγηση",
     "positionUnrated": "Δεν υπάρχουν ακόμη αξιολογήσεις",
     "positionAverageRating": "Μέσος όρος: {rating} / 5 · Ψήφοι: {count}",
     "positionYourRating": "Η αξιολόγησή σας",

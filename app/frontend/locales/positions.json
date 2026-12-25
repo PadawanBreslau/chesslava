@@ -36,6 +36,7 @@
   "positionInformationAndMoves": {"en": "Position information and moves", "pl": "Informacje o pozycji i ruchy", "es": "Información de la posición y jugadas", "de": "Stellungsinformationen und Züge", "fr": "Informations sur la position et coups"},
   "positionMoves": {"en": "Moves", "pl": "Ruchy", "es": "Jugadas", "de": "Züge", "fr": "Coups"},
   "positionRating": {"en": "Position rating", "pl": "Ocena pozycji", "es": "Valoración de la posición", "de": "Stellungsbewertung", "fr": "Note de la position"},
+  "positionAverageRatingLabel": {"en": "Average rating", "pl": "Średnia ocena", "es": "Valoración media", "de": "Durchschnittliche Bewertung", "fr": "Note moyenne"},
   "positionUnrated": {"en": "No ratings yet", "pl": "Brak ocen", "es": "Aún no hay valoraciones", "de": "Noch keine Bewertungen", "fr": "Pas encore de notes"},
   "positionAverageRating": {"en": "Average: {rating} / 5 · Votes: {count}", "pl": "Średnia: {rating} / 5 · Głosy: {count}", "es": "Media: {rating} / 5 · Votos: {count}", "de": "Durchschnitt: {rating} / 5 · Stimmen: {count}", "fr": "Moyenne : {rating} / 5 · Votes : {count}"},
   "positionYourRating": {"en": "Your rating", "pl": "Twoja ocena", "es": "Tu valoración", "de": "Deine Bewertung", "fr": "Votre note"},

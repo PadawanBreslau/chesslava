@@ -29,7 +29,7 @@ export default function Show(props: Props) {
 }
 
 function PositionView({ position, engines, userVote, targetListId, memberIds }: Props) {
-  const { t } = useTranslation()
+  const { locale, t } = useTranslation()
   const solution = useSolution(position.fen, position.solution)
   const [variation, setVariation] = useState<{ index: number; moves: string } | null>(null)
   const variationSolution = useSolution(solution.fen, variation?.moves ?? null)
@@ -47,6 +47,7 @@ function PositionView({ position, engines, userVote, targetListId, memberIds }: 
         <div className="flex items-center gap-3">
           <h1 className="font-mono text-lg font-bold tabular-nums">#{position.ordinal_number}</h1>
           <TurnIndicator side={sideToMove(playback.fen)} />
+          <AverageRating position={position} locale={locale} label={t('positionAverageRatingLabel')} />
         </div>
         {targetSelection !== undefined ? (
           <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -99,5 +100,22 @@ function PositionView({ position, engines, userVote, targetListId, memberIds }: 
       </main>
       <ConfirmationDialog open={!!pending} title={t('uiRemoveDialogTitle')} description={pending ? t('uiRemoveDialogDescription', pending) : ''} processing={processing} onCancel={cancelRemoval} onConfirm={confirmRemoval} />
     </PositionsLayout>
+  )
+}
+
+function AverageRating({ position, locale, label }: { position: Position; locale: string; label: string }) {
+  const votes = position.votes ?? []
+  if (!votes.length) return null
+
+  const average = position.average_vote ?? votes.reduce((sum, vote) => sum + vote.stars, 0) / votes.length
+
+  return (
+    <span aria-label={`${label}: ${average.toFixed(1)} / 5`} className="inline-flex items-center gap-1 text-sm font-semibold text-amber-600">
+      <span aria-hidden="true" className="relative inline-block tracking-tight">
+        <span className="text-studio-border">★★★★★</span>
+        <span className="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap" style={{ width: `${average / 5 * 100}%` }}>★★★★★</span>
+      </span>
+      <span>{new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(average)}</span>
+    </span>
   )
 }
