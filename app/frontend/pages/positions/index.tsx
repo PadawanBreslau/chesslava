@@ -23,7 +23,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
   filterChips: ReactNode
 }) {
   const { t, positionCount, locale } = useTranslation()
-  const { signedIn } = usePage<{ signedIn: boolean }>().props
+  const { signedIn, studioPreferences } = usePage<{ signedIn: boolean; studioPreferences: { position_grid_columns?: number } | null }>().props
   const { setMembership, addSelected, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(targetListId)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const pageUrl = (page: number) => libraryUrl(filters, page, targetSelection)
@@ -110,7 +110,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
 
 export default function Index(props: Props) {
   const { t } = useTranslation()
-  const { lists, studioPreferences } = usePage<{ lists: ListSummary[]; studioPreferences: { position_grid_columns?: number } | null }>().props
+  const { lists } = usePage<{ lists: ListSummary[] }>().props
   const targetSelection = lists.length ? props.targetListId ?? '' : undefined
   const { catalog, failed, retry } = usePositionCatalog()
 
