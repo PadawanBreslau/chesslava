@@ -20,6 +20,16 @@ RSpec.describe "Frontend positions list", type: :request do
     expect(response.parsed_body.dig("props", "page")).to eq(1)
   end
 
+  it "includes average ratings for list cards" do
+    position = create(:position, ordinal_number: 0, average_vote: 3.5)
+
+    get "/positions", headers: inertia_headers
+
+    expect(response.parsed_body.dig("props", "positions")).to include(
+      include("id" => position.id, "average_vote" => 3.5)
+    )
+  end
+
   it "passes the requested page to the list on an Inertia visit" do
     get "/positions", params: { page: 2 }, headers: inertia_headers
 

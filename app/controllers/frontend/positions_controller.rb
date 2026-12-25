@@ -11,7 +11,9 @@ module Frontend
 
     def show
       position = PositionFinder.call(params[:id])
-      props = { position: PositionBlueprint.render_as_hash(position, view: :detail), engines: PositionAnalysis.engines.keys }
+      props = { position: PositionBlueprint.render_as_hash(position, view: :detail),
+                userVote: account_signed_in? ? position.position_votes.find_by(account: current_account)&.slice(:id, :stars) : nil,
+                engines: PositionAnalysis.engines.keys }
       render inertia: "positions/show", props: props.merge(target_list_props([ position.id ]))
     end
 

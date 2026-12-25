@@ -48,11 +48,7 @@ export default function PositionCard({ position, targetListId, children }: {
       >
         <div className="relative flex flex-wrap items-center justify-between gap-1">
           <h2 className="text-sm font-semibold tabular-nums">{t('positionTitle', { number: position.ordinal_number })}</h2>
-          {position.average_vote !== null && (
-            <span className="absolute left-1/2 -translate-x-1/2 text-sm font-semibold tabular-nums text-studio-muted" aria-label={`Rating: ${position.average_vote.toFixed(1)}`}>
-              ★ {position.average_vote.toFixed(1)}
-            </span>
-          )}
+          {position.average_vote !== null && <AverageRating average={position.average_vote} locale={locale} label={t('positionAverageRatingLabel')} />}
           <TurnIndicator side={sideToMove(solution.fen)} compact />
         </div>
         <g-chess-board
@@ -79,5 +75,17 @@ export default function PositionCard({ position, targetListId, children }: {
         {children}
       </div>
     </li>
+  )
+}
+
+function AverageRating({ average, locale, label }: { average: number; locale: string; label: string }) {
+  return (
+    <span aria-label={`${label}: ${average.toFixed(1)} / 5`} className="inline-flex items-center gap-1 text-sm font-semibold text-amber-600">
+      <span aria-hidden="true" className="relative inline-block tracking-tight">
+        <span className="text-studio-border">★★★★★</span>
+        <span className="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap" style={{ width: `${average / 5 * 100}%` }}>★★★★★</span>
+      </span>
+      <span>{new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(average)}</span>
+    </span>
   )
 }
