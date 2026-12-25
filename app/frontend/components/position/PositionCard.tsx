@@ -60,6 +60,7 @@ export default function PositionCard({ position, targetListId, children }: {
       </Link>
       <div className="relative mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
         <SolutionControls solution={solution} compact />
+        {position.average_vote !== null && <AverageRating average={position.average_vote} locale={locale} label={t('positionAverageRatingLabel')} />}
         {firstMove && (
           <button
             type="button"
@@ -74,5 +75,17 @@ export default function PositionCard({ position, targetListId, children }: {
         {children}
       </div>
     </li>
+  )
+}
+
+function AverageRating({ average, locale, label }: { average: number; locale: string; label: string }) {
+  return (
+    <span aria-label={`${label}: ${average.toFixed(1)} / 5`} className="inline-flex items-center gap-1 text-sm font-semibold text-amber-600">
+      <span aria-hidden="true" className="relative inline-block tracking-tight">
+        <span className="text-studio-border">★★★★★</span>
+        <span className="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap" style={{ width: `${average / 5 * 100}%` }}>★★★★★</span>
+      </span>
+      <span>{new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(average)}</span>
+    </span>
   )
 }
