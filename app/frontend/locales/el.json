@@ -12,7 +12,6 @@
     "positionEngineFailed": "Η ανάλυση δεν είναι διαθέσιμη. Δοκιμάστε ξανά.",
     "positionEngineLoading": "Ανάλυση θέσης…",
     "positionEngineNoMoves": "Δεν βρέθηκαν συνέχειες.",
-    "positionFirstMove": "Πρώτη κίνηση: {move}",
     "settingsGridTitle": "Πλέγμα θέσεων",
     "settingsGridDescription": "Επιλέξτε πόσες στήλες θα εμφανίζονται στα πλέγματα θέσεων.",
     "settingsGridColumns": "Στήλες",

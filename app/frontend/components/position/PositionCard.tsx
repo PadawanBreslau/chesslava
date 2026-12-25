@@ -57,10 +57,10 @@ export default function PositionCard({ position, targetListId, children }: {
         >
           <MoveHighlight move={solution.lastMove} />
         </g-chess-board>
-        {firstMove && <p className="text-center font-mono text-sm text-studio-muted">{t('positionFirstMove', { move: firstMove })}</p>}
       </Link>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
         <SolutionControls solution={solution} compact />
+        {firstMove && <span className="font-mono text-sm text-studio-muted">{firstMove}</span>}
         {children}
       </div>
     </li>
