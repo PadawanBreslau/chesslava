@@ -9,6 +9,10 @@ class PositionList < ApplicationRecord
   validates :name, presence: true
   validates :slug, presence: true, uniqueness: { scope: :account_id }
 
+  def to_param
+    slug
+  end
+
   def archive!
     update!(visible: false)
   end

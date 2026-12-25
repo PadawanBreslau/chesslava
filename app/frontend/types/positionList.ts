@@ -1,5 +1,6 @@
 export type PositionList = {
   id: string
+  slug: string
   name: string
   description: string | null
 }

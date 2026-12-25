@@ -34,7 +34,7 @@ export default function ListDialog({ list }: { list?: PositionList }) {
           className="space-y-4"
           onSubmit={(event) => {
             event.preventDefault()
-            if (list) form.patch(`/lists/${list.id}`, options)
+            if (list) form.patch(`/lists/${list.slug}`, options)
             else form.post('/lists', options)
           }}
         >

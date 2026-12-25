@@ -5,7 +5,7 @@ import SessionMenuItem from '~/components/SessionMenuItem'
 import ListDialog from '~/components/lists/ListDialog'
 import { boardThemeStyle, type StudioPreferences } from '~/lib/boardThemes'
 import { useTranslation } from '~/lib/i18n'
-import { studioUrl } from '~/lib/studio'
+import { listSlug, studioUrl } from '~/lib/studio'
 import type { ListSummary } from '~/types/positionList'
 
 export function PositionsLayout({ children, sidebarContent, viewedListId, targetListId }: {
@@ -44,7 +44,7 @@ function Sidebar({ children, viewedListId, targetListId }: { children?: ReactNod
         </Link>
         <nav aria-label={t('uiWorkspaceNavigation')} className="space-y-2">
           <p className="text-xs font-medium tracking-wider text-studio-muted uppercase">{t('uiPuzzleLibrary')}</p>
-          <Link href={studioUrl('/positions', 1, targetListId)} className="block rounded-xl border border-studio-border bg-white px-3 py-2 text-sm font-semibold text-studio-primary hover:bg-studio-accent">
+          <Link href={studioUrl('/positions', 1, listSlug(lists, targetListId))} className="block rounded-xl border border-studio-border bg-white px-3 py-2 text-sm font-semibold text-studio-primary hover:bg-studio-accent">
             {t('uiAllPositions')}
           </Link>
         </nav>
@@ -85,7 +85,7 @@ function MyLists({ lists, viewedListId }: { lists: ListSummary[]; viewedListId?:
           {lists.map((list) => (
             <li key={list.id}>
               <Link
-                href={`/lists/${list.id}`}
+                href={`/lists/${list.slug}`}
                 aria-current={list.id === viewedListId ? 'page' : undefined}
                 className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-studio-accent ${list.id === viewedListId ? 'border-studio-primary bg-studio-accent font-semibold text-studio-primary' : 'border-transparent'}`}
               >

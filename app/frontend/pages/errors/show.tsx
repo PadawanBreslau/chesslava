@@ -102,7 +102,7 @@ function PuzzlePreview({ position }: { position: Puzzle }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs text-studio-muted">{t(sideToMove(solution.fen) === 'White' ? 'positionWhiteToMove' : 'positionBlackToMove')}</span>
         <SolutionControls solution={solution} compact />
-        {position.id && <a className="text-xs font-semibold text-studio-primary hover:underline" href={`/positions/${position.id}`}>Solve position</a>}
+        {position.id && position.ordinal_number !== undefined && <a className="text-xs font-semibold text-studio-primary hover:underline" href={`/positions/${position.ordinal_number}`}>Solve position</a>}
       </div>
     </>
   )

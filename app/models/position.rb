@@ -16,6 +16,10 @@ class Position < ApplicationRecord
   validates :fen, presence: true, uniqueness: true, fen: true
   validates :external_id, uniqueness: true, allow_nil: true
 
+  def to_param
+    ordinal_number.to_s
+  end
+
   def categories
     Category.where(id: direct_categories.select(:id))
             .or(Category.where(id: subcategories.select(:category_id)))

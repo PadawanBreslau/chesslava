@@ -10,9 +10,9 @@ import PositionCard, { positionGrid, type PositionGridColumns } from '~/componen
 import PositionPagination from '~/components/position/PositionPagination'
 import { useListMembership } from '~/hooks/useListMembership'
 import { useTranslation } from '~/lib/i18n'
-import { primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
+import { listSlug, primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
-import type { PositionList } from '~/types/positionList'
+import type { ListSummary, PositionList } from '~/types/positionList'
 
 type ListPage = PositionPage & { list: PositionList; levels: string[]; subcategories: string[] }
 
@@ -28,7 +28,7 @@ function ArchiveButton({ list }: { list: PositionList }) {
       </button>
       <ConfirmationDialog open={open} title={t('uiArchiveDialogTitle')} description={t('uiArchiveConfirmation', { name: list.name })}
         processing={form.processing} onCancel={() => setOpen(false)} onConfirm={() => {
-          if (!form.processing) form.delete(`/lists/${list.id}`, { onSuccess: () => setOpen(false) })
+          if (!form.processing) form.delete(`/lists/${list.slug}`, { onSuccess: () => setOpen(false) })
         }} />
     </>
   )
@@ -48,14 +48,14 @@ function Tags({ label, names }: { label: string; names: string[] }) {
 function ListPositions({ list, positions, pagination, levels, subcategories }: ListPage) {
   const { setMembership, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(list.id)
   const { t, positionCount } = useTranslation()
-  const { studioPreferences } = usePage<{ studioPreferences: { position_grid_columns?: number } | null }>().props
-  const libraryUrl = studioUrl('/positions', 1, list.id)
+  const { studioPreferences, lists } = usePage<{ studioPreferences: { position_grid_columns?: number } | null; lists: ListSummary[] }>().props
+  const libraryUrl = studioUrl('/positions', 1, list.slug)
 
   return (
     <>
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-white px-6 py-3">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
-          <ListSelector label={t('uiViewingList')} listId={list.id} urlFor={(id) => `/lists/${id}`} disabled={processing} />
+          <ListSelector label={t('uiViewingList')} listId={list.id} urlFor={(id) => `/lists/${listSlug(lists, id)}`} disabled={processing} />
           <p className="font-mono text-xs text-studio-muted tabular-nums" role="status">{positionCount(pagination.count)}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -100,7 +100,7 @@ function ListPositions({ list, positions, pagination, levels, subcategories }: L
             {pagination.count === 0 && <Link href={libraryUrl} className={primaryButton}>{t('uiBrowseLibrary')}</Link>}
           </div>
         )}
-        <PositionPagination pagination={pagination} urlFor={(page) => studioUrl(`/lists/${list.id}`, page)} />
+        <PositionPagination pagination={pagination} urlFor={(page) => studioUrl(`/lists/${list.slug}`, page)} />
       </main>
       <ConfirmationDialog open={!!pending} title={t('uiRemoveDialogTitle')} description={pending ? t('uiRemoveDialogDescription', pending) : ''} processing={processing} onCancel={cancelRemoval} onConfirm={confirmRemoval} />
     </>

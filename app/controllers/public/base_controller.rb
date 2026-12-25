@@ -12,6 +12,12 @@ module Public
       render json: { error: "Not found" }, status: :not_found
     end
 
+    def find_taxonomy(scope, identifier)
+      return scope.find(identifier) if identifier.to_s.match?(PositionFinder::UUID_FORMAT)
+
+      scope.find_by!(slug: identifier)
+    end
+
     def render_paginated(positions)
       positions = PositionsQuery.call(relation: positions, min_average_vote: average_filter)
       pagination, records = pagy(:offset, positions.order(:ordinal_number))

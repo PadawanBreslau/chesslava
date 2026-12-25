@@ -9,8 +9,9 @@ import { useSolution } from '~/hooks/useSolution'
 import { sideToMove } from '~/lib/fen'
 import { figurineMove, localizedMove } from '~/lib/solution'
 import { useTranslation } from '~/lib/i18n'
-import { studioUrl } from '~/lib/studio'
+import { listSlug, studioUrl } from '~/lib/studio'
 import type { Position } from '~/types/position'
+import type { ListSummary } from '~/types/positionList'
 
 export type PositionGridColumns = 2 | 3 | 4 | 5 | 6 | 7 | 8
 
@@ -34,7 +35,7 @@ export default function PositionCard({ position, targetListId, children }: {
   children?: ReactNode
 }) {
   const { locale, t } = useTranslation()
-  const { studioPreferences } = usePage<{ studioPreferences: { notation: 'letters' | 'figurine' } | null }>().props
+  const { studioPreferences, lists } = usePage<{ studioPreferences: { notation: 'letters' | 'figurine' } | null; lists: ListSummary[] }>().props
   const solution = useSolution(position.fen, position.solution)
   const firstMove = solution.firstMove
     ? studioPreferences?.notation === 'figurine' ? figurineMove(solution.firstMove) : localizedMove(solution.firstMove, locale)
@@ -43,7 +44,7 @@ export default function PositionCard({ position, targetListId, children }: {
   return (
     <li className="flex flex-col gap-2 rounded-xl border border-studio-border bg-white p-3 transition-colors duration-100 ease-out hover:border-studio-primary focus-within:border-studio-primary">
       <Link
-        href={studioUrl(`/positions/${position.id}`, 1, targetListId)}
+        href={studioUrl(`/positions/${position.ordinal_number}`, 1, listSlug(lists, targetListId))}
         className="block space-y-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-primary"
       >
         <div className="flex flex-wrap items-center justify-between gap-1">

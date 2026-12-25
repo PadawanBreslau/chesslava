@@ -84,7 +84,7 @@ export default function ExportWorksheetDialog({ list, count }: { list: PositionL
   const [format, setFormat] = useState<Format>('PDF')
   const [preview, setPreview] = useState<Preview>({ status: 'loading' })
   const [branding, setBranding] = useState(emptyBranding)
-  const path = `/lists/${list.id}/worksheet`
+  const path = `/lists/${list.slug}/worksheet`
   const query = new URLSearchParams(Object.entries(options).map(([key, value]) => [key, String(value)]))
   const downloadLabel = t('worksheetDownload', { format })
 

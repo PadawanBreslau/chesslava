@@ -12,7 +12,7 @@ import { useListMembership } from '~/hooks/useListMembership'
 import { usePositionCatalog } from '~/hooks/usePositionCatalog'
 import { useTranslation } from '~/lib/i18n'
 import { hasFilters, libraryUrl, noFilters, type LibraryFilters } from '~/lib/positionFilters'
-import { addedButton, primaryButton, secondaryButton } from '~/lib/studio'
+import { addedButton, listSlug, primaryButton, secondaryButton } from '~/lib/studio'
 import type { PositionPage } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
@@ -23,10 +23,10 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
   filterChips: ReactNode
 }) {
   const { t, positionCount, locale } = useTranslation()
-  const { signedIn, studioPreferences } = usePage<{ signedIn: boolean; studioPreferences: { position_grid_columns?: number } | null }>().props
+  const { signedIn, studioPreferences, lists } = usePage<{ signedIn: boolean; studioPreferences: { position_grid_columns?: number } | null; lists: ListSummary[] }>().props
   const { setMembership, addSelected, processing, pending, cancelRemoval, confirmRemoval } = useListMembership(targetListId)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
-  const pageUrl = (page: number) => libraryUrl(filters, page, targetSelection)
+  const pageUrl = (page: number) => libraryUrl(filters, page, listSlug(lists, targetSelection) ?? undefined)
   const noMatches = hasFilters(filters) && pagination.count === 0
 
   function selectPosition(id: string, checked: boolean) {
@@ -39,8 +39,8 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           {targetSelection !== undefined ? (
             <>
-              <ListSelector label={t('positionLibraryTargetList')} listId={targetSelection} urlFor={(id) => libraryUrl(filters, page, id)} disabled={processing} allowEmpty />
-              {targetListId && <Link href={`/lists/${targetListId}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>}
+              <ListSelector label={t('positionLibraryTargetList')} listId={targetSelection} urlFor={(id) => libraryUrl(filters, page, listSlug(lists, id) ?? undefined)} disabled={processing} allowEmpty />
+              {targetListId && <Link href={`/lists/${listSlug(lists, targetListId)}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>}
             </>
           ) : signedIn ? <p className="text-sm text-studio-muted">{t('positionLibraryCreateList')}</p> : (
             <p className="rounded-full border border-studio-border bg-studio-panel px-3 py-1 text-xs text-studio-muted">
@@ -97,7 +97,7 @@ function PositionsList({ page, positions, pagination, targetListId, memberIds, t
           <div className="rounded-xl border border-studio-border bg-white p-8 text-center">
             <p role="status" className="text-sm text-studio-muted">{t(noMatches ? 'positionLibraryNoFilterMatches' : 'positionLibraryEmpty')}</p>
             {noMatches && (
-              <Link href={libraryUrl(noFilters, 1, targetSelection)} className="text-sm font-semibold text-studio-primary underline">{t('positionLibraryClearAllFilters')}</Link>
+              <Link href={libraryUrl(noFilters, 1, listSlug(lists, targetSelection) ?? undefined)} className="text-sm font-semibold text-studio-primary underline">{t('positionLibraryClearAllFilters')}</Link>
             )}
             {page > 1 && <Link href={pageUrl(1)} className="text-sm font-semibold text-studio-primary underline">{t('positionLibraryFirstPage')}</Link>}
           </div>
@@ -115,8 +115,8 @@ export default function Index(props: Props) {
   const { catalog, failed, retry } = usePositionCatalog()
 
   function apply(filters: LibraryFilters) {
-    const url = libraryUrl(filters, 1, targetSelection)
-    if (url !== libraryUrl(props.filters, props.page, targetSelection)) {
+    const url = libraryUrl(filters, 1, listSlug(lists, targetSelection) ?? undefined)
+    if (url !== libraryUrl(props.filters, props.page, listSlug(lists, targetSelection) ?? undefined)) {
       router.get(url, {}, { preserveScroll: true, preserveState: true })
     }
   }
@@ -130,7 +130,7 @@ export default function Index(props: Props) {
   return (
     <PositionsLayout targetListId={targetSelection} sidebarContent={sidebar}>
       <Head title={t('positionLibraryTitle')} />
-      <PositionsList key={libraryUrl(props.filters, props.page, targetSelection)} {...props} targetSelection={targetSelection}
+      <PositionsList key={libraryUrl(props.filters, props.page, listSlug(lists, targetSelection) ?? undefined)} {...props} targetSelection={targetSelection}
         filterChips={<ActivePositionFilters catalog={catalog} filters={props.filters} apply={apply} />}
       />
     </PositionsLayout>

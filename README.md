@@ -77,6 +77,12 @@ position opens a picker where you can choose multiple lists. Open a list to
 remove positions, edit the list, or archive it. Archiving hides the list without
 deleting its positions.
 
+Studio links use list slugs and position numbers instead of UUIDs. Existing
+UUID links still work. Public catalog URLs accept level and category slugs;
+subcategory slug URLs include their category, for example
+`/api/v1/categories/tactics/subcategories/forks/positions`. The existing
+`/api/v1/subcategories/:uuid/positions` URL remains available.
+
 Choose **Export printable** on a list to preview and download all its positions
 as an A4 PDF or JPG worksheet. JPG exports with more than one page arrive as a
 ZIP of page images. The export can include student name and date fields, move

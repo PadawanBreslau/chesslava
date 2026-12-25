@@ -36,11 +36,12 @@ Rails.application.routes.draw do
     get "positions", to: "positions#index"
     get "positions/:id", to: "positions#show"
     get "levels", to: "levels#index"
-    get "levels/:level_uuid/positions", to: "level_positions#index"
+    get "levels/:level_id/positions", to: "level_positions#index"
     get "categories", to: "categories#index"
-    get "categories/:category_uuid/subcategories", to: "category_subcategories#index"
-    get "categories/:category_uuid/positions", to: "category_positions#index"
-    get "subcategories/:subcategory_uuid/positions", to: "subcategory_positions#index"
+    get "categories/:category_id/subcategories", to: "category_subcategories#index"
+    get "categories/:category_id/positions", to: "category_positions#index"
+    get "categories/:category_id/subcategories/:subcategory_id/positions", to: "subcategory_positions#index"
+    get "subcategories/:subcategory_id/positions", to: "subcategory_positions#index"
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

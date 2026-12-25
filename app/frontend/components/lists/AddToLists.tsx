@@ -46,7 +46,7 @@ export default function AddToLists({ position, compact = false }: { position: Po
           event.preventDefault()
           if (!form.data.list_ids.length || form.processing) return
 
-          form.post(`/positions/${position.id}/lists`, {
+          form.post(`/positions/${position.ordinal_number}/lists`, {
             preserveScroll: true,
             onSuccess: () => dialog.current?.close(),
           })

@@ -57,7 +57,8 @@ module Frontend
       return unless account_signed_in?
       return if params[:target_list] == ""
 
-      visible_lists.find_by(id: params[:target_list].to_s) || visible_lists.first
+      visible_lists.find_by(slug: params[:target_list]) ||
+        visible_lists.find_by(id: params[:target_list].to_s) || visible_lists.first
     end
   end
 end

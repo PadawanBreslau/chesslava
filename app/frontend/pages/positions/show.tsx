@@ -17,7 +17,7 @@ import { useListMembership } from '~/hooks/useListMembership'
 import type { StudioPreferences } from '~/lib/boardThemes'
 import { sideToMove } from '~/lib/fen'
 import { useTranslation } from '~/lib/i18n'
-import { addedButton, primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
+import { addedButton, listSlug, primaryButton, secondaryButton, studioUrl } from '~/lib/studio'
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
@@ -52,13 +52,13 @@ function PositionView({ position, engines, targetListId, memberIds }: Props) {
             <ListSelector
               label={t('positionLibraryTargetList')}
               listId={targetSelection}
-              urlFor={(id) => studioUrl(`/positions/${position.id}`, 1, id)}
+              urlFor={(id) => studioUrl(`/positions/${position.ordinal_number}`, 1, listSlug(lists, id))}
               disabled={processing}
               allowEmpty
             />
             {targetListId ? (
               <>
-                <Link href={`/lists/${targetListId}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>
+                <Link href={`/lists/${listSlug(lists, targetListId)}`} className={secondaryButton}>{t('positionLibraryViewList')}</Link>
                 <button type="button" className={added ? addedButton : primaryButton} disabled={processing} onClick={() => setMembership(position.id, !added, position.ordinal_number)}>
                   {t(added ? 'positionLibraryRemoveFromList' : 'positionLibraryAddToList')}
                 </button>
@@ -82,7 +82,7 @@ function PositionView({ position, engines, targetListId, memberIds }: Props) {
                   onSelect={(step) => { setVariation(null); solution.goTo(step) }} />
               </section>
             )}
-            <EngineAnalysis positionId={position.id} fen={solution.fen} moves={solution.uciMoves}
+            <EngineAnalysis positionId={String(position.ordinal_number)} fen={solution.fen} moves={solution.uciMoves}
               engines={engines} figurines={studioPreferences?.notation === 'figurine'}
               activeVariation={variation?.index} step={variationSolution.step}
               onSelect={(index, moves, step) => { setVariation({ index, moves }); variationSolution.goTo(step) }}
