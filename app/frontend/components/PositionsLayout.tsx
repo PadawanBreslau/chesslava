@@ -35,13 +35,13 @@ function Sidebar({ children, viewedListId, targetListId }: { children?: ReactNod
   return (
     <aside className="flex shrink-0 flex-col border-b border-studio-border bg-studio-panel lg:sticky lg:top-0 lg:h-dvh lg:w-64 lg:self-start lg:border-r lg:border-b-0">
       <div className="min-h-0 flex-1 space-y-6 p-6 lg:overflow-y-auto">
-        <header className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-primary">
           <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-studio-primary text-lg text-white">♞</span>
           <div>
             <p className="text-sm font-bold">Chesslava</p>
             <p className="text-xs text-studio-muted">{t('uiPuzzleStudio')}</p>
           </div>
-        </header>
+        </Link>
         <nav aria-label={t('uiWorkspaceNavigation')} className="space-y-2">
           <p className="text-xs font-medium tracking-wider text-studio-muted uppercase">{t('uiPuzzleLibrary')}</p>
           <Link href={studioUrl('/positions', 1, targetListId)} className="block rounded-xl border border-studio-border bg-white px-3 py-2 text-sm font-semibold text-studio-primary hover:bg-studio-accent">
