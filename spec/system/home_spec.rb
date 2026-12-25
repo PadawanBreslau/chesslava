@@ -21,6 +21,8 @@ RSpec.describe "Homepage", type: :system do
     expect(page).to have_select("Język", selected: "Polski (PL)")
     expect(page).to have_field("E-mail", type: "email")
     expect(page).to have_field("Hasło", type: "password")
+    expect(page).to have_css("footer", text: "Chesslava, 2027")
+    expect(page).to have_css("footer", text: "Version 1.0.0")
 
     click_link "Przeglądaj bibliotekę zadań"
     expect(page).to have_current_path(account_root_path)

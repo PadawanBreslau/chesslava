@@ -38,6 +38,11 @@ export default function Home({ signedIn }: { signedIn: boolean }) {
 
           {!signedIn && <SignInForm />}
         </main>
+
+        <footer className="flex flex-wrap justify-between gap-2 border-t border-studio-border pt-4 text-sm text-studio-muted">
+          <span>Chesslava, 2027</span>
+          <span>Version 1.0.0</span>
+        </footer>
       </div>
     </div>
   )
