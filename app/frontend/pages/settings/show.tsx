@@ -124,7 +124,7 @@ export default function Show({ settings, defaults }: { settings: Settings & { lo
               <label className="block max-w-xs space-y-1 text-xs font-medium">
                 <span>{t('settingsGridColumns')}</span>
                 <select className={controlClass} value={form.data.position_grid_columns} onChange={(event) => form.setData('position_grid_columns', Number(event.target.value))}>
-                  {[1, 2, 3, 4].map((columns) => <option key={columns} value={columns}>{columns}</option>)}
+                  {[2, 3, 4, 5, 6, 7, 8].map((columns) => <option key={columns} value={columns}>{columns}</option>)}
                 </select>
               </label>
             </Panel>
