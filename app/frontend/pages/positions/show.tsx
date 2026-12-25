@@ -9,6 +9,7 @@ import EngineAnalysis from '~/components/position/EngineAnalysis'
 import MoveNotation from '~/components/position/MoveNotation'
 import PositionBoard from '~/components/position/PositionBoard'
 import PositionMetadata from '~/components/position/PositionMetadata'
+import PositionVoting from '~/components/position/PositionVoting'
 import SolutionControls from '~/components/position/SolutionControls'
 import TurnIndicator from '~/components/position/TurnIndicator'
 import { useSolution } from '~/hooks/useSolution'
@@ -21,13 +22,13 @@ import { addedButton, primaryButton, secondaryButton, studioUrl } from '~/lib/st
 import type { Position } from '~/types/position'
 import type { ListSummary, MembershipProps } from '~/types/positionList'
 
-type Props = { position: Position; engines: string[] } & MembershipProps
+type Props = { position: Position; engines: string[]; userVote: { id: string; stars: number } | null } & MembershipProps
 
 export default function Show(props: Props) {
   return <PositionView key={props.position.id} {...props} />
 }
 
-function PositionView({ position, engines, targetListId, memberIds }: Props) {
+function PositionView({ position, engines, userVote, targetListId, memberIds }: Props) {
   const { t } = useTranslation()
   const solution = useSolution(position.fen, position.solution)
   const [variation, setVariation] = useState<{ index: number; moves: string } | null>(null)
@@ -91,6 +92,7 @@ function PositionView({ position, engines, targetListId, memberIds }: Props) {
               <h2 className="text-xs font-semibold tracking-wider text-studio-muted uppercase">{t('positionFen')}</h2>
               <code className="break-all font-mono text-xs text-studio-muted">{position.fen}</code>
             </section>
+            <PositionVoting position={position} userVote={userVote} signedIn={signedIn} />
             <PositionMetadata position={position} />
           </section>
         </div>
