@@ -74,7 +74,6 @@ function PositionView({ position, engines, targetListId, memberIds }: Props) {
             <SolutionControls solution={playback} />
           </section>
           <section aria-label={t('positionInformationAndMoves')} className="flex flex-col gap-5">
-            <PositionMetadata position={position} />
             {solution.hasSolution && (
               <section className="flex flex-col gap-3 rounded-xl border border-studio-border bg-white p-5">
                 <h2 className="text-base font-semibold">{t('positionMoves')}</h2>
@@ -92,6 +91,7 @@ function PositionView({ position, engines, targetListId, memberIds }: Props) {
               <h2 className="text-xs font-semibold tracking-wider text-studio-muted uppercase">{t('positionFen')}</h2>
               <code className="break-all font-mono text-xs text-studio-muted">{position.fen}</code>
             </section>
+            <PositionMetadata position={position} />
           </section>
         </div>
       </main>
