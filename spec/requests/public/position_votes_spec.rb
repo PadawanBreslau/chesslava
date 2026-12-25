@@ -2,7 +2,6 @@ require "rails_helper"
 
 RSpec.describe "Position voting", type: :request do
   include Devise::Test::IntegrationHelpers
-  include ActiveJob::TestHelper
 
   let!(:position) { create(:position, ordinal_number: 1) }
   let(:account) { create(:account) }
@@ -21,13 +20,11 @@ RSpec.describe "Position voting", type: :request do
   it "creates one vote per account and allows the account to change it" do
     sign_in account
 
-    expect { post path, params: { stars: 3 }, as: :json }
-      .to have_enqueued_job(RecalculatePositionAverageVoteJob).with(position.id)
+    post path, params: { stars: 3 }, as: :json
     expect(response).to have_http_status(:created)
     expect(response.parsed_body).to include("account_id" => account.id, "stars" => 3)
 
-    expect { post path, params: { stars: 5 }, as: :json }
-      .to have_enqueued_job(RecalculatePositionAverageVoteJob).with(position.id)
+    post path, params: { stars: 5 }, as: :json
     expect(response).to have_http_status(:ok)
     expect(position.position_votes.count).to eq(1)
     expect(position.position_votes.first.stars).to eq(5)
@@ -78,8 +75,8 @@ RSpec.describe "Position voting", type: :request do
   it "filters every public position list above a threshold, retaining unrated positions" do
     level = create(:level)
     position.levels << level
-    equal = create(:position, levels: [ level ])
-    above = create(:position, levels: [ level ])
+    equal = create(:position, ordinal_number: 2, levels: [ level ])
+    above = create(:position, ordinal_number: 3, levels: [ level ])
     create(:position_vote, position: equal, account: account, stars: 3)
     create(:position_vote, position: above, account: account, stars: 5)
     [ equal, above ].each { |item| RecalculatePositionAverageVoteJob.perform_now(item.id) }

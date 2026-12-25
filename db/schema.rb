@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -127,6 +127,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_170000) do
     t.index ["position_list_id", "position_id"], name: "index_position_lists_positions_uniqueness", unique: true
   end
 
+  create_table "position_votes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "position_id", null: false
+    t.uuid "account_id", null: false
+    t.integer "stars", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_position_votes_on_account_id"
+    t.index ["position_id", "account_id"], name: "index_position_votes_on_position_id_and_account_id", unique: true
+    t.index ["position_id"], name: "index_position_votes_on_position_id"
+    t.check_constraint "stars >= 1 AND stars <= 5", name: "position_votes_stars_range"
+  end
+
   create_table "positions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "ordinal_number", null: false
     t.jsonb "metadata", default: {}
@@ -135,6 +147,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_170000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "external_id"
+    t.decimal "average_vote", precision: 4, scale: 2
     t.index ["external_id"], name: "index_positions_on_external_id", unique: true
     t.index ["fen"], name: "index_positions_on_fen", unique: true
     t.index ["ordinal_number"], name: "index_positions_on_ordinal_number", unique: true
@@ -168,6 +181,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_170000) do
   add_foreign_key "position_lists", "accounts"
   add_foreign_key "position_lists_positions", "position_lists", on_delete: :cascade
   add_foreign_key "position_lists_positions", "positions", on_delete: :cascade
+  add_foreign_key "position_votes", "accounts", on_delete: :cascade
+  add_foreign_key "position_votes", "positions", on_delete: :cascade
   add_foreign_key "positions_subcategories", "positions", on_delete: :cascade
   add_foreign_key "positions_subcategories", "subcategories", on_delete: :cascade
   add_foreign_key "subcategories", "categories"
