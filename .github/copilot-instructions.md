@@ -7,7 +7,7 @@ Database is Postgress, testing done with Rspec
 ## Project and code guidelines
 * Add new rspec for new features, don't modify old test cases
 * Linter is rubucop - rubocop.yml is defined
-* Don't change config/database.yml, CHANGELOG.md or config/application.rb
+* Don't change config/database.yml, CHANGELOG.md or config/application.rb unless I explicitly tell you to do so
 * Keeps ruby methods small - try not exceeding 5-6 LoC
 
 ## Project structure
