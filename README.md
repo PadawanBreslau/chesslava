@@ -96,6 +96,14 @@ subcategories.
 Use `PositionsQuery.call(level:, category:, subcategory:)` to search positions by
 taxonomy. Filters accept records or IDs and can be combined.
 
+Signed-in accounts can submit or change one 1–5-star rating per position with
+`POST /api/v1/positions/:id/votes` and a `stars` parameter. Position detail
+responses include votes (`id`, `account_id`, `stars`), while position lists return
+the cached `average_vote` (null until rated). Ratings are recalculated in a
+background job after changes. Pass `min_average_vote` (0–5) to any public
+positions list endpoint to select rated positions strictly above that average;
+unrated positions are always included.
+
 ## Chess board component (gchessboard)
 
 On a single position page, click a numbered solution move or use the left and

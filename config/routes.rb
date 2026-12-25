@@ -26,6 +26,7 @@ Rails.application.routes.draw do
 
   scope "api/v1", as: :api_v1 do
     get "me", to: "me#show"
+    post "positions/:id/votes", to: "position_votes#create"
     resources :lists, only: %i[index show create update] do
       put :archive, on: :member
     end

@@ -5,7 +5,7 @@ module Public
     end
 
     def show
-      render json: PositionBlueprint.render(PositionFinder.call(params[:id]))
+      render json: PositionBlueprint.render(PositionFinder.call(params[:id]), view: :detail)
     end
 
     private

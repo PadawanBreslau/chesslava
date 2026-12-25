@@ -11,9 +11,21 @@ module Public
     end
 
     def render_paginated(positions)
+      positions = PositionsQuery.call(relation: positions, min_average_vote: average_filter)
       pagination, records = pagy(:offset, positions.order(:ordinal_number))
       render json: { positions: PositionBlueprint.render_as_hash(records),
                      pagination: PaginationBlueprint.render_as_hash(pagination) }
+    rescue ArgumentError
+      render json: { error: "Invalid min_average_vote" }, status: :bad_request
+    end
+
+    def average_filter
+      return unless params.key?(:min_average_vote)
+
+      value = BigDecimal(params[:min_average_vote].to_s)
+      raise ArgumentError unless value.finite? && value.between?(0, 5)
+
+      value
     end
   end
 end

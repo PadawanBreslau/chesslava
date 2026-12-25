@@ -3,17 +3,19 @@ class PositionsQuery
     new(relation: relation, **filters).call
   end
 
-  def initialize(relation: Position.all, level: nil, category: nil, subcategory: nil)
+  def initialize(relation: Position.all, level: nil, category: nil, subcategory: nil, min_average_vote: nil)
     @relation = relation
     @level = level
     @category = category
     @subcategory = subcategory
+    @min_average_vote = min_average_vote
   end
 
   def call
     scope = by_level(@relation)
     scope = by_category(scope)
     scope = by_subcategory(scope)
+    scope = by_average_vote(scope)
     scope.distinct
   end
 
@@ -37,6 +39,12 @@ class PositionsQuery
     return scope unless @subcategory
 
     scope.joins(:subcategories).where(subcategories: { id: ids_for(@subcategory) })
+  end
+
+  def by_average_vote(scope)
+    return scope if @min_average_vote.nil?
+
+    scope.where("positions.average_vote > :minimum OR positions.average_vote IS NULL", minimum: @min_average_vote)
   end
 
   def ids_for(value)
