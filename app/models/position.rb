@@ -10,6 +10,7 @@ class Position < ApplicationRecord
   has_and_belongs_to_many :direct_categories, class_name: "Category"
   has_and_belongs_to_many :subcategories
   has_and_belongs_to_many :position_lists
+  has_many :position_votes, dependent: :delete_all
 
   validates :ordinal_number, numericality: { only_integer: true }, uniqueness: true
   validates :fen, presence: true, uniqueness: true, fen: true

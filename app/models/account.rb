@@ -8,6 +8,7 @@ class Account < ApplicationRecord
   devise :database_authenticatable, :validatable, :lockable, :timeoutable
 
   has_many :position_lists, dependent: :destroy
+  has_many :position_votes, dependent: :destroy
   has_one_attached :logo
 
   validates :creator_name, :creator_club, :creator_role, :creator_contact, length: { maximum: 255 }
