@@ -46,8 +46,13 @@ export default function PositionCard({ position, targetListId, children }: {
         href={studioUrl(`/positions/${position.id}`, 1, targetListId)}
         className="block space-y-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-primary"
       >
-        <div className="flex flex-wrap items-center justify-between gap-1">
+        <div className="relative flex flex-wrap items-center justify-between gap-1">
           <h2 className="text-sm font-semibold tabular-nums">{t('positionTitle', { number: position.ordinal_number })}</h2>
+          {position.average_vote !== null && (
+            <span className="absolute left-1/2 -translate-x-1/2 text-sm font-semibold tabular-nums text-studio-muted" aria-label={`Rating: ${position.average_vote.toFixed(1)}`}>
+              ★ {position.average_vote.toFixed(1)}
+            </span>
+          )}
           <TurnIndicator side={sideToMove(solution.fen)} compact />
         </div>
         <g-chess-board
