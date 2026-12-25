@@ -48,6 +48,7 @@ export default function PositionCard({ position, targetListId, children }: {
       >
         <div className="flex flex-wrap items-center justify-between gap-1">
           <h2 className="text-sm font-semibold tabular-nums">{t('positionTitle', { number: position.ordinal_number })}</h2>
+          {position.average_vote !== null && <AverageRating average={position.average_vote} locale={locale} label={t('positionAverageRatingLabel')} />}
           <TurnIndicator side={sideToMove(solution.fen)} compact />
         </div>
         <g-chess-board
@@ -60,7 +61,6 @@ export default function PositionCard({ position, targetListId, children }: {
       </Link>
       <div className="relative mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
         <SolutionControls solution={solution} compact />
-        {position.average_vote !== null && <AverageRating average={position.average_vote} locale={locale} label={t('positionAverageRatingLabel')} />}
         {firstMove && (
           <button
             type="button"
