@@ -2,6 +2,8 @@ module Public
   class BaseController < ActionController::API
     include Pagy::Method
 
+    InvalidAverageVote = Class.new(StandardError)
+
     rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
 
     private
@@ -15,7 +17,7 @@ module Public
       pagination, records = pagy(:offset, positions.order(:ordinal_number))
       render json: { positions: PositionBlueprint.render_as_hash(records),
                      pagination: PaginationBlueprint.render_as_hash(pagination) }
-    rescue ArgumentError
+    rescue InvalidAverageVote
       render json: { error: "Invalid min_average_vote" }, status: :bad_request
     end
 
@@ -23,9 +25,11 @@ module Public
       return unless params.key?(:min_average_vote)
 
       value = BigDecimal(params[:min_average_vote].to_s)
-      raise ArgumentError unless value.finite? && value.between?(0, 5)
+      raise InvalidAverageVote unless value.finite? && value.between?(0, 5)
 
       value
+    rescue ArgumentError, TypeError
+      raise InvalidAverageVote
     end
   end
 end

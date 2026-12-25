@@ -22,7 +22,7 @@ RSpec.describe "Position voting", type: :request do
 
     post path, params: { stars: 3 }, as: :json
     expect(response).to have_http_status(:created)
-    expect(response.parsed_body).to include("account_id" => account.id, "stars" => 3)
+    expect(response.parsed_body).to include("stars" => 3)
 
     post path, params: { stars: 5 }, as: :json
     expect(response).to have_http_status(:ok)
@@ -62,10 +62,8 @@ RSpec.describe "Position voting", type: :request do
 
     get "/api/v1/positions/#{position.id}"
     expect(response.parsed_body).to include("average_vote" => 3.5)
-    expect(response.parsed_body["votes"]).to contain_exactly(
-      include("account_id" => account.id, "stars" => 3),
-      include("account_id" => second.id, "stars" => 4)
-    )
+    expect(response.parsed_body["votes"]).to contain_exactly(include("stars" => 3), include("stars" => 4))
+    expect(response.parsed_body["votes"].first).not_to have_key("account_id")
 
     get "/api/v1/positions"
     expect(response.parsed_body["positions"].first).to include("average_vote" => 3.5)

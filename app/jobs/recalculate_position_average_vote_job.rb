@@ -4,7 +4,7 @@ class RecalculatePositionAverageVoteJob < ApplicationJob
     return unless position
 
     position.with_lock do
-      position.update!(average_vote: position.position_votes.average(:stars))
+      position.update_columns(average_vote: position.position_votes.average(:stars))
     end
   end
 end

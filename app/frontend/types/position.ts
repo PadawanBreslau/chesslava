@@ -10,7 +10,7 @@ export type Position = {
   description: string | null
   source: string | null
   average_vote: number | null
-  votes?: { id: string; account_id: string; stars: number }[]
+  votes?: { id: string; stars: number }[]
 }
 
 export type PositionPage = {
