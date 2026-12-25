@@ -77,9 +77,16 @@ export function PositionFilters({ catalog, filters, apply }: FilterProps & { cat
         <h2 className={heading}>{t('positionFiltersLevelHeading')}</h2>
         <div className="flex flex-wrap gap-1">
           {levels.map(({ id, name }) => (
-            <button type="button" key={id ?? 'all'} aria-pressed={id === filters.levelId}
+            <button type="button" key={id ?? 'all'} aria-pressed={id === null ? filters.levelIds.length === 0 : filters.levelIds.includes(id)}
               className="rounded-full border border-studio-border bg-white px-2 py-1 text-xs font-semibold hover:bg-studio-accent aria-pressed:border-studio-primary aria-pressed:bg-studio-primary aria-pressed:text-white"
-              onClick={() => apply({ ...filters, levelId: id })}
+              onClick={() => apply({
+                ...filters,
+                levelIds: id === null
+                  ? []
+                  : filters.levelIds.includes(id)
+                    ? without(filters.levelIds, id)
+                    : [...filters.levelIds, id],
+              })}
             >
               {name}
             </button>
@@ -98,9 +105,12 @@ export function PositionFilters({ catalog, filters, apply }: FilterProps & { cat
 }
 
 function activeChips(catalog: PositionCatalog | undefined, filters: LibraryFilters, { t, taxonomy }: Pick<ReturnType<typeof useTranslation>, 't' | 'taxonomy'>) {
-  const level = catalog?.levels.find((option) => option.id === filters.levelId)
   return [
-    ...(level ? [{ id: level.id, label: t('positionFiltersLevelChip', { name: taxonomy('levels', level.slug, level.name) }), key: 'levelId' as const }] : []),
+    ...(catalog?.levels.filter(({ id }) => filters.levelIds.includes(id)).map((level) => ({
+      id: level.id,
+      label: t('positionFiltersLevelChip', { name: taxonomy('levels', level.slug, level.name) }),
+      key: 'levelIds' as const,
+    })) ?? []),
     ...(catalog?.categories ?? []).flatMap((category) => {
       const categoryName = taxonomy('categories', category.slug, category.name)
       return [
@@ -128,7 +138,7 @@ export function ActivePositionFilters({ catalog, filters, apply }: FilterProps &
       {chips.map(({ id, label, key }) => (
         <button type="button" key={`${key}:${id}`} aria-label={t('positionFiltersRemoveChip', { label })}
           className="rounded-full border border-studio-border bg-studio-accent px-2 py-1 hover:bg-white"
-          onClick={() => apply(key === 'levelId' ? { ...filters, levelId: null } : { ...filters, [key]: without(filters[key], id) })}
+          onClick={() => apply({ ...filters, [key]: without(filters[key], id) })}
         >
           {label} <span aria-hidden="true">×</span>
         </button>

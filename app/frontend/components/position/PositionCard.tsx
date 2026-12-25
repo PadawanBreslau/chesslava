@@ -46,7 +46,7 @@ export default function PositionCard({ position, targetListId, children }: {
         href={studioUrl(`/positions/${position.id}`, 1, targetListId)}
         className="block space-y-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-primary"
       >
-        <div className="flex flex-wrap items-center justify-between gap-1">
+        <div className="relative flex flex-wrap items-center justify-between gap-1">
           <h2 className="text-sm font-semibold tabular-nums">{t('positionTitle', { number: position.ordinal_number })}</h2>
           {position.average_vote !== null && <AverageRating average={position.average_vote} locale={locale} label={t('positionAverageRatingLabel')} />}
           <TurnIndicator side={sideToMove(solution.fen)} compact />
